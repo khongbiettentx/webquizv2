@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#4f46e5">
-  <link rel="icon" href="icon.svg">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>QuizMaster Pro — Hệ Thống Học Tập Cá Nhân Thông Minh Offline</title>
   <!-- Thư viện bên ngoài (Không bắt buộc Internet để chạy lõi ứng dụng):
        1. Tailwind CSS CDN: Hỗ trợ giao diện responsive (nếu mất mạng trình duyệt vẫn chạy đầy đủ logic JS).
@@ -209,6 +210,29 @@
     body.theme-cream #mainHeaderSubbar, body.theme-cream .bg-slate-50 { background-color: #fef9c3 !important; border-color: #fde68a !important; }
     body.theme-cream .bg-slate-100 { background-color: #fef08a !important; color: #713f12 !important; }
 
+
+    /* Giao diện Việt Nam: nền kem, đỏ cờ - vàng sao, tre hai bên */
+    body.theme-vietnam {
+      background-color: #fff7e0;
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20160%20600%22%3E%3Cg%20opacity=%22.22%22%20transform=%22%22%3E%3Crect%20x=%2220%22%20y=%22120%22%20width=%2222%22%20height=%22480%22%20rx=%2211.0%22%20fill=%22%2316a34a%22/%3E%3Crect%20x=%2218%22%20y=%22180%22%20width=%2226%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%2218%22%20y=%22265%22%20width=%2226%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%2218%22%20y=%22350%22%20width=%2226%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%2218%22%20y=%22435%22%20width=%2226%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%2218%22%20y=%22520%22%20width=%2226%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%2262%22%20y=%2220%22%20width=%2226%22%20height=%22580%22%20rx=%2213.0%22%20fill=%22%2322c55e%22/%3E%3Crect%20x=%2260%22%20y=%2280%22%20width=%2230%22%20height=%227%22%20rx=%223%22%20fill=%22%2315803d%22/%3E%3Crect%20x=%2260%22%20y=%22165%22%20width=%2230%22%20height=%227%22%20rx=%223%22%20fill=%22%2315803d%22/%3E%3Crect%20x=%2260%22%20y=%22250%22%20width=%2230%22%20height=%227%22%20rx=%223%22%20fill=%22%2315803d%22/%3E%3Crect%20x=%2260%22%20y=%22335%22%20width=%2230%22%20height=%227%22%20rx=%223%22%20fill=%22%2315803d%22/%3E%3Crect%20x=%2260%22%20y=%22420%22%20width=%2230%22%20height=%227%22%20rx=%223%22%20fill=%22%2315803d%22/%3E%3Crect%20x=%2260%22%20y=%22505%22%20width=%2230%22%20height=%227%22%20rx=%223%22%20fill=%22%2315803d%22/%3E%3Crect%20x=%22108%22%20y=%22200%22%20width=%2220%22%20height=%22400%22%20rx=%2210.0%22%20fill=%22%2316a34a%22/%3E%3Crect%20x=%22106%22%20y=%22260%22%20width=%2224%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%22106%22%20y=%22345%22%20width=%2224%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%22106%22%20y=%22430%22%20width=%2224%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%22106%22%20y=%22515%22%20width=%2224%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(40%20150)%20rotate(-30)%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(40%20260)%20rotate(-155)%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(88%2090)%20rotate(-25)%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(88%20200)%20rotate(-150)%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(88%20330)%20rotate(-30)%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(128%20260)%20rotate(-20)%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(128%20380)%20rotate(-150)%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(32%20420)%20rotate(-160)%22/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20160%20600%22%3E%3Cg%20opacity=%22.22%22%20transform=%22translate(160%200)%20scale(-1%201)%22%3E%3Crect%20x=%2220%22%20y=%22120%22%20width=%2222%22%20height=%22480%22%20rx=%2211.0%22%20fill=%22%2316a34a%22/%3E%3Crect%20x=%2218%22%20y=%22180%22%20width=%2226%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%2218%22%20y=%22265%22%20width=%2226%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%2218%22%20y=%22350%22%20width=%2226%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%2218%22%20y=%22435%22%20width=%2226%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%2218%22%20y=%22520%22%20width=%2226%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%2262%22%20y=%2220%22%20width=%2226%22%20height=%22580%22%20rx=%2213.0%22%20fill=%22%2322c55e%22/%3E%3Crect%20x=%2260%22%20y=%2280%22%20width=%2230%22%20height=%227%22%20rx=%223%22%20fill=%22%2315803d%22/%3E%3Crect%20x=%2260%22%20y=%22165%22%20width=%2230%22%20height=%227%22%20rx=%223%22%20fill=%22%2315803d%22/%3E%3Crect%20x=%2260%22%20y=%22250%22%20width=%2230%22%20height=%227%22%20rx=%223%22%20fill=%22%2315803d%22/%3E%3Crect%20x=%2260%22%20y=%22335%22%20width=%2230%22%20height=%227%22%20rx=%223%22%20fill=%22%2315803d%22/%3E%3Crect%20x=%2260%22%20y=%22420%22%20width=%2230%22%20height=%227%22%20rx=%223%22%20fill=%22%2315803d%22/%3E%3Crect%20x=%2260%22%20y=%22505%22%20width=%2230%22%20height=%227%22%20rx=%223%22%20fill=%22%2315803d%22/%3E%3Crect%20x=%22108%22%20y=%22200%22%20width=%2220%22%20height=%22400%22%20rx=%2210.0%22%20fill=%22%2316a34a%22/%3E%3Crect%20x=%22106%22%20y=%22260%22%20width=%2224%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%22106%22%20y=%22345%22%20width=%2224%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%22106%22%20y=%22430%22%20width=%2224%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Crect%20x=%22106%22%20y=%22515%22%20width=%2224%22%20height=%227%22%20rx=%223%22%20fill=%22%23166534%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(40%20150)%20rotate(-30)%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(40%20260)%20rotate(-155)%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(88%2090)%20rotate(-25)%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(88%20200)%20rotate(-150)%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(88%20330)%20rotate(-30)%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(128%20260)%20rotate(-20)%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(128%20380)%20rotate(-150)%22/%3E%3Cpath%20d=%22M0%200Q35.0%20-19.6%2070%200Q35.0%2014.0%200%200Z%22%20fill=%22%234ade80%22%20transform=%22translate(32%20420)%20rotate(-160)%22/%3E%3C/g%3E%3C/svg%3E"),
+                        radial-gradient(at 0% 0%, rgba(218, 37, 29, 0.10) 0px, transparent 52%),
+                        radial-gradient(at 100% 0%, rgba(250, 204, 21, 0.20) 0px, transparent 52%);
+      background-repeat: no-repeat;
+      background-position: left bottom, right bottom, 0 0, 0 0;
+      background-size: auto 70vh, auto 70vh, auto, auto;
+      background-attachment: fixed;
+    }
+    body.theme-vietnam header, body.theme-vietnam #mobileBottomNav, body.theme-vietnam .bg-white { background-color: #fffdf5 !important; border-color: #fcd34d !important; }
+    body.theme-vietnam header { border-bottom: 3px solid #da251d !important; }
+    body.theme-vietnam #mainHeaderSubbar, body.theme-vietnam .bg-slate-50 { background-color: #fff3c4 !important; border-color: #fcd34d !important; }
+    body.theme-vietnam .bg-slate-100 { background-color: #fde9a8 !important; color: #7f1d1d !important; }
+    body.theme-vietnam .bg-indigo-600 { background-color: #da251d !important; }
+    body.theme-vietnam .hover\:bg-indigo-500:hover { background-color: #c81e17 !important; }
+    body.theme-vietnam .bg-indigo-50, body.theme-vietnam .bg-indigo-100 { background-color: #fef2f2 !important; }
+    body.theme-vietnam .text-indigo-600, body.theme-vietnam .text-indigo-700, body.theme-vietnam .text-indigo-800, body.theme-vietnam .text-indigo-900 { color: #b91c1c !important; }
+    body.theme-vietnam .border-indigo-200, body.theme-vietnam .border-indigo-300 { border-color: #fecaca !important; }
+    body.theme-vietnam .accent-indigo-600 { accent-color: #da251d; }
+
     body.theme-amoled { background: #000; background-image: none; }
     body.theme-amoled header, body.theme-amoled #mobileBottomNav, body.theme-amoled #mainHeaderSubbar { background-color: #000 !important; border-color: #1f1f1f !important; }
     body.theme-amoled .bg-white { background-color: #0a0a0a !important; border-color: #232323 !important; }
@@ -323,8 +347,8 @@
     <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
       <!-- Thương hiệu -->
       <div class="flex items-center gap-2.5 shrink-0 cursor-pointer group" onclick="switchMainView('practice')">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-black text-base shadow-sm group-hover:scale-105 transition">
-          Q
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden shadow-sm group-hover:scale-105 transition">
+          <img src="icon.svg" alt="QuizMaster Pro" width="36" height="36" class="w-full h-full block">
         </div>
         <div>
           <div class="flex items-center gap-1.5">
@@ -378,6 +402,7 @@
             <div class="px-1.5 pt-0.5 text-[11px] font-extrabold text-slate-500 uppercase tracking-wide">🌸 Nền sáng & Pastel</div>
             <div class="grid grid-cols-2 gap-1.5">
               <button onclick="setColorTheme('light')" data-theme-opt="light" class="border border-slate-200 font-bold"><span class="w-3 h-3 rounded-full bg-slate-100 border border-slate-300 shrink-0"></span>☀️ Trắng sáng</button>
+              <button onclick="setColorTheme('vietnam')" data-theme-opt="vietnam" class="border border-red-300 font-bold"><span class="w-3 h-3 rounded-full bg-red-600 shrink-0"></span>⭐ Việt Nam</button>
               <button onclick="setColorTheme('rose')" data-theme-opt="rose" class="border border-rose-200 font-bold"><span class="w-3 h-3 rounded-full bg-rose-300 shrink-0"></span>🌸 Hồng phấn</button>
               <button onclick="setColorTheme('sakura')" data-theme-opt="sakura" class="border border-pink-200 font-bold"><span class="w-3 h-3 rounded-full bg-pink-300 shrink-0"></span>🌷 Hồng đào</button>
               <button onclick="setColorTheme('peach')" data-theme-opt="peach" class="border border-orange-200 font-bold"><span class="w-3 h-3 rounded-full bg-orange-200 shrink-0"></span>🍑 Hồng cam</button>
@@ -635,6 +660,10 @@
 
           <div class="flex-1"></div>
 
+          <!-- Nút bật/tắt nhạc nhanh -->
+          <button onclick="toggleQuickBgm()" id="btnQuickBgm" title="Bật/tắt nhạc tập trung"
+            class="shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">🔇 Nhạc</button>
+
           <!-- Menu tuỳ chọn học -->
           <div class="relative shrink-0">
             <button onclick="toggleMenu('practiceOptsMenu', event)" id="practiceOptsBtn" title="Tuỳ chọn học"
@@ -654,9 +683,11 @@
               <button onclick="toggleStudyDepthMode()" id="btnStudyDepth" title="Chuyển đổi giữa Học nhanh và Học chuyên sâu">🔬 Chuyên sâu</button>
               <button onclick="toggleKahootPracticeMode()" id="btnKahootMode">⚡ Kahoot: TẮT</button>
               <button onclick="toggleShufflePracticeOptions()" id="btnShufflePractice">🔀 Trộn ABCD: TẮT</button>
+              <button onclick="toggleMotivation('praise')" id="btnPraiseToggle">👏 Lời khen: BẬT</button>
+              <button onclick="toggleMotivation('sayings')" id="btnSayingsToggle">📜 Thành ngữ: BẬT</button>
               <div class="hidden sm:block pt-2 mt-1 border-t border-slate-200 text-[11px] text-slate-500 leading-relaxed">
                 ⌨️ <b>A–D / 1–4</b>: chọn đáp án · <b>Space / →</b>: câu tiếp<br>
-                <b>←</b>: câu trước · <b>S</b>: gắn sao · <b>N</b>: ghi chú<br>
+                <b>←</b>: câu trước · <b>S</b>: gắn sao · <b>N</b>: ghi chú · <b>U</b>: hoàn tác<br>
                 <b>Esc</b>: đóng hộp thoại / thoát Tập trung
               </div>
             </div>
@@ -687,6 +718,7 @@
           <div id="masteryBarDone" class="h-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
           <div id="masteryBarWrong" class="h-full bg-rose-400 transition-all duration-300" style="width:0%"></div>
         </div>
+        <div id="dailyQuote" class="hidden mt-1.5 text-[11px] italic text-slate-500 leading-relaxed"></div>
       </div>
 
       <!-- Thanh trạng thái kiểu Kahoot -->
@@ -718,6 +750,7 @@
         </div>
         <div id="podiumStages" class="flex flex-wrap items-end justify-center gap-3 sm:gap-5 pt-4 max-w-lg mx-auto"></div>
         <div id="podiumReview" class="hidden max-w-lg mx-auto text-left space-y-2"></div>
+        <p id="podiumQuote" class="hidden max-w-lg mx-auto text-xs sm:text-sm italic text-amber-200 leading-relaxed"></p>
         <div class="flex flex-wrap justify-center gap-3 pt-2">
           <button id="btnPodiumRetryWrong" onclick="retryWrongFromPodium()" class="hidden px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs sm:text-sm">
             🔁 Ôn lại câu sai
@@ -777,6 +810,7 @@
                 <h4 id="practiceFeedbackTitle" class="font-extrabold text-sm sm:text-base">Chính xác!</h4>
                 <span id="practiceReviewStatusBadge" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold"></span>
               </div>
+              <p id="practiceMotivation" class="hidden text-xs sm:text-sm italic font-semibold leading-relaxed pt-0.5"></p>
               <p id="practiceFeedbackExp" class="text-xs sm:text-sm leading-relaxed font-medium pt-0.5"></p>
             </div>
             <span id="practiceCorrectLetter" class="px-2.5 py-1 rounded-lg bg-white font-extrabold text-xs border shadow-2xs shrink-0">
@@ -810,6 +844,10 @@
               <button onclick="toggleExplainBackInput()" id="btnToggleNoteBox"
                 class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-white border border-slate-300 text-slate-700 text-xs font-bold transition">
                 ✍️ Ghi chú
+              </button>
+              <button onclick="undoPracticeAnswer()" id="btnUndoAnswer" title="Hủy câu vừa trả lời để làm lại (phím U)"
+                class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold transition">
+                ↩ Hoàn tác
               </button>
             </div>
 
@@ -1609,6 +1647,7 @@
             <option value="lavender">💜 Tím oải hương sáng</option>
             <option value="sky">☁️ Xanh bầu trời sáng</option>
             <option value="mint">🌿 Xanh bạc hà sáng</option>
+            <option value="vietnam">⭐ Việt Nam (đỏ - vàng, tre)</option>
             <option value="cream">🍦 Vàng kem dịu</option>
             <option value="sepia">📜 Giấy dịu mắt (Sepia)</option>
             <option value="dark">🌙 Nền Tối (Ban đêm)</option>
@@ -1672,15 +1711,49 @@
           <div class="text-[11px] text-emerald-700">Bật bộ âm này sẽ thay thế âm Đúng / Sai đã chọn ở trên. Dùng chung thanh âm lượng.</div>
         </div>
 
-        <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <div>
-            <div class="font-bold text-slate-800">Nhạc nền nhẹ khi tập trung học</div>
-            <div class="text-xs text-slate-500">Giai điệu nhẹ nhàng giúp duy trì sự tập trung</div>
+        <div class="bg-indigo-50 p-3 rounded-xl border-2 border-indigo-300 space-y-2.5">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="font-bold text-indigo-900">🎧 Nhạc tập trung khi học</div>
+              <div class="text-xs text-indigo-800">Sóng não, tiếng ồn, mưa, sóng biển, giai điệu nhẹ. Tạo trực tiếp trong máy, không cần mạng.</div>
+            </div>
+            <input id="setBgmEnabled" type="checkbox" class="w-4 h-4 accent-indigo-600 shrink-0">
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="cycleBgmTrack()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100">Đổi nhạc</button>
-            <input id="setBgmEnabled" type="checkbox" class="w-4 h-4 accent-indigo-600">
+            <select id="setBgmTrack" onchange="onBgmControlChange()" class="flex-1 min-w-0 px-2 py-1.5 rounded-lg border border-indigo-300 font-semibold bg-white"></select>
+            <button id="bgmPreviewBtn" type="button" onclick="previewBgm()" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-indigo-100 text-indigo-800 font-bold">▶ Nghe thử</button>
           </div>
+          <div class="flex items-center gap-2">
+            <span class="w-14 shrink-0 font-bold text-indigo-900">Âm lượng</span>
+            <input id="setBgmVolume" type="range" min="5" max="100" step="5" oninput="onBgmControlChange()" class="flex-1 accent-indigo-600">
+          </div>
+          <div id="bgmHint" class="text-[11px] text-indigo-700"></div>
+        </div>
+
+        <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div>
+            <div class="font-bold text-slate-800">👏 Lời khen khi trả lời đúng</div>
+            <div class="text-xs text-slate-500">Hiện thưa: khi làm lại câu từng sai, khi trả lời rất nhanh, thỉnh thoảng các câu khác</div>
+          </div>
+          <input id="setPraiseEnabled" type="checkbox" class="w-4 h-4 accent-indigo-600">
+        </div>
+
+        <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div>
+            <div class="font-bold text-slate-800">📜 Thành ngữ & lời Bác dạy</div>
+            <div class="text-xs text-slate-500">Hiện khi trả lời sai, ở "lời dạy hôm nay" và màn tổng kết</div>
+          </div>
+          <input id="setSayingsEnabled" type="checkbox" class="w-4 h-4 accent-indigo-600">
+        </div>
+
+        <div class="flex items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div>
+            <div class="font-bold text-slate-800">🍃 Hiệu ứng lá tre rơi</div>
+            <div class="text-xs text-slate-500">Tự động: chỉ khi dùng giao diện Việt Nam. Tự tắt nếu bạn tắt hiệu ứng chuyển cảnh.</div>
+          </div>
+          <select id="setLeavesMode" class="shrink-0 px-2 py-1.5 rounded-lg border border-slate-300 font-semibold bg-white">
+            <option value="auto">Tự động</option><option value="on">Luôn bật</option><option value="off">Tắt</option>
+          </select>
         </div>
 
         <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
@@ -1923,6 +1996,12 @@
         sfxEnabled: true,
         bgmEnabled: false,
         bgmTrackIndex: 0,
+        bgmTrack: 'lofi',
+        bgmVolume: 0.5,
+        motivationEnabled: true,
+        praiseEnabled: true,
+        sayingsEnabled: true,
+        leavesMode: 'auto',
         animationsEnabled: true
       }
     };
@@ -2280,9 +2359,10 @@
     /* =========================================================================
        NHÓM 4: GIAO DIỆN SÁNG/TỐI, CỠ CHỮ, POMODORO, FOCUS MODE & ÂM THANH
        ========================================================================= */
-    const THEME_ORDER = ['light', 'rose', 'sakura', 'peach', 'lavender', 'sky', 'mint', 'cream', 'sepia', 'dark', 'ocean', 'amoled'];
+    const THEME_ORDER = ['light', 'vietnam', 'rose', 'sakura', 'peach', 'lavender', 'sky', 'mint', 'cream', 'sepia', 'dark', 'ocean', 'amoled'];
     const THEME_META = {
       light: ['☀️', 'Sáng', 'Trắng sáng'],
+      vietnam: ['⭐', 'Việt Nam', 'Việt Nam (đỏ - vàng, tre)'],
       rose: ['🌸', 'Hồng phấn', 'Hồng phấn (Rose Pastel)'],
       sakura: ['🌷', 'Hồng đào', 'Hồng hoa anh đào (Sakura)'],
       peach: ['🍑', 'Hồng cam', 'Hồng đào kem (Peach Pink)'],
@@ -2310,12 +2390,14 @@
       document.body.classList.remove(
         'theme-light', 'theme-dark', 'theme-sepia', 'theme-amoled', 'theme-ocean',
         'theme-mint', 'theme-rose', 'theme-sakura', 'theme-peach', 'theme-lavender',
-        'theme-sky', 'theme-cream', 'no-animations'
+        'theme-sky', 'theme-cream', 'theme-vietnam', 'no-animations'
       );
       const th = THEME_META[s.theme] ? s.theme : 'light';
       if (th === 'dark' || th === 'amoled' || th === 'ocean') document.body.classList.add('theme-dark');
       document.body.classList.add('theme-' + th);
+      { const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', th === 'vietnam' ? '#da251d' : '#4f46e5'); }
       if (s.animationsEnabled === false) document.body.classList.add('no-animations');
+      if (typeof syncBambooLeaves === 'function') syncBambooLeaves();
 
       const icon = document.getElementById('themeToggleIcon');
       const lbl = document.getElementById('themeToggleLabel');
@@ -2442,42 +2524,219 @@
       return audioCtx;
     }
 
-    function syncBgmState() {
-      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
-      if (!studyLogsAndSettings.settings.bgmEnabled) return;
-      const track = BGM_TRACKS[(studyLogsAndSettings.settings.bgmTrackIndex || 0) % BGM_TRACKS.length];
-      bgmTimer = setInterval(() => {
-        if (!studyLogsAndSettings.settings.bgmEnabled || document.hidden) return;
-        const ctx = ensureAudioContext();
-        if (!ctx) return;
-        try {
-          const freq = track.notes[bgmStepIdx % track.notes.length];
-          bgmStepIdx++;
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = track.wave;
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(track.volume, now + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.7);
-        } catch (e) {}
-      }, track.tempoMs);
+    /* ---------- Nhạc tập trung: sóng não (binaural), tiếng ồn, mưa, sóng biển, ambient ---------- */
+    const BGM_LIBRARY = [
+      { id: 'lofi', group: '🎹 Giai điệu nhẹ', label: 'Lo-Fi Tập Trung', kind: 'melody', idx: 0 },
+      { id: 'musicbox', group: '🎹 Giai điệu nhẹ', label: 'Hộp Nhạc Nhẹ', kind: 'melody', idx: 1 },
+      { id: 'ambient', group: '🎹 Giai điệu nhẹ', label: 'Ambient Pad êm dịu', kind: 'pad' },
+      { id: 'bin_alpha', group: '🧠 Sóng não (cần tai nghe)', label: 'Alpha 10 Hz – thư giãn, tỉnh táo', kind: 'binaural', carrier: 200, beat: 10 },
+      { id: 'bin_beta', group: '🧠 Sóng não (cần tai nghe)', label: 'Beta 18 Hz – tập trung, làm bài', kind: 'binaural', carrier: 200, beat: 18 },
+      { id: 'bin_gamma', group: '🧠 Sóng não (cần tai nghe)', label: 'Gamma 40 Hz – ghi nhớ, xử lý nhanh', kind: 'binaural', carrier: 200, beat: 40 },
+      { id: 'bin_theta', group: '🧠 Sóng não (cần tai nghe)', label: 'Theta 6 Hz – đọc sâu, sáng tạo', kind: 'binaural', carrier: 200, beat: 6 },
+      { id: 'brown', group: '🌫️ Tiếng ồn & thiên nhiên', label: 'Brown noise – trầm, che ồn tốt', kind: 'noise', noise: 'brown' },
+      { id: 'pink', group: '🌫️ Tiếng ồn & thiên nhiên', label: 'Pink noise – cân bằng, dễ chịu', kind: 'noise', noise: 'pink' },
+      { id: 'white', group: '🌫️ Tiếng ồn & thiên nhiên', label: 'White noise – che tạp âm', kind: 'noise', noise: 'white' },
+      { id: 'rain', group: '🌫️ Tiếng ồn & thiên nhiên', label: 'Mưa rơi', kind: 'rain' },
+      { id: 'waves', group: '🌫️ Tiếng ồn & thiên nhiên', label: 'Sóng biển', kind: 'waves' }
+    ];
+    let bgmNodes = null;        // { id, master, stop() } khi đang phát kiểu liên tục
+    let bgmPreviewing = false;
+    let bgmNoiseCache = {};
+
+    function bgmGetTrack(id) { return BGM_LIBRARY.find(t => t.id === id) || BGM_LIBRARY[0]; }
+    function bgmCurrentId() {
+      const st = studyLogsAndSettings.settings;
+      if (st.bgmTrack && BGM_LIBRARY.some(t => t.id === st.bgmTrack)) return st.bgmTrack;
+      return (st.bgmTrackIndex || 0) % 2 === 1 ? 'musicbox' : 'lofi'; // tương thích bản cũ
+    }
+    function bgmVolumeOf(st) { return Math.max(0.05, Math.min(1, st.bgmVolume == null ? 0.5 : st.bgmVolume)); }
+
+    function bgmNoiseBuffer(ctx, type) {
+      const key = type + ctx.sampleRate;
+      if (bgmNoiseCache[key]) return bgmNoiseCache[key];
+      const len = ctx.sampleRate * 8, buf = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, last = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          if (type === 'white') d[i] = w * 0.5;
+          else if (type === 'pink') {
+            b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.96900 * b2 + w * 0.1538520;
+            b3 = 0.86650 * b3 + w * 0.3104856; b4 = 0.55000 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.0168980;
+            d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926;
+          } else { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.2; } // brown
+        }
+        // làm mượt chỗ nối vòng lặp
+        const f = Math.floor(ctx.sampleRate * 0.05);
+        for (let i = 0; i < f; i++) { const k = i / f; d[len - f + i] = d[len - f + i] * (1 - k) + d[i] * k; }
+      }
+      return (bgmNoiseCache[key] = buf);
     }
 
-    function cycleBgmTrack() {
-      ensureAudioContext();
-      const s = studyLogsAndSettings.settings;
-      s.bgmTrackIndex = ((s.bgmTrackIndex || 0) + 1) % BGM_TRACKS.length;
-      s.bgmEnabled = true;
-      saveAllStores();
-      syncBgmState();
-      showToast(`🎶 Giai điệu: ${BGM_TRACKS[s.bgmTrackIndex].name}`);
+    function bgmBuildContinuous(ctx, track, master) {
+      const nodes = [], srcs = [];
+      const add = n => { nodes.push(n); return n; };
+      const noiseSrc = type => { const s = add(ctx.createBufferSource()); s.buffer = bgmNoiseBuffer(ctx, type); s.loop = true; srcs.push(s); return s; };
+      const lfo = (freq, depth, target) => {
+        const o = add(ctx.createOscillator()), g = add(ctx.createGain());
+        o.frequency.value = freq; g.gain.value = depth; o.connect(g); g.connect(target); srcs.push(o);
+      };
+      if (track.kind === 'noise') {
+        const n = noiseSrc(track.noise), g = add(ctx.createGain());
+        g.gain.value = track.noise === 'white' ? 0.35 : 0.8;
+        n.connect(g); g.connect(master);
+      } else if (track.kind === 'rain') {
+        const n1 = noiseSrc('white'), hp = add(ctx.createBiquadFilter()), lp = add(ctx.createBiquadFilter()), g1 = add(ctx.createGain());
+        hp.type = 'highpass'; hp.frequency.value = 700; lp.type = 'lowpass'; lp.frequency.value = 7000; g1.gain.value = 0.35;
+        n1.connect(hp); hp.connect(lp); lp.connect(g1); g1.connect(master);
+        const n2 = noiseSrc('brown'), lp2 = add(ctx.createBiquadFilter()), g2 = add(ctx.createGain());
+        lp2.type = 'lowpass'; lp2.frequency.value = 400; g2.gain.value = 0.5;
+        n2.connect(lp2); lp2.connect(g2); g2.connect(master);
+        lfo(0.15, 0.06, g1.gain);
+      } else if (track.kind === 'waves') {
+        const n = noiseSrc('brown'), lp = add(ctx.createBiquadFilter()), g = add(ctx.createGain());
+        lp.type = 'lowpass'; lp.frequency.value = 900; g.gain.value = 0.55;
+        n.connect(lp); lp.connect(g); g.connect(master);
+        lfo(0.09, 0.4, g.gain); lfo(0.09, 350, lp.frequency);
+        const n2 = noiseSrc('pink'), hp = add(ctx.createBiquadFilter()), g2 = add(ctx.createGain());
+        hp.type = 'highpass'; hp.frequency.value = 1800; g2.gain.value = 0.08; n2.connect(hp); hp.connect(g2); g2.connect(master);
+        lfo(0.09, 0.07, g2.gain);
+      } else if (track.kind === 'pad') {
+        const lp = add(ctx.createBiquadFilter()), g = add(ctx.createGain());
+        lp.type = 'lowpass'; lp.frequency.value = 700; g.gain.value = 0.22; lp.connect(g); g.connect(master);
+        [110, 164.81, 220, 277.18, 329.63].forEach((f, i) => {
+          [-4, 4].forEach(det => {
+            const o = add(ctx.createOscillator()), og = add(ctx.createGain());
+            o.type = 'sine'; o.frequency.value = f; o.detune.value = det; og.gain.value = 0.16 / (1 + i * 0.25);
+            o.connect(og); og.connect(lp); srcs.push(o);
+          });
+        });
+        lfo(0.05, 250, lp.frequency);
+      } else if (track.kind === 'binaural') {
+        const merger = add(ctx.createChannelMerger(2)), g = add(ctx.createGain());
+        g.gain.value = 0.28; merger.connect(g); g.connect(master);
+        [0, 1].forEach(ch => {
+          const o = add(ctx.createOscillator()), og = add(ctx.createGain());
+          o.type = 'sine'; o.frequency.value = track.carrier + (ch ? track.beat : 0); og.gain.value = 1;
+          o.connect(og); og.connect(merger, 0, ch); srcs.push(o);
+        });
+        // lớp brown noise rất nhỏ để tai nghe dịu hơn, đỡ chói
+        const n = noiseSrc('brown'), ng = add(ctx.createGain()); ng.gain.value = 0.16; n.connect(ng); ng.connect(master);
+      }
+      srcs.forEach(x => { try { x.start(); } catch (e) {} });
+      return () => { srcs.forEach(x => { try { x.stop(); } catch (e) {} }); nodes.forEach(n => { try { n.disconnect(); } catch (e) {} }); };
     }
+
+    function bgmStop(fast) {
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+      if (!bgmNodes) return;
+      const cur = bgmNodes; bgmNodes = null;
+      try {
+        const t = audioCtx.currentTime;
+        cur.master.gain.cancelScheduledValues(t);
+        cur.master.gain.setValueAtTime(cur.master.gain.value, t);
+        cur.master.gain.linearRampToValueAtTime(0, t + (fast ? 0.15 : 0.8));
+      } catch (e) {}
+      setTimeout(() => { try { cur.stop(); cur.master.disconnect(); } catch (e) {} }, fast ? 250 : 1000);
+    }
+
+    function bgmStart(id, vol) {
+      const track = bgmGetTrack(id);
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+      if (track.kind === 'melody') {
+        bgmStop(true);
+        const mt = BGM_TRACKS[track.idx];
+        bgmNodes = { id: id, melodic: true, vol: vol, master: { gain: { value: 0, cancelScheduledValues() {}, setValueAtTime() {}, linearRampToValueAtTime() {} }, disconnect() {} }, stop() {} };
+        bgmTimer = setInterval(() => {
+          if (!bgmNodes || bgmNodes.id !== id || document.hidden) return;
+          const ctx = ensureAudioContext(); if (!ctx) return;
+          try {
+            const freq = mt.notes[bgmStepIdx % mt.notes.length]; bgmStepIdx++;
+            const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = mt.wave; osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(mt.volume * (bgmNodes.vol / 0.5), now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+            osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.7);
+          } catch (e) {}
+        }, mt.tempoMs);
+        return;
+      }
+      const ctx = ensureAudioContext(); if (!ctx) return;
+      bgmStop(true);
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0, ctx.currentTime);
+      master.gain.linearRampToValueAtTime(vol * 0.5, ctx.currentTime + 1.5);
+      master.connect(ctx.destination);
+      bgmNodes = { id: id, master: master, vol: vol, stop: bgmBuildContinuous(ctx, track, master) };
+    }
+
+    function syncBgmState() {
+      bgmPreviewing = false;
+      const st = studyLogsAndSettings.settings;
+      if (!st.bgmEnabled) { bgmStop(false); return; }
+      const id = bgmCurrentId(), vol = bgmVolumeOf(st);
+      if (bgmNodes && bgmNodes.id === id) {
+        bgmNodes.vol = vol;
+        if (!bgmNodes.melodic) { try { const t = audioCtx.currentTime; bgmNodes.master.gain.cancelScheduledValues(t); bgmNodes.master.gain.setValueAtTime(bgmNodes.master.gain.value, t); bgmNodes.master.gain.linearRampToValueAtTime(vol * 0.5, t + 0.3); } catch (e) {} }
+        return;
+      }
+      bgmStart(id, vol);
+    }
+
+    function fillBgmSelect() {
+      const el = document.getElementById('setBgmTrack'); if (!el) return;
+      const groups = {};
+      BGM_LIBRARY.forEach(t => { (groups[t.group] = groups[t.group] || []).push(t); });
+      el.innerHTML = Object.keys(groups).map(g => `<optgroup label="${g}">` + groups[g].map(t => `<option value="${t.id}">${t.label}</option>`).join('') + '</optgroup>').join('');
+      el.value = bgmCurrentId();
+      const v = document.getElementById('setBgmVolume');
+      if (v) v.value = Math.round(bgmVolumeOf(studyLogsAndSettings.settings) * 100);
+      updateBgmPreviewBtn();
+    }
+
+    function updateBgmPreviewBtn() {
+      const b = document.getElementById('bgmPreviewBtn'); if (!b) return;
+      b.textContent = bgmPreviewing ? '⏹ Dừng nghe' : '▶ Nghe thử';
+      const sel = document.getElementById('setBgmTrack');
+      const hint = document.getElementById('bgmHint');
+      if (sel && hint) {
+        const t = bgmGetTrack(sel.value);
+        hint.textContent = t.kind === 'binaural'
+          ? '🎧 Cần đeo tai nghe (2 tai nghe 2 tần số hơi khác nhau). Loa ngoài sẽ không có hiệu ứng sóng não. Bằng chứng khoa học về hiệu quả còn hạn chế, nếu thấy dễ chịu thì dùng.'
+          : t.kind === 'noise' || t.kind === 'rain' || t.kind === 'waves'
+            ? 'Âm nền liên tục giúp che tiếng ồn xung quanh. Dùng loa hay tai nghe đều được.'
+            : 'Giai điệu nhẹ, dùng loa hay tai nghe đều được.';
+      }
+    }
+
+    function previewBgm() {
+      ensureAudioContext();
+      if (bgmPreviewing) { syncBgmState(); updateBgmPreviewBtn(); return; }
+      const sel = document.getElementById('setBgmTrack'), vol = document.getElementById('setBgmVolume');
+      bgmPreviewing = true;
+      bgmStart(sel.value, Math.max(0.05, (parseInt(vol.value, 10) || 50) / 100));
+      updateBgmPreviewBtn();
+    }
+
+    function onBgmControlChange() {
+      if (bgmPreviewing) {
+        const sel = document.getElementById('setBgmTrack'), vol = document.getElementById('setBgmVolume');
+        const id = sel.value, v = Math.max(0.05, (parseInt(vol.value, 10) || 50) / 100);
+        if (bgmNodes && bgmNodes.id === id) {
+          bgmNodes.vol = v;
+          if (!bgmNodes.melodic) { try { bgmNodes.master.gain.setTargetAtTime(v * 0.5, audioCtx.currentTime, 0.1); } catch (e) {} }
+        } else bgmStart(id, v);
+      }
+      updateBgmPreviewBtn();
+    }
+
+    // Trình duyệt chặn âm thanh tới khi người dùng chạm màn hình: tự bật lại ở lần chạm đầu tiên
+    ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, () => {
+      if (studyLogsAndSettings.settings.bgmEnabled && !bgmNodes) syncBgmState();
+      else if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    }, { passive: true }));
 
     const SFX_CORRECT = {
       chord:  { label: '🎵 Hợp âm vui (mặc định)' },
@@ -3057,6 +3316,17 @@
         shufBtn.className = base + (s.shuffleOptions ? on : off);
       }
 
+      const prBtn = document.getElementById('btnPraiseToggle');
+      if (prBtn) {
+        prBtn.textContent = `👏 Lời khen: ${praiseOn() ? 'BẬT' : 'TẮT'}`;
+        prBtn.className = base + (praiseOn() ? on : off);
+      }
+      const syBtn = document.getElementById('btnSayingsToggle');
+      if (syBtn) {
+        syBtn.textContent = `📜 Thành ngữ: ${sayingsOn() ? 'BẬT' : 'TẮT'}`;
+        syBtn.className = base + (sayingsOn() ? on : off);
+      }
+
       const dot = document.getElementById('practiceOptsDot');
       if (dot) dot.classList.toggle('hidden', !(s.kahootMode || s.shuffleOptions));
 
@@ -3207,6 +3477,8 @@
       const settings = studyLogsAndSettings.settings;
 
       practiceAnswered = false;
+      practiceUndoSnap = null;
+      hidePracticeMotivation();
       fiftyFiftyUsedOnCurrent = false;
 
       document.getElementById('practiceCounter').textContent = `${practiceIndex + 1} / ${practiceDeck.length}`;
@@ -3283,6 +3555,234 @@
       if (settings.kahootMode) startKahootTimer();
     }
 
+    /* ===== Lời khen, thành ngữ động viên, lời Bác dạy, hoàn tác, nhạc nhanh ===== */
+    const MOTIV_PRAISE = ['Chuẩn rồi!', 'Giỏi lắm!', 'Quá chuẩn!', 'Làm tốt lắm!', 'Nắm chắc rồi nhé.', 'Đúng hướng rồi, cứ thế phát huy.'];
+    const MOTIV_COMEBACK = [
+      'Câu này lần trước bạn sai, giờ nắm chắc rồi! 💪',
+      'Từ câu sai thành câu đúng, đó chính là tiến bộ.',
+      'Sai một lần, nhớ lâu hơn. Câu này là của bạn rồi!',
+      'Ngã ở đâu, đứng dậy ở đó. Bạn làm được rồi!'
+    ];
+    const MOTIV_FAST = ['Nhanh như chớp! ⚡', 'Phản xạ tốt đấy!', 'Trả lời gọn, đúng, nhanh!'];
+    const MOTIV_SAYINGS = [
+      { t: 'Thất bại là mẹ thành công.' },
+      { t: 'Có công mài sắt, có ngày nên kim.' },
+      { t: 'Nước chảy đá mòn.' },
+      { t: 'Ngã ở đâu, đứng dậy ở đó.' },
+      { t: 'Có chí thì nên.' },
+      { t: 'Thua keo này, bày keo khác.' },
+      { t: 'Kiến tha lâu cũng đầy tổ.' },
+      { t: 'Cần cù bù thông minh.' },
+      { t: 'Học đi đôi với hành.' },
+      { t: 'Đi một ngày đàng, học một sàng khôn.' },
+      { t: 'Đường đi khó không khó vì ngăn sông cách núi, mà khó vì lòng người ngại núi e sông.', by: 'Nguyễn Bá Học' },
+      { t: 'Không có việc gì khó, chỉ sợ lòng không bền. Đào núi và lấp biển, quyết chí ắt làm nên.', by: 'Bác Hồ', bac: true },
+      { t: 'Sai lúc luyện tập là để đúng lúc thi. Câu này giờ bạn sẽ nhớ lâu hơn.' }
+    ];
+    const MOTIV_BAC = [
+      { t: 'Non sông Việt Nam có trở nên tươi đẹp hay không, dân tộc Việt Nam có bước tới đài vinh quang để sánh vai với các cường quốc năm châu được hay không, chính là nhờ một phần lớn ở công học tập của các em.', by: 'Bác Hồ, thư gửi học sinh nhân ngày khai trường, 9/1945', bac: true },
+      { t: 'Không có việc gì khó, chỉ sợ lòng không bền. Đào núi và lấp biển, quyết chí ắt làm nên.', by: 'Bác Hồ', bac: true },
+      { t: 'Học để làm việc, làm người, làm cán bộ. Học để phụng sự Đoàn thể, giai cấp và nhân dân, Tổ quốc và nhân loại.', by: 'Bác Hồ', bac: true },
+      { t: 'Một dân tộc dốt là một dân tộc yếu.', by: 'Bác Hồ', bac: true },
+      { t: 'Học tập tốt, lao động tốt.', by: 'Năm điều Bác Hồ dạy thiếu niên, nhi đồng', bac: true }
+    ];
+    // Lời của ngày: xen kẽ lời Bác (đứng đầu) và thành ngữ
+    const MOTIV_DAILY = (() => {
+      const others = MOTIV_SAYINGS.filter(x => !x.bac);
+      const out = [];
+      for (let i = 0; i < Math.max(MOTIV_BAC.length, others.length); i++) {
+        if (MOTIV_BAC[i]) out.push(MOTIV_BAC[i]);
+        if (others[i]) out.push(others[i]);
+      }
+      return out;
+    })();
+    let motivLast = {};
+    let practiceUndoSnap = null;
+
+    function motivPick(pool, key) {
+      if (!pool.length) return null;
+      let i = Math.floor(Math.random() * pool.length);
+      if (pool.length > 1 && i === motivLast[key]) i = (i + 1) % pool.length;
+      motivLast[key] = i;
+      return pool[i];
+    }
+
+    function motivFormat(it) {
+      if (typeof it === 'string') return it;
+      return '“' + it.t + '”' + (it.by ? ' — ' + it.by : '');
+    }
+
+    function praiseOn() { const s = studyLogsAndSettings.settings; return s.praiseEnabled !== false && s.motivationEnabled !== false; }
+    function sayingsOn() { const s = studyLogsAndSettings.settings; return s.sayingsEnabled !== false && s.motivationEnabled !== false; }
+
+    function hidePracticeMotivation() {
+      const el = document.getElementById('practiceMotivation');
+      if (el) { el.classList.add('hidden'); el.textContent = ''; }
+    }
+
+    function showPracticeMotivation(isCorrect, hadWrongBefore, elapsedMs) {
+      hidePracticeMotivation();
+      if (isCorrect ? !praiseOn() : !sayingsOn()) return;
+      let it = null;
+      if (isCorrect) {
+        if (hadWrongBefore) it = motivPick(MOTIV_COMEBACK, 'cb');
+        else if (elapsedMs < 4000 && Math.random() < 0.5) it = motivPick(MOTIV_FAST, 'fast');
+        else if (Math.random() < 0.25) it = motivPick(MOTIV_PRAISE, 'ok');
+      } else if (Math.random() < 0.75) {
+        it = motivPick(MOTIV_SAYINGS, 'bad');
+      }
+      if (!it) return;
+      const el = document.getElementById('practiceMotivation');
+      el.textContent = motivFormat(it);
+      el.classList.remove('hidden');
+    }
+
+    function renderDailyQuote() {
+      const el = document.getElementById('dailyQuote');
+      if (!el) return;
+      if (!sayingsOn()) { el.classList.add('hidden'); return; }
+      const day = Math.floor((Date.now() + 7 * 3600000) / 86400000);
+      const it = MOTIV_DAILY[day % MOTIV_DAILY.length];
+      el.innerHTML = (it.bac ? '<b class="not-italic text-slate-700">Lời Bác Hồ dạy:</b> ' : '💬 ') + escapeHTML(motivFormat(it));
+      el.classList.remove('hidden');
+    }
+
+    function showPodiumQuote() {
+      const el = document.getElementById('podiumQuote');
+      if (!el) return;
+      if (!sayingsOn()) { el.classList.add('hidden'); return; }
+      el.innerHTML = '<b class="not-italic text-amber-300">Lời Bác Hồ dạy:</b> ' + escapeHTML(motivFormat(motivPick(MOTIV_BAC, 'podium')));
+      el.classList.remove('hidden');
+    }
+
+    function toggleMotivation(which) {
+      const s = studyLogsAndSettings.settings;
+      s.motivationEnabled = true;
+      if (which === 'praise') s.praiseEnabled = !praiseOn();
+      else s.sayingsEnabled = !sayingsOn();
+      saveAllStores();
+      updatePracticeControlButtons();
+      renderDailyQuote();
+      showToast(which === 'praise' ? (praiseOn() ? '👏 Đã bật lời khen' : '🔕 Đã tắt lời khen') : (sayingsOn() ? '📜 Đã bật thành ngữ' : '🔕 Đã tắt thành ngữ'));
+    }
+
+    /* ---------- Hiệu ứng lá tre rơi (canvas nhẹ, tự dừng khi tab ẩn) ---------- */
+    let leavesRAF = 0, leavesCv = null, leavesCtx = null, leavesArr = [], leavesW = 0, leavesH = 0;
+
+    function leavesShouldRun() {
+      const s = studyLogsAndSettings.settings;
+      if (s.animationsEnabled === false || document.hidden) return false;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      const m = s.leavesMode || 'auto';
+      return m === 'on' || (m === 'auto' && s.theme === 'vietnam');
+    }
+
+    function leavesStop() {
+      if (leavesRAF) cancelAnimationFrame(leavesRAF);
+      leavesRAF = 0;
+      if (leavesCv) { leavesCv.remove(); leavesCv = null; leavesCtx = null; }
+      leavesArr = [];
+    }
+
+    function leavesSpawn(l, initial) {
+      l.x = Math.random() * leavesW;
+      l.y = initial ? Math.random() * leavesH : -30 - Math.random() * 120;
+      l.s = 11 + Math.random() * 13;               // chiều dài lá
+      l.vy = 0.5 + Math.random() * 0.9;
+      l.sw = 0.6 + Math.random() * 1.1;            // biên độ lắc ngang
+      l.ph = Math.random() * Math.PI * 2;
+      l.fr = 0.008 + Math.random() * 0.014;
+      l.r = Math.random() * Math.PI * 2;
+      l.vr = (Math.random() - 0.5) * 0.04;
+      l.a = 0.45 + Math.random() * 0.4;
+      l.c = ['#16a34a', '#22c55e', '#4ade80', '#15803d', '#a3b836'][Math.floor(Math.random() * 5)];
+      return l;
+    }
+
+    function syncBambooLeaves() {
+      if (!leavesShouldRun()) { leavesStop(); return; }
+      if (leavesCv) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      leavesW = window.innerWidth; leavesH = window.innerHeight;
+      leavesCv = document.createElement('canvas');
+      leavesCv.width = leavesW * dpr; leavesCv.height = leavesH * dpr;
+      leavesCv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30';
+      document.body.appendChild(leavesCv);
+      leavesCtx = leavesCv.getContext('2d');
+      if (!leavesCtx) { leavesStop(); return; }
+      leavesCtx.scale(dpr, dpr);
+      const n = leavesW < 640 ? 9 : 16;
+      leavesArr = Array.from({ length: n }, () => leavesSpawn({}, true));
+      let t = 0;
+      (function tick() {
+        if (!leavesCtx) return;
+        t++;
+        leavesCtx.clearRect(0, 0, leavesW, leavesH);
+        leavesArr.forEach(l => {
+          l.y += l.vy;
+          l.x += Math.sin(t * l.fr + l.ph) * l.sw;
+          l.r += l.vr;
+          if (l.y > leavesH + 30 || l.x < -40 || l.x > leavesW + 40) leavesSpawn(l, false);
+          const L = l.s;
+          leavesCtx.save();
+          leavesCtx.translate(l.x, l.y);
+          leavesCtx.rotate(l.r);
+          leavesCtx.globalAlpha = l.a;
+          leavesCtx.fillStyle = l.c;
+          leavesCtx.beginPath();
+          leavesCtx.moveTo(-L / 2, 0);
+          leavesCtx.quadraticCurveTo(0, -L * 0.28, L / 2, 0);
+          leavesCtx.quadraticCurveTo(0, L * 0.2, -L / 2, 0);
+          leavesCtx.fill();
+          leavesCtx.restore();
+        });
+        leavesRAF = requestAnimationFrame(tick);
+      })();
+    }
+
+    window.addEventListener('resize', () => { if (leavesCv) { leavesStop(); syncBambooLeaves(); } });
+    document.addEventListener('visibilitychange', () => { syncBambooLeaves(); });
+
+    function undoPracticeAnswer() {
+      const sn = practiceUndoSnap;
+      if (!practiceAnswered || !sn || sn.idx !== practiceIndex) { showToast('Chưa có câu nào để hoàn tác'); return; }
+      if (sn.prog) srsProgressMap[sn.qid] = JSON.parse(sn.prog); else delete srsProgressMap[sn.qid];
+      practiceSessionTotal = sn.total;
+      practiceSessionCorrect = sn.correct;
+      if (sn.firstHad) practiceFirstTry[sn.qid] = sn.firstVal; else delete practiceFirstTry[sn.qid];
+      practiceCombo = sn.combo;
+      kahootScore = sn.ks;
+      kahootStreak = sn.kst;
+      if (practiceDeck.length > sn.deckLen) practiceDeck.length = sn.deckLen;
+      const log = studyLogsAndSettings.dailyLogs[sn.day];
+      if (log) { log.answered = Math.max(0, (log.answered || 0) - 1); log.correct = Math.max(0, (log.correct || 0) - sn.ok); }
+      practiceUndoSnap = null;
+      document.getElementById('practiceFeedbackBox').classList.add('hidden');
+      saveAllStores();
+      updateGlobalStats();
+      renderPracticeQuestion();
+      showToast('↩ Đã hoàn tác. Trả lời lại câu này nhé!');
+    }
+
+    function updateQuickBgmBtn() {
+      const b = document.getElementById('btnQuickBgm');
+      if (!b) return;
+      const on = !!studyLogsAndSettings.settings.bgmEnabled;
+      b.textContent = on ? '🎧 Nhạc' : '🔇 Nhạc';
+      b.className = 'shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-bold ' + (on ? 'bg-indigo-600 text-white hover:bg-indigo-500' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+      b.title = on ? 'Đang phát: ' + bgmGetTrack(bgmCurrentId()).label + ' (bấm để tắt)' : 'Bật nhạc tập trung';
+    }
+
+    function toggleQuickBgm() {
+      ensureAudioContext();
+      const st = studyLogsAndSettings.settings;
+      st.bgmEnabled = !st.bgmEnabled;
+      saveAllStores();
+      syncBgmState();
+      updateQuickBgmBtn();
+      showToast(st.bgmEnabled ? '🎧 Bật nhạc: ' + bgmGetTrack(bgmCurrentId()).label : '🔇 Đã tắt nhạc');
+    }
+
     function updateReviewStatusBadge(needReview) {
       const badge = document.getElementById('practiceReviewStatusBadge');
       if (!badge) return;
@@ -3305,6 +3805,17 @@
       const sub = bankData.subjects.find(s => s.id === deckItem._subId) || getCurrentSubject();
       const q = sub.questions.find(item => item.id === deckItem.id) || deckItem;
       const isCorrect = !isTimeout && chosenKey === practiceCorrectDisplayKey;
+
+      const hadWrongBefore = ((srsProgressMap[q.id] && srsProgressMap[q.id].wrongCount) || 0) > 0;
+      const elapsedMs = Date.now() - practiceQuestionStartMs;
+      practiceUndoSnap = {
+        idx: practiceIndex, qid: q.id,
+        prog: srsProgressMap[q.id] ? JSON.stringify(srsProgressMap[q.id]) : null,
+        total: practiceSessionTotal, correct: practiceSessionCorrect,
+        firstHad: q.id in practiceFirstTry, firstVal: practiceFirstTry[q.id],
+        combo: practiceCombo, ks: kahootScore, kst: kahootStreak,
+        deckLen: practiceDeck.length, day: getTodayDateKey(0), ok: isCorrect ? 1 : 0
+      };
 
       practiceSessionTotal++;
       if (isCorrect) practiceSessionCorrect++;
@@ -3384,6 +3895,7 @@
       }
 
       document.getElementById('practiceCorrectLetter').textContent = `Đáp án: ${practiceCorrectDisplayKey}`;
+      showPracticeMotivation(isCorrect, hadWrongBefore, elapsedMs);
       document.getElementById('practiceFeedbackExp').textContent = q.explanation || `Đáp án đúng là phương án ${practiceCorrectDisplayKey}.`;
       document.getElementById('practiceNoteInput').value = q.note || '';
       if (q.note) document.getElementById('explainBackCollapseBox').classList.remove('hidden');
@@ -3536,6 +4048,7 @@
         revBox.innerHTML = '';
         if (retryBtn) retryBtn.classList.add('hidden');
       }
+      showPodiumQuote();
       if (ftTotal && acc >= 80) launchConfetti(acc === 100 ? 1.4 : 0.8);
       if (studyLogsAndSettings.settings.kahootMode && kahootScore > 0) {
         const st = studyLogsAndSettings.settings;
@@ -3643,6 +4156,7 @@
     function updateMasteryStrip() {
       const t = document.getElementById('masteryText');
       if (!t) return;
+      renderDailyQuote();
       const qs = practiceScopeQuestions();
       const total = qs.length;
       let remaining = 0, wrongPending = 0;
@@ -6333,12 +6847,17 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       document.getElementById('setMcDragonChance').value = (s.mcDragonChance == null || isNaN(s.mcDragonChance)) ? 5 : s.mcDragonChance;
       preloadMcSounds();
       document.getElementById('setBgmEnabled').checked = !!s.bgmEnabled;
+      document.getElementById('setPraiseEnabled').checked = s.praiseEnabled !== false && s.motivationEnabled !== false;
+      document.getElementById('setSayingsEnabled').checked = s.sayingsEnabled !== false && s.motivationEnabled !== false;
+      document.getElementById('setLeavesMode').value = s.leavesMode || 'auto';
+      fillBgmSelect();
       document.getElementById('setAnimationsEnabled').checked = s.animationsEnabled !== false;
       document.getElementById('studySettingsModal').classList.remove('hidden');
     }
 
     function closeStudySettingsModal() {
       document.getElementById('studySettingsModal').classList.add('hidden');
+      if (bgmPreviewing) syncBgmState(); // dừng nghe thử, về đúng cài đặt đã lưu
     }
 
     function saveStudySettingsModal() {
@@ -6355,6 +6874,12 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       s.mcSfxEnabled = document.getElementById('setMcEnabled').checked;
       { const c = parseFloat(document.getElementById('setMcDragonChance').value); s.mcDragonChance = isNaN(c) ? 5 : Math.max(0, Math.min(100, c)); }
       s.bgmEnabled = document.getElementById('setBgmEnabled').checked;
+      s.motivationEnabled = true; // cờ cũ, nay tách thành 2 công tắc riêng
+      s.praiseEnabled = document.getElementById('setPraiseEnabled').checked;
+      s.sayingsEnabled = document.getElementById('setSayingsEnabled').checked;
+      s.leavesMode = document.getElementById('setLeavesMode').value || 'auto';
+      s.bgmTrack = document.getElementById('setBgmTrack').value || 'lofi';
+      s.bgmVolume = Math.max(0.05, Math.min(1, (parseInt(document.getElementById('setBgmVolume').value, 10) || 50) / 100));
       s.animationsEnabled = document.getElementById('setAnimationsEnabled').checked;
 
       if (!pomodoroInterval) {
@@ -6363,6 +6888,9 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       }
       applyVisualPreferences();
       syncBgmState();
+      updateQuickBgmBtn();
+      renderDailyQuote();
+      updatePracticeControlButtons();
       saveAllStores();
       closeStudySettingsModal();
       refreshActiveView();
@@ -6436,6 +6964,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
         }
         if (key === 'S') { e.preventDefault(); toggleStarPracticeQuestion(); }
         else if (key === 'N' && practiceAnswered) { e.preventDefault(); toggleExplainBackInput(); }
+        else if (key === 'U' && practiceAnswered) { e.preventDefault(); undoPracticeAnswer(); }
       } else if (!document.getElementById('view-exam').classList.contains('hidden') && activeExam && !activeExam.submitted && !document.getElementById('examPanel-taking').classList.contains('hidden')) {
         const key = e.key.toUpperCase();
         const curQ = activeExam.questions[activeExam.currentIndex];
@@ -6466,6 +6995,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       loadAllStores();
       setTimeout(() => { if (backupIsDue()) { showToast('💾 Đã lâu bạn chưa sao lưu — vào Tổng quan hoặc Ngân hàng đề ➜ Sao lưu.'); try { localStorage.setItem(BACKUP_SNOOZE_KEY, String(Date.now() + 86400000)); } catch (e) {} } }, 2500);
       syncBgmState();
+      updateQuickBgmBtn();
       startStudyTimeTracker();
       renderSubjectTabs();
       updateGlobalStats();
