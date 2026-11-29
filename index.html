@@ -247,19 +247,34 @@
     body.theme-ocean .bg-slate-50 { background-color: #082a38 !important; border-color: #14566e !important; }
     body.theme-ocean .bg-slate-100 { background-color: #0f4054 !important; }
 
-    /* Chế độ tập trung (Focus Mode): Ẩn bớt thanh công cụ gây xao nhãng */
+    /* Chế độ tập trung (Focus Mode): ẩn header, thanh phụ, nút nổi; chỉ còn thanh tiến độ + thanh công cụ nhỏ */
+    body.focus-mode-active header,
     body.focus-mode-active #mainHeaderSubbar,
     body.focus-mode-active #mobileBottomNav,
+    body.focus-mode-active .mp-fab,
     body.focus-mode-active #practiceControlBar > div:first-child {
       display: none !important;
     }
-    /* Focus mode: chỉ giữ lại thanh tiến độ mảnh */
     body.focus-mode-active #practiceControlBar {
       background: transparent !important; border-color: transparent !important; box-shadow: none !important; padding: 0 !important;
     }
-    body.focus-mode-active main {
-      padding-top: 0.75rem;
+    body.focus-mode-active main { padding-top: 3.5rem; }
+    .focus-pill {
+      display: none; position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 40;
+      max-width: calc(100vw - 12px); align-items: center; gap: 6px; padding: 5px 6px 5px 12px;
+      border-radius: 999px; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap;
+      background: rgba(15, 23, 42, .92); backdrop-filter: blur(8px); box-shadow: 0 6px 20px rgba(0,0,0,.25);
     }
+    body.focus-mode-active .focus-pill { display: flex; }
+    .focus-pill .fp-q { color: #cbd5e1; font-weight: 600; }
+    .focus-pill button {
+      border: 0; cursor: pointer; color: #fff; background: rgba(255,255,255,.12);
+      padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; font-family: inherit;
+    }
+    .focus-pill button:hover { background: rgba(255,255,255,.24); }
+    .focus-pill button.on { background: #ef4444; }
+    .focus-pill button.exit { background: #e11d48; }
+    @media (max-width: 420px) { .focus-pill .fp-q { display: none; } }
 
     /* Tắt hiệu ứng chuyển động khi người dùng chọn tắt hiệu ứng */
     body.no-animations * {
@@ -1845,7 +1860,18 @@
   </div>
 
   <!-- Thông báo Toast nổi góc dưới -->
-  <button onclick="mpOpen()" class="fixed right-3 bottom-20 md:bottom-5 z-40 px-4 py-3 rounded-full bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-sm font-extrabold shadow-lg">🎮 Chơi cùng bạn bè</button>
+  <!-- Thanh công cụ nhỏ của chế độ Tập trung -->
+  <div id="focusPill" class="focus-pill" role="toolbar" aria-label="Chế độ tập trung">
+    <span>🎯</span>
+    <span id="focusElapsed" class="tabular-nums" title="Thời gian đã tập trung">00:00</span>
+    <span id="focusQ" class="fp-q"></span>
+    <button id="focusPomoBtn" onclick="togglePomodoroTimer()" title="Bật/tạm dừng Pomodoro">🍅 <span id="focusPomoLbl" class="tabular-nums">25:00</span></button>
+    <button id="focusBgmBtn" onclick="toggleQuickBgm()" title="Bật/tắt nhạc tập trung">🎧</button>
+    <button id="focusFsBtn" onclick="focusToggleFullscreen()" title="Toàn màn hình">⛶</button>
+    <button class="exit" onclick="toggleFocusMode()" title="Thoát (Esc)">Thoát</button>
+  </div>
+
+  <button onclick="mpOpen()" class="mp-fab fixed right-3 bottom-20 md:bottom-5 z-40 px-4 py-3 rounded-full bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-sm font-extrabold shadow-lg">🎮 Chơi cùng bạn bè</button>
   <div id="mpOverlay" class="hidden fixed inset-0 z-50 bg-white overflow-y-auto">
     <div class="sticky top-0 bg-fuchsia-600 text-white px-4 py-3 flex items-center justify-between z-10">
       <b class="text-sm sm:text-base">🎮 Phòng chơi cùng bạn bè</b>
@@ -2442,6 +2468,32 @@
       showToast(`🔤 ${labels[next]}`);
     }
 
+    let focusStartTs = 0, focusTicker = null;
+    function focusDayKey() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function focusTodaySec() { try { const o = JSON.parse(localStorage.getItem('qm_focus_log') || '{}'); return o.date === focusDayKey() ? (o.sec || 0) : 0; } catch (e) { return 0; } }
+    function focusAddToday(sec) { try { localStorage.setItem('qm_focus_log', JSON.stringify({ date: focusDayKey(), sec: focusTodaySec() + sec })); } catch (e) {} }
+    function focusMMSS(t) { return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }
+    function focusMinText(sec) { const m = Math.round(sec / 60); return m < 1 ? 'dưới 1 phút' : m + ' phút'; }
+
+    function focusTick() {
+      const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      set('focusElapsed', focusMMSS(Math.floor((Date.now() - focusStartTs) / 1000)));
+      set('focusQ', (typeof practiceDeck !== 'undefined' && practiceDeck.length) ? 'Câu ' + (practiceIndex + 1) + '/' + practiceDeck.length : '');
+      set('focusPomoLbl', focusMMSS(Math.max(0, pomodoroSec)));
+      const pb = document.getElementById('focusPomoBtn'); if (pb) pb.classList.toggle('on', !!pomodoroInterval);
+      const bb = document.getElementById('focusBgmBtn'), qb = document.getElementById('btnQuickBgm');
+      if (bb && qb) bb.classList.toggle('on', /Đang phát/.test(qb.title || ''));
+      const fb = document.getElementById('focusFsBtn'); if (fb) fb.classList.toggle('on', !!document.fullscreenElement);
+    }
+
+    function focusToggleFullscreen() {
+      const d = document;
+      if (d.fullscreenElement) { d.exitFullscreen && d.exitFullscreen(); }
+      else if (d.documentElement.requestFullscreen) { d.documentElement.requestFullscreen().catch(() => showToast('Trình duyệt không cho phép toàn màn hình')); }
+      else showToast('Thiết bị này không hỗ trợ toàn màn hình');
+    }
+    document.addEventListener('fullscreenchange', () => { if (focusModeEnabled) focusTick(); });
+
     function toggleFocusMode() {
       focusModeEnabled = !focusModeEnabled;
       document.body.classList.toggle('focus-mode-active', focusModeEnabled);
@@ -2449,9 +2501,22 @@
       if (btn) {
         btn.className = focusModeEnabled
           ? 'px-2 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-2xs transition'
-          : 'px-2 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+          : 'px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
       }
-      showToast(focusModeEnabled ? '🎯 Đã bật chế độ Tập trung (bấm 🎯 hoặc Esc để thoát)' : 'Đã thoát chế độ Tập trung');
+      if (focusModeEnabled) {
+        focusStartTs = Date.now();
+        focusTick();
+        focusTicker = setInterval(focusTick, 1000);
+        showToast('🎯 Đã bật chế độ Tập trung (bấm Thoát hoặc Esc để thoát)');
+      } else {
+        clearInterval(focusTicker); focusTicker = null;
+        const sec = Math.floor((Date.now() - focusStartTs) / 1000);
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+        if (sec >= 5) {
+          focusAddToday(sec);
+          showToast('🎯 Phiên này: ' + focusMinText(sec) + ' · Hôm nay: ' + focusMinText(focusTodaySec()));
+        } else showToast('Đã thoát chế độ Tập trung');
+      }
     }
 
     function openQuestionJumpModal() {
