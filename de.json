@@ -1,6 +1,6 @@
 {
   "schemaVersion": "quizmaster_pro_v2",
-  "exportedAt": "2026-11-29T07:45:49.542Z",
+  "exportedAt": "2026-11-29T07:48:12.966Z",
   "bankData": {
     "subjects": [
       {
@@ -4331,367 +4331,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_ygc24",
-            "kind": "theory",
-            "question": "Máy tính điện tử là gì? Em hãy trình bày phân loại máy tính điện tử theo phương pháp truyền thống.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Máy tính điện tử là thiết bị xử lý thông tin tự động theo chương trình đã lưu trữ. Máy tính nhận dữ liệu vào, xử lý bằng các mạch điện tử, lưu trữ dữ liệu   và đưa ra kết quả dưới dạng thông tin.\nTheo phương pháp truyền thống, máy tính điện tử thường được phân loại theo khả năng xử lý và phạm vi sử dụng: siêu máy tính, máy tính lớn, máy tính mini, máy tính cá nhân và máy tính nhúng.\nSiêu máy tính có tốc độ rất cao, dùng cho mô phỏng khoa học, dự báo thời tiết, trí tuệ nhân tạo. Máy tính lớn phục vụ xử lý dữ liệu quy mô lớn trong ngân hàng, hàng không, tổ chức lớn. Máy tính mini có quy mô trung bình, thường dùng trong phòng thí nghiệm hoặc doanh nghiệp. Máy tính cá nhân phục vụ người dùng cá nhân như PC, laptop. Máy tính nhúng được tích hợp trong thiết bị chuyên dụng như điện thoại, ô tô, máy giặt, router.",
-            "explanation": "",
-            "topic": "Kiến thức chung",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_cfo8p",
-            "kind": "theory",
-            "question": "Em hãy mô tả các thành phần cơ bản trong hệ thống máy tính.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Một hệ thống máy tính cơ bản gồm phần cứng, phần mềm và dữ liệu. Về phần cứng, các thành phần chính gồm CPU, bộ nhớ, hệ thống vào/ra và hệ thống bus.\nCPU là bộ xử lý trung tâm, thực hiện lệnh và điều khiển hoạt động của toàn hệ thống. Bộ nhớ gồm bộ nhớ trong và bộ nhớ ngoài, dùng để lưu chương trình, dữ liệu và kết quả xử lý. Thiết bị vào/ra giúp máy tính trao đổi thông tin với bên ngoài, ví dụ bàn phím, chuột, màn hình, máy in, ổ đĩa. Bus là hệ thống đường truyền dùng để trao đổi dữ liệu, địa chỉ và tín hiệu điều khiển giữa các thành phần.\nPhần mềm gồm hệ điều hành, chương trình ứng dụng và các chương trình hệ thống khác. Dữ liệu là thông tin được đưa vào, lưu trữ và xử lý trong máy tính.",
-            "explanation": "",
-            "topic": "Kiến thức chung",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_tx0gy",
-            "kind": "theory",
-            "question": "CPU là gì? Em hãy trình bày cấu trúc cơ bản của CPU.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "CPU là Central Processing Unit, tức bộ xử lý trung tâm của máy tính. CPU có nhiệm vụ thực hiện các lệnh của chương trình, xử lý dữ liệu và điều khiển hoạt động của các thành phần trong hệ thống.\nCấu trúc cơ bản của CPU gồm khối điều khiển CU, khối số học và logic ALU, tập thanh ghi và hệ thống bus nội bộ.\nCU lấy lệnh từ bộ nhớ, giải mã lệnh và phát tín hiệu điều khiển để thực hiện lệnh. ALU thực hiện các phép toán số học như cộng, trừ và các phép logic như AND, OR, NOT, so sánh. Thanh ghi là vùng nhớ tốc độ cao nằm trong CPU, dùng để chứa lệnh, địa chỉ, dữ liệu tạm thời và trạng thái xử lý. Bus nội bộ kết nối các khối bên trong CPU.",
-            "explanation": "",
-            "topic": "Kiến trúc & Phần cứng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_msb41",
-            "kind": "theory",
-            "question": "Em hãy vẽ sơ đồ kiến trúc máy tính của John von Neumann và phân tích các thành phần trong sơ đồ kể trên.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Sơ đồ kiến trúc von Neumann có thể mô tả như sau: Thiết bị vào => CPU <=> Bộ nhớ chính <=> Thiết bị ra. Trong CPU có CU, ALU và các thanh ghi. CPU, bộ nhớ và thiết bị vào/ra liên kết với nhau qua bus dữ liệu, bus địa chỉ và bus điều khiển.\nĐặc trưng quan trọng của kiến trúc von Neumann là chương trình và dữ liệu cùng được lưu trong một bộ nhớ. CPU thực hiện chương trình theo chu trình lấy lệnh, giải mã lệnh và thực hiện lệnh.\nBộ nhớ chính lưu chương trình và dữ liệu đang được xử lý. CU điều khiển việc lấy lệnh, giải mã và điều phối tín hiệu. ALU xử lý phép toán số học, logic. Các thanh ghi lưu tạm thời dữ liệu, lệnh, địa chỉ và trạng thái. Thiết bị vào đưa dữ liệu/chương trình vào máy tính, thiết bị ra đưa kết quả ra ngoài. Hệ thống bus đảm nhiệm truyền địa chỉ, dữ liệu và tín hiệu điều khiển.",
-            "explanation": "",
-            "topic": "Kiến trúc & Phần cứng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_0skp2",
-            "kind": "theory",
-            "question": "Em hãy mô tả nguyên tắc lưu trữ dữ liệu cơ bản trên máy tính cho ví dụ minh hoạ.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Máy tính lưu trữ dữ liệu dưới dạng nhị phân, tức chỉ gồm hai giá trị 0 và 1. Đơn vị nhỏ nhất là bit, 8 bit tạo thành 1 byte. Mọi loại dữ liệu như số, ký tự, âm thanh, hình ảnh đều được mã hóa thành chuỗi bit.\nDữ liệu được lưu trong các ô nhớ hoặc khối nhớ, mỗi vị trí nhớ có một địa chỉ để CPU truy cập. Khi cần xử lý, dữ liệu được nạp từ bộ nhớ vào CPU; sau khi xử lý, kết quả có thể được ghi trở lại bộ nhớ.\nVí dụ, ký tự 'A' trong bảng mã ASCII có mã thập phân 65, biểu diễn nhị phân là 01000001. Số nguyên 5 có thể được biểu diễn là 00000101 trong 8 bit. Một hình ảnh được lưu bằng nhiều điểm ảnh, mỗi điểm ảnh được mã hóa bằng các giá trị màu nhị phân.",
-            "explanation": "",
-            "topic": "Kiến thức chung",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_hq1pz",
-            "kind": "theory",
-            "question": "Thanh ghi trong kiến trúc máy tính là gì? Em hãy phân loại thanh ghi theo chức năng của chúng.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Thanh ghi là vùng nhớ rất nhỏ nhưng có tốc độ rất cao nằm trong CPU. Thanh ghi dùng để lưu tạm thời dữ liệu, lệnh, địa chỉ và thông tin trạng thái trong quá trình CPU xử lý.\nTheo chức năng, thanh ghi có thể chia thành các nhóm chính: thanh ghi dữ liệu, thanh ghi địa chỉ, thanh ghi điều khiển/trạng thái và thanh ghi chuyên dụng.\nThanh ghi dữ liệu lưu toán hạng hoặc kết quả trung gian, ví dụ Accumulator. Thanh ghi địa chỉ lưu địa chỉ ô nhớ, ví dụ MAR, PC, SP. Thanh ghi điều khiển và trạng thái lưu thông tin phục vụ điều khiển CPU, ví dụ IR chứa lệnh hiện hành, PSW/Flags chứa cờ trạng thái. Thanh ghi chuyên dụng phục vụ các nhiệm vụ riêng như bộ đếm chương trình PC, con trỏ ngăn xếp SP.",
-            "explanation": "",
-            "topic": "Kiến trúc & Phần cứng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_yuhbh",
-            "kind": "theory",
-            "question": "Bộ nhớ máy tính là gì? Em hãy trình bày nguyên tắc tổ chức bộ nhớ trong máy tính điện tử.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Bộ nhớ máy tính là nơi lưu trữ chương trình, dữ liệu và kết quả xử lý. Bộ nhớ có thể là bộ nhớ trong như thanh ghi, cache, RAM, ROM hoặc bộ nhớ ngoài như HDD, SSD, USB, đĩa quang.\nNguyên tắc tổ chức bộ nhớ dựa trên các ô nhớ có địa chỉ. Mỗi ô nhớ lưu một lượng dữ liệu nhất định, thường tính theo byte. CPU truy cập bộ nhớ bằng cách đưa địa chỉ lên bus địa chỉ, trao đổi dữ liệu qua bus dữ liệu và điều khiển đọc/ghi qua bus điều khiển.\nBộ nhớ cũng được tổ chức theo phân cấp: cấp càng gần CPU thì tốc độ càng cao, dung lượng càng nhỏ và giá thành trên mỗi bit càng lớn. Thứ tự thường là thanh ghi, cache, RAM, bộ nhớ ngoài.",
-            "explanation": "",
-            "topic": "Kiến thức chung",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_tkvum",
-            "kind": "theory",
-            "question": "Bộ nhớ ROM là gì? Trình bày đặc điểm chính của bộ nhớ ROM thông dụng.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "ROM là Read Only Memory, tức bộ nhớ chỉ đọc hoặc chủ yếu dùng để đọc. ROM thường lưu các chương trình cố định như firmware, BIOS/UEFI, chương trình khởi động thiết bị.\nĐặc điểm chính của ROM là không mất dữ liệu khi mất điện, nội dung ổn định và thường ít thay đổi. ROM có tốc độ đọc tương đối nhanh, nhưng việc ghi hoặc xóa dữ liệu khó hơn RAM.\nMột số loại ROM thông dụng gồm Mask ROM được ghi sẵn khi sản xuất, PROM chỉ lập trình được một lần, EPROM có thể xóa bằng tia cực tím, EEPROM có thể xóa và ghi bằng điện, Flash ROM là dạng EEPROM phổ biến dùng trong BIOS, USB, thẻ nhớ và SSD.",
-            "explanation": "",
-            "topic": "Kiến trúc & Phần cứng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_olqdh",
-            "kind": "theory",
-            "question": "Bộ nhớ RAM là gì? Trình bày cấu tạo của bộ nhớ DRAM.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "RAM là Random Access Memory, tức bộ nhớ truy cập ngẫu nhiên. RAM dùng để lưu chương trình và dữ liệu đang được CPU xử lý. RAM là bộ nhớ khả biến, dữ liệu sẽ mất khi ngắt nguồn điện.\nDRAM là Dynamic RAM, được cấu tạo từ nhiều ô nhớ, mỗi ô nhớ thường gồm một transistor và một tụ điện. Tụ điện lưu điện tích để biểu diễn bit 0 hoặc 1, transistor đóng vai trò công tắc điều khiển truy cập ô nhớ.\nDo điện tích trên tụ bị rò rỉ theo thời gian nên DRAM phải được làm tươi định kỳ. DRAM có mật độ tích hợp cao, dung lượng lớn và giá thành thấp hơn SRAM, vì vậy được dùng phổ biến làm bộ nhớ chính của máy tính.",
-            "explanation": "",
-            "topic": "Kiến trúc & Phần cứng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_3n75r",
-            "kind": "theory",
-            "question": "Bộ nhớ SDRAM là gì? Liệt kê một số loại SDRAM phổ biến hiện nay.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "SDRAM là Synchronous Dynamic RAM, tức DRAM đồng bộ. SDRAM hoạt động đồng bộ với xung nhịp hệ thống hoặc bộ điều khiển bộ nhớ, nhờ đó việc truyền dữ liệu được tổ chức theo nhịp và đạt hiệu quả cao hơn DRAM bất đồng bộ.\nSDRAM có thể xử lý theo từng chu kỳ xung nhịp, hỗ trợ truy cập theo cụm dữ liệu và cải thiện băng thông bộ nhớ.\nMột số loại SDRAM phổ biến gồm SDR SDRAM, DDR SDRAM, DDR2, DDR3, DDR4, DDR5. Trong các thiết bị đồ họa còn có các biến thể như GDDR5, GDDR6.",
-            "explanation": "",
-            "topic": "Kiến trúc & Phần cứng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_7nt32",
-            "kind": "theory",
-            "question": "Em hãy trình bày phân loại bus theo giao thức truyền thông đồ bộ và không đồng bộ.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Theo giao thức truyền thông, bus có thể chia thành bus đồng bộ và bus không đồng bộ.\nBus đồng bộ hoạt động dựa trên một xung nhịp chung. Các thiết bị trao đổi dữ liệu theo các thời điểm xác định của xung clock. Ưu điểm là thiết kế đơn giản, điều khiển dễ, tốc độ cao khi các thiết bị có đặc tính tương đồng. Nhược điểm là kém linh hoạt khi các thiết bị có tốc độ khác nhau.\nBus không đồng bộ không dùng xung nhịp chung mà sử dụng các tín hiệu bắt tay như request/acknowledge để điều phối truyền dữ liệu. Ưu điểm là linh hoạt, phù hợp với thiết bị có tốc độ khác nhau và khoảng cách khác nhau. Nhược điểm là mạch điều khiển phức tạp hơn và có thể chậm hơn do cần trao đổi tín hiệu bắt tay.",
-            "explanation": "",
-            "topic": "Kiến thức chung",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_mosrv",
-            "kind": "theory",
-            "question": "Bus trong kiến trúc máy tính là gì? Em hãy trình bày những đặc điểm cơ bản của Bus trong máy tính.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Bus là hệ thống đường truyền dùng để kết nối và trao đổi thông tin giữa CPU, bộ nhớ và thiết bị vào/ra trong máy tính.\nBus thường gồm ba nhóm chính: bus dữ liệu, bus địa chỉ và bus điều khiển. Bus dữ liệu truyền dữ liệu giữa các thành phần. Bus địa chỉ truyền địa chỉ ô nhớ hoặc địa chỉ thiết bị cần truy cập. Bus điều khiển truyền các tín hiệu điều khiển như đọc, ghi, ngắt, xác nhận.\nCác đặc điểm cơ bản của bus gồm độ rộng bus, tốc độ bus, băng thông, giao thức truyền, phương thức đồng bộ/không đồng bộ và cơ chế phân quyền sử dụng bus. Độ rộng bus dữ liệu ảnh hưởng đến lượng dữ liệu truyền trong một lần, còn độ rộng bus địa chỉ ảnh hưởng đến không gian địa chỉ có thể truy cập.",
-            "explanation": "",
-            "topic": "Kiến trúc & Phần cứng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_srl58",
-            "kind": "theory",
-            "question": "Em hãy trình bày các chu kỳ chính trong quá trình CPU hoạt động.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "CPU hoạt động chủ yếu theo chu trình lệnh. Các chu kỳ chính gồm lấy lệnh, giải mã lệnh, thực hiện lệnh và ghi kết quả. Trong nhiều tài liệu còn tách thêm chu kỳ truy cập bộ nhớ và chu kỳ xử lý ngắt.\nỞ chu kỳ lấy lệnh, CPU dùng PC để lấy lệnh từ bộ nhớ vào thanh ghi lệnh IR, sau đó cập nhật PC. Ở chu kỳ giải mã, CU phân tích mã lệnh để xác định thao tác cần thực hiện và toán hạng liên quan.\nỞ chu kỳ thực hiện, CPU thực hiện phép toán trong ALU, truy cập bộ nhớ hoặc điều khiển vào/ra tùy theo lệnh. Ở chu kỳ ghi kết quả, kết quả được ghi vào thanh ghi hoặc bộ nhớ. Nếu có ngắt, CPU lưu trạng thái hiện tại, chuyển sang chương trình phục vụ ngắt rồi quay lại chương trình đang chạy.",
-            "explanation": "",
-            "topic": "Kiến trúc & Phần cứng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_avs8z",
-            "kind": "theory",
-            "question": "Ổ cứng HDD (Hard Disk Drive) là gì? Em hãy trình bày cấu tạo của ổ cứng HDD.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "HDD là thiết bị lưu trữ dữ liệu dùng nguyên lý từ tính trên các đĩa quay. HDD là bộ nhớ ngoài, có dung lượng lớn và dữ liệu không mất khi mất điện.\nCấu tạo cơ bản của HDD gồm các đĩa từ, trục quay, đầu đọc/ghi, cần di chuyển đầu từ, mô tơ quay đĩa, mạch điều khiển và vỏ bảo vệ.\nĐĩa từ là nơi lưu dữ liệu trên các bề mặt phủ vật liệu từ. Trục quay làm các đĩa quay với tốc độ cao. Đầu đọc/ghi ghi dữ liệu bằng cách thay đổi trạng thái từ và đọc dữ liệu bằng cách cảm nhận sự thay đổi từ tính. Cần di chuyển đưa đầu đọc/ghi đến đúng vị trí. Mạch điều khiển quản lý truyền dữ liệu, định vị đầu từ, kiểm soát lỗi và giao tiếp với máy tính.",
-            "explanation": "",
-            "topic": "Kiến thức chung",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_ya27d",
-            "kind": "theory",
-            "question": "Đĩa từ là gì? Em hãy trình bày đặc điểm của đĩa từ.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Đĩa từ là phương tiện lưu trữ dữ liệu bằng cách sử dụng vật liệu có khả năng nhiễm từ. Dữ liệu được biểu diễn bằng các trạng thái từ hóa khác nhau trên bề mặt đĩa.\nĐĩa từ thường có dạng tròn, bề mặt được phủ lớp vật liệu từ và được chia thành các rãnh, cung từ và khối dữ liệu để quản lý lưu trữ.\nĐặc điểm của đĩa từ là có dung lượng lớn, lưu trữ không mất dữ liệu khi mất điện, giá thành trên mỗi GB thấp. Tuy nhiên, do có bộ phận cơ khí quay và đầu đọc/ghi di chuyển nên tốc độ truy cập chậm hơn bộ nhớ bán dẫn, dễ bị ảnh hưởng bởi va đập và có độ trễ tìm kiếm.",
-            "explanation": "",
-            "topic": "Kiến thức chung",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_5megj",
-            "kind": "theory",
-            "question": "Em hãy trình bày nguyên lý hoạt động của ổ cứng HDD (Hard Disk Drive).",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "HDD hoạt động dựa trên nguyên lý ghi và đọc dữ liệu bằng từ tính trên bề mặt đĩa quay.\nKhi ghi dữ liệu, mạch điều khiển chuyển dữ liệu nhị phân thành tín hiệu điều khiển đầu ghi. Đầu ghi tạo ra từ trường làm thay đổi hướng từ hóa của các vùng nhỏ trên bề mặt đĩa, biểu diễn bit 0 và 1.\nKhi đọc dữ liệu, đĩa quay với tốc độ cao, đầu đọc di chuyển đến đúng rãnh và cảm nhận sự thay đổi từ tính trên bề mặt đĩa. Tín hiệu thu được được khuếch đại, giải mã và truyền về máy tính. Quá trình truy cập gồm thời gian di chuyển đầu từ đến đúng rãnh, thời gian chờ vùng dữ liệu quay tới đầu đọc và thời gian truyền dữ liệu.",
-            "explanation": "",
-            "topic": "Kiến thức chung",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_819az",
-            "kind": "theory",
-            "question": "Đĩa quang là gì? Em hãy trình bày nguyên lý chế tạo của đĩa quang.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Đĩa quang là thiết bị lưu trữ dữ liệu dùng tia laser để đọc hoặc ghi dữ liệu, ví dụ CD, DVD, Blu-ray.\nNguyên lý chế tạo đĩa quang dựa trên việc tạo ra các vùng có khả năng phản xạ ánh sáng khác nhau trên bề mặt đĩa. Với đĩa sản xuất hàng loạt, dữ liệu được ép khuôn thành các pit và land trên lớp nền. Pit là vùng lõm, land là vùng phẳng; sự thay đổi phản xạ giữa chúng biểu diễn dữ liệu.\nVới đĩa ghi một lần hoặc ghi lại, lớp vật liệu ghi có thể thay đổi tính chất quang học khi bị tia laser tác động. Khi đọc, tia laser chiếu lên bề mặt đĩa, cảm biến đo cường độ ánh sáng phản xạ để chuyển thành tín hiệu nhị phân.",
-            "explanation": "",
-            "topic": "Thiết bị & Cáp mạng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_mpmlv",
-            "kind": "theory",
-            "question": "Bộ nhớ Cache là gì? Em hãy trình bày những đặc trưng cơ bản của bộ nhớ Cache.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Cache là bộ nhớ tốc độ cao nằm giữa CPU và bộ nhớ chính, dùng để lưu tạm thời các dữ liệu và lệnh được truy cập thường xuyên. Mục đích của cache là giảm thời gian truy cập bộ nhớ và tăng hiệu năng CPU.\nCache hoạt động dựa trên nguyên lý cục bộ: chương trình thường truy cập lại dữ liệu/lệnh vừa dùng và các dữ liệu/lệnh ở gần nhau trong bộ nhớ.\nĐặc trưng cơ bản của cache gồm dung lượng nhỏ hơn RAM nhưng tốc độ cao hơn, thường được chia thành nhiều cấp như L1, L2, L3. Các thông số quan trọng gồm kích thước dòng cache, độ kết hợp, chính sách thay thế, chính sách ghi và tỷ lệ trúng cache. Cache hit xảy ra khi dữ liệu cần tìm có trong cache, cache miss xảy ra khi phải lấy dữ liệu từ bộ nhớ chính.",
-            "explanation": "",
-            "topic": "Kiến trúc & Phần cứng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_bwlfl",
-            "kind": "theory",
-            "question": "Em hãy trình bày chức năng cơ bản của CPU trong kiến trúc máy tính.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "CPU có chức năng thực hiện chương trình và điều khiển toàn bộ hoạt động của hệ thống máy tính.\nCác chức năng cơ bản gồm lấy lệnh từ bộ nhớ, giải mã lệnh, thực hiện lệnh, xử lý dữ liệu, điều khiển trao đổi dữ liệu giữa các thành phần và xử lý ngắt.\nCPU thực hiện các phép toán số học và logic trong ALU, điều khiển hoạt động của bộ nhớ và thiết bị vào/ra thông qua CU, lưu trữ tạm thời dữ liệu trong các thanh ghi, đồng thời duy trì trạng thái xử lý của chương trình. Nhờ CPU, máy tính có thể chạy hệ điều hành, chương trình ứng dụng và xử lý các tác vụ theo yêu cầu.",
-            "explanation": "",
-            "topic": "Kiến trúc & Phần cứng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_30kwt",
-            "kind": "theory",
-            "question": "Em hãy trình bày các phương pháp điều khiển vào ra.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Các phương pháp điều khiển vào/ra phổ biến gồm vào/ra theo chương trình, vào/ra bằng ngắt và vào/ra bằng truy nhập trực tiếp bộ nhớ DMA.\nVào/ra theo chương trình là phương pháp CPU trực tiếp kiểm tra trạng thái thiết bị và thực hiện truyền dữ liệu. Cách này đơn giản nhưng làm CPU phải chờ thiết bị, hiệu quả thấp.\nVào/ra bằng ngắt cho phép thiết bị phát tín hiệu ngắt khi cần CPU phục vụ. CPU không phải liên tục kiểm tra thiết bị nên hiệu quả hơn. DMA cho phép bộ điều khiển DMA truyền dữ liệu trực tiếp giữa thiết bị vào/ra và bộ nhớ chính, CPU chỉ tham gia khởi tạo và xử lý khi truyền xong, nhờ đó phù hợp với khối dữ liệu lớn.",
-            "explanation": "",
-            "topic": "Kiến thức chung",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_b0vxa",
-            "kind": "theory",
-            "question": "Em hãy trình bày cách hoạt động của phương pháp vào/ra dữ liệu bằng cách truy nhập trực tiếp bộ nhớ DMA (Direct Memory Access).",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "DMA là phương pháp cho phép thiết bị vào/ra trao đổi dữ liệu trực tiếp với bộ nhớ chính mà không cần CPU truyền từng byte hoặc từng word.\nQuá trình DMA thường diễn ra như sau: CPU thiết lập cho bộ điều khiển DMA các thông tin cần thiết như địa chỉ bộ nhớ bắt đầu, số lượng dữ liệu cần truyền, hướng truyền và thiết bị liên quan. Sau đó CPU trao quyền sử dụng bus cho bộ điều khiển DMA.\nBộ điều khiển DMA trực tiếp thực hiện truyền dữ liệu giữa thiết bị và bộ nhớ. Khi truyền xong hoặc có lỗi, DMA gửi tín hiệu ngắt để báo cho CPU. Phương pháp này giảm tải cho CPU và tăng tốc độ truyền dữ liệu, đặc biệt khi làm việc với ổ đĩa, card mạng, âm thanh hoặc thiết bị ngoại vi tốc độ cao.",
-            "explanation": "",
-            "topic": "Kiến thức chung",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_qn0th",
-            "kind": "theory",
-            "question": "Em hãy trình bày các kiểu thực hiện vào ra sử dụng DMA.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Các kiểu thực hiện DMA phổ biến gồm DMA theo khối, DMA ăn cắp chu kỳ và DMA trong suốt.\nDMA theo khối chuyển cả một khối dữ liệu liên tục sau khi DMA giành được quyền sử dụng bus. Cách này có tốc độ truyền cao nhưng CPU có thể bị tạm dừng lâu hơn.\nDMA ăn cắp chu kỳ truyền từng đơn vị dữ liệu bằng cách chiếm một số chu kỳ bus xen kẽ với hoạt động của CPU. CPU vẫn tiếp tục làm việc nhưng chậm hơn. DMA trong suốt chỉ truyền dữ liệu khi CPU không sử dụng bus, nên ít ảnh hưởng đến CPU nhưng tốc độ truyền có thể thấp hơn.",
-            "explanation": "",
-            "topic": "Kiến thức chung",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_vw3g1",
-            "kind": "theory",
-            "question": "Em hãy trình bày các kiểu ghép nối thiết bị ngoại vi trong hệ thống máy tính điện tử.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Ghép nối thiết bị ngoại vi là cách kết nối thiết bị bên ngoài với hệ thống máy tính để trao đổi dữ liệu và tín hiệu điều khiển.\nCó thể phân loại theo phương thức truyền dữ liệu gồm ghép nối song song và ghép nối nối tiếp. Ghép nối song song truyền nhiều bit cùng lúc trên nhiều đường tín hiệu, ví dụ cổng LPT. Ghép nối nối tiếp truyền từng bit theo thời gian trên ít đường tín hiệu hơn, ví dụ RS-232, USB, SATA.\nCó thể phân loại theo cách quản lý vào/ra gồm ghép nối qua cổng vào/ra chuyên dụng và ghép nối ánh xạ bộ nhớ. Ngoài ra còn có ghép nối trong máy như PCI/PCIe, SATA và ghép nối ngoài như USB, HDMI, Ethernet, PS/2.",
-            "explanation": "",
-            "topic": "Kiến thức chung",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_wss3x",
-            "kind": "theory",
-            "question": "Em hãy trình bày đặc điểm của cổng song song LPT trên máy tính.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Cổng song song LPT là cổng giao tiếp truyền dữ liệu song song, trước đây thường dùng để kết nối máy in với máy tính.\nĐặc điểm của LPT là truyền nhiều bit dữ liệu đồng thời, thường là 8 bit trên các đường dữ liệu riêng. Cổng này có các đường tín hiệu điều khiển và trạng thái để phối hợp giữa máy tính và thiết bị ngoại vi.\nLPT có tốc độ cao hơn các cổng nối tiếp đời cũ trong phạm vi ngắn, nhưng dây cáp nhiều lõi, khoảng cách truyền hạn chế và dễ bị nhiễu hơn khi kéo dài. Hiện nay LPT hầu như đã được thay thế bằng USB và các giao tiếp hiện đại hơn.",
-            "explanation": "",
-            "topic": "Giao thức & Cổng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_qs5d1",
-            "kind": "theory",
-            "question": "Em hãy trình bày đặc điểm của cổng nối tiếp (Serial) trên máy tính.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Cổng nối tiếp là cổng giao tiếp truyền dữ liệu từng bit theo thứ tự thời gian trên một hoặc một số ít đường truyền.\nCổng serial truyền thống trên PC thường theo chuẩn RS-232, dùng đầu nối DB9 hoặc DB25. Dữ liệu được truyền theo khung gồm bit bắt đầu, các bit dữ liệu, có thể có bit kiểm tra chẵn lẻ và bit kết thúc.\nĐặc điểm của cổng nối tiếp là cấu trúc dây đơn giản, truyền được khoảng cách xa hơn cổng song song đời cũ, nhưng tốc độ thường thấp hơn. Cổng này từng được dùng cho modem, chuột serial, thiết bị đo, thiết bị công nghiệp. Ngày nay nhiều ứng dụng đã chuyển sang USB, nhưng giao tiếp serial vẫn phổ biến trong hệ thống nhúng và điều khiển.",
-            "explanation": "",
-            "topic": "Giao thức & Cổng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_lnmml",
-            "kind": "theory",
-            "question": "Em hãy trình bày đặc điểm của cổng bàn phím PS2 trên máy tính.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Cổng PS/2 là cổng kết nối bàn phím hoặc chuột với máy tính, sử dụng đầu nối mini-DIN 6 chân.\nPS/2 truyền dữ liệu theo kiểu nối tiếp đồng bộ, có đường dữ liệu và đường xung nhịp riêng. Thiết bị như bàn phím tạo mã quét khi người dùng nhấn hoặc nhả phím và gửi về máy tính.\nĐặc điểm của PS/2 là đơn giản, độ trễ thấp, từng rất phổ biến trên máy tính để bàn. Tuy nhiên PS/2 không hỗ trợ cắm nóng tốt như USB và hiện nay đã được USB thay thế trong phần lớn máy tính hiện đại.",
-            "explanation": "",
-            "topic": "Giao thức & Cổng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_b9rx3",
-            "kind": "theory",
-            "question": "Em hãy trình bày mô hình phân cấp bộ nhớ.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Mô hình phân cấp bộ nhớ sắp xếp các loại bộ nhớ theo tốc độ, dung lượng, giá thành và mức độ gần CPU.\nTừ trên xuống dưới thường gồm: thanh ghi CPU, bộ nhớ cache L1/L2/L3, bộ nhớ chính RAM, bộ nhớ ngoài như SSD/HDD và bộ nhớ lưu trữ phụ như đĩa quang, băng từ hoặc lưu trữ mạng.\nCấp trên có tốc độ rất cao, thời gian truy cập nhỏ, dung lượng ít và giá thành cao. Cấp dưới có dung lượng lớn hơn, giá thành thấp hơn nhưng tốc độ chậm hơn. Mục tiêu của phân cấp bộ nhớ là tạo cảm giác hệ thống có bộ nhớ vừa nhanh vừa lớn bằng cách tận dụng nguyên lý cục bộ của chương trình.",
-            "explanation": "",
-            "topic": "Kiến thức chung",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_pq6jk",
-            "kind": "theory",
-            "question": "Em hãy trình bày cấu tạo bộ nhớ RAM (Random Access Memory).",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "RAM là bộ nhớ bán dẫn dùng để lưu dữ liệu và chương trình đang được xử lý. RAM gồm nhiều ô nhớ, mỗi ô nhớ lưu một bit hoặc một nhóm bit. Các ô nhớ được tổ chức thành hàng, cột và được truy cập thông qua mạch giải mã địa chỉ.\nCấu tạo chung của RAM gồm ma trận ô nhớ, mạch giải mã hàng/cột, mạch đọc/ghi, bộ đệm dữ liệu, mạch điều khiển và các đường địa chỉ, dữ liệu, điều khiển.\nCó hai loại RAM chính là SRAM và DRAM. SRAM dùng các mạch chốt flip-flop để lưu bit, tốc độ cao nhưng tốn diện tích và giá thành cao, thường dùng làm cache. DRAM dùng tụ điện và transistor để lưu bit, cần làm tươi định kỳ, mật độ cao và giá rẻ hơn, thường dùng làm bộ nhớ chính.",
-            "explanation": "",
-            "topic": "Kiến trúc & Phần cứng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_4fjsv",
-            "kind": "theory",
-            "question": "Kiến trúc tập lệnh là gì? Em hãy trình bày các yếu tố quan trọng trong kiến trúc tập lệnh.",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Kiến trúc tập lệnh, hay ISA, là phần giao diện giữa phần cứng CPU và phần mềm. ISA quy định tập lệnh mà CPU có thể hiểu và thực hiện, cách biểu diễn lệnh, dữ liệu, thanh ghi và các chế độ địa chỉ.\nCác yếu tố quan trọng trong ISA gồm tập lệnh, định dạng lệnh, kiểu dữ liệu, tập thanh ghi, chế độ địa chỉ, cách truy cập bộ nhớ, cơ chế vào/ra và xử lý ngắt/ngoại lệ.\nTập lệnh gồm các nhóm lệnh như truyền dữ liệu, số học, logic, rẽ nhánh, điều khiển và vào/ra. Định dạng lệnh quy định mã lệnh và các trường toán hạng. Chế độ địa chỉ quy định cách xác định toán hạng, ví dụ tức thời, trực tiếp, gián tiếp, thanh ghi, chỉ số. ISA ảnh hưởng trực tiếp đến trình biên dịch, hệ điều hành và khả năng tương thích phần mềm.",
-            "explanation": "",
-            "topic": "Kiến trúc & Phần cứng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_x1mzj",
-            "kind": "theory",
-            "question": "Em hãy trình bày cấu trúc chính của CPU (Central Processing Unit).",
-            "options": {},
-            "answer": "",
-            "theoryAnswer": "Cấu trúc chính của CPU gồm khối điều khiển CU, khối số học và logic ALU, hệ thống thanh ghi, bus nội bộ và trong CPU hiện đại còn có cache, đơn vị quản lý bộ nhớ và các đơn vị thực thi chuyên biệt.\nCU điều khiển quá trình lấy lệnh, giải mã lệnh, phát tín hiệu điều khiển và phối hợp các thành phần. ALU thực hiện phép toán số học và logic. Thanh ghi lưu trữ tạm thời lệnh, dữ liệu, địa chỉ và trạng thái.\nBus nội bộ truyền dữ liệu giữa các khối trong CPU. Cache giúp CPU truy cập nhanh dữ liệu và lệnh thường dùng. Các CPU hiện đại có thể có nhiều lõi, mỗi lõi có CU, ALU, thanh ghi riêng và chia sẻ một số cấp cache để tăng khả năng xử lý song song.\nKIẾN TRÚC MÁY TÍNH",
-            "explanation": "",
-            "topic": "Kiến trúc & Phần cứng",
-            "starred": false,
-            "note": ""
-          },
-          {
-            "id": "q_1795938313807_ivysn",
+            "id": "q_1795938482470_sifx4",
             "kind": "theory",
             "question": "Máy tính điện tử là gì? Phân loại theo truyền thống",
             "options": {},
@@ -4703,7 +4343,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_88ane",
+            "id": "q_1795938482470_vfysn",
             "kind": "theory",
             "question": "Các thành phần cơ bản trong hệ thống máy tính",
             "options": {},
@@ -4715,7 +4355,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_iisf4",
+            "id": "q_1795938482470_1r7jr",
             "kind": "theory",
             "question": "CPU là gì? Cấu trúc cơ bản của CPU",
             "options": {},
@@ -4727,7 +4367,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_tiw4u",
+            "id": "q_1795938482470_uwvq4",
             "kind": "theory",
             "question": "Sơ đồ kiến trúc John von Neumann",
             "options": {},
@@ -4739,7 +4379,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_kvdnp",
+            "id": "q_1795938482470_924kg",
             "kind": "theory",
             "question": "Nguyên tắc lưu trữ dữ liệu",
             "options": {},
@@ -4751,7 +4391,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_59ezk",
+            "id": "q_1795938482470_goym4",
             "kind": "theory",
             "question": "Thanh ghi và phân loại",
             "options": {},
@@ -4763,7 +4403,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_ubaxv",
+            "id": "q_1795938482470_wemw7",
             "kind": "theory",
             "question": "Bộ nhớ máy tính và nguyên tắc tổ chức",
             "options": {},
@@ -4775,7 +4415,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_1tdjq",
+            "id": "q_1795938482470_y3t66",
             "kind": "theory",
             "question": "Bộ nhớ ROM",
             "options": {},
@@ -4787,7 +4427,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_0671w",
+            "id": "q_1795938482470_k652w",
             "kind": "theory",
             "question": "Bộ nhớ RAM và cấu tạo DRAM",
             "options": {},
@@ -4799,7 +4439,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_2wymr",
+            "id": "q_1795938482470_xf09b",
             "kind": "theory",
             "question": "Bộ nhớ SDRAM",
             "options": {},
@@ -4811,7 +4451,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_rmij3",
+            "id": "q_1795938482470_zquba",
             "kind": "theory",
             "question": "Phân loại bus theo giao thức",
             "options": {},
@@ -4823,7 +4463,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_iolyw",
+            "id": "q_1795938482470_s0h0p",
             "kind": "theory",
             "question": "Bus và các đặc điểm cơ bản",
             "options": {},
@@ -4835,7 +4475,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_va0vn",
+            "id": "q_1795938482470_yses5",
             "kind": "theory",
             "question": "Các chu kỳ chính của CPU",
             "options": {},
@@ -4847,7 +4487,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_ooaai",
+            "id": "q_1795938482470_7zb6m",
             "kind": "theory",
             "question": "Ổ cứng HDD",
             "options": {},
@@ -4859,7 +4499,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_gcp81",
+            "id": "q_1795938482470_twe4t",
             "kind": "theory",
             "question": "Đĩa từ là gì? Đặc điểm",
             "options": {},
@@ -4871,7 +4511,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_hyjsg",
+            "id": "q_1795938482470_09gdb",
             "kind": "theory",
             "question": "Nguyên lý hoạt động ổ cứng HDD",
             "options": {},
@@ -4883,7 +4523,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_h71mk",
+            "id": "q_1795938482470_2ifj9",
             "kind": "theory",
             "question": "Đĩa quang và nguyên lý chế tạo",
             "options": {},
@@ -4895,7 +4535,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_c68y8",
+            "id": "q_1795938482470_e6n2p",
             "kind": "theory",
             "question": "Bộ nhớ Cache",
             "options": {},
@@ -4907,7 +4547,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_dsaq9",
+            "id": "q_1795938482470_vrtb7",
             "kind": "theory",
             "question": "Chức năng cơ bản của CPU",
             "options": {},
@@ -4919,7 +4559,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_bis1y",
+            "id": "q_1795938482470_zik32",
             "kind": "theory",
             "question": "Các phương pháp điều khiển vào/ra",
             "options": {},
@@ -4931,7 +4571,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_xvf4q",
+            "id": "q_1795938482470_ten8p",
             "kind": "theory",
             "question": "Nguyên lý hoạt động của DMA",
             "options": {},
@@ -4943,7 +4583,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_8vbsw",
+            "id": "q_1795938482470_4f33d",
             "kind": "theory",
             "question": "Các kiểu thực hiện DMA",
             "options": {},
@@ -4955,7 +4595,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_i0a4w",
+            "id": "q_1795938482470_kuhp9",
             "kind": "theory",
             "question": "Ghép nối thiết bị ngoại vi",
             "options": {},
@@ -4967,7 +4607,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_lbnrq",
+            "id": "q_1795938482470_bl4tz",
             "kind": "theory",
             "question": "Đặc điểm cổng song song LPT",
             "options": {},
@@ -4979,7 +4619,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_izj6n",
+            "id": "q_1795938482471_06755",
             "kind": "theory",
             "question": "Đặc điểm cổng nối tiếp (Serial)",
             "options": {},
@@ -4991,7 +4631,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_wlmik",
+            "id": "q_1795938482471_hoggq",
             "kind": "theory",
             "question": "Đặc điểm cổng PS/2",
             "options": {},
@@ -5003,7 +4643,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_t3263",
+            "id": "q_1795938482471_zn1d8",
             "kind": "theory",
             "question": "Mô hình phân cấp bộ nhớ",
             "options": {},
@@ -5015,7 +4655,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_3jglf",
+            "id": "q_1795938482471_dmd6a",
             "kind": "theory",
             "question": "Cấu tạo bộ nhớ RAM",
             "options": {},
@@ -5027,7 +4667,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_p0jeh",
+            "id": "q_1795938482471_fohdh",
             "kind": "theory",
             "question": "Kiến trúc tập lệnh (ISA)",
             "options": {},
@@ -5039,7 +4679,7 @@
             "note": ""
           },
           {
-            "id": "q_1795938313807_6oo8e",
+            "id": "q_1795938482471_nwzos",
             "kind": "theory",
             "question": "Cấu trúc chính CPU hiện đại",
             "options": {},
@@ -21242,7 +20882,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_ygc24": {
+    "q_1795938482470_sifx4": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21252,7 +20892,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_cfo8p": {
+    "q_1795938482470_vfysn": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21262,7 +20902,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_tx0gy": {
+    "q_1795938482470_1r7jr": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21272,7 +20912,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_msb41": {
+    "q_1795938482470_uwvq4": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21282,7 +20922,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_0skp2": {
+    "q_1795938482470_924kg": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21292,7 +20932,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_hq1pz": {
+    "q_1795938482470_goym4": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21302,7 +20942,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_yuhbh": {
+    "q_1795938482470_wemw7": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21312,7 +20952,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_tkvum": {
+    "q_1795938482470_y3t66": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21322,7 +20962,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_olqdh": {
+    "q_1795938482470_k652w": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21332,7 +20972,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_3n75r": {
+    "q_1795938482470_xf09b": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21342,7 +20982,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_7nt32": {
+    "q_1795938482470_zquba": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21352,7 +20992,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_mosrv": {
+    "q_1795938482470_s0h0p": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21362,7 +21002,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_srl58": {
+    "q_1795938482470_yses5": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21372,7 +21012,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_avs8z": {
+    "q_1795938482470_7zb6m": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21382,7 +21022,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_ya27d": {
+    "q_1795938482470_twe4t": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21392,7 +21032,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_5megj": {
+    "q_1795938482470_09gdb": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21402,7 +21042,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_819az": {
+    "q_1795938482470_2ifj9": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21412,7 +21052,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_mpmlv": {
+    "q_1795938482470_e6n2p": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21422,7 +21062,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_bwlfl": {
+    "q_1795938482470_vrtb7": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21432,7 +21072,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_30kwt": {
+    "q_1795938482470_zik32": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21442,7 +21082,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_b0vxa": {
+    "q_1795938482470_ten8p": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21452,7 +21092,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_qn0th": {
+    "q_1795938482470_4f33d": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21462,7 +21102,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_vw3g1": {
+    "q_1795938482470_kuhp9": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21472,7 +21112,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_wss3x": {
+    "q_1795938482470_bl4tz": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21482,7 +21122,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_qs5d1": {
+    "q_1795938482471_06755": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21492,7 +21132,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_lnmml": {
+    "q_1795938482471_hoggq": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21502,7 +21142,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_b9rx3": {
+    "q_1795938482471_zn1d8": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21512,7 +21152,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_pq6jk": {
+    "q_1795938482471_dmd6a": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21522,7 +21162,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_4fjsv": {
+    "q_1795938482471_fohdh": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21532,307 +21172,7 @@
       "wrongCount": 0,
       "streakAfterError": 2
     },
-    "q_1795938313807_x1mzj": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_ivysn": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_88ane": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_iisf4": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_tiw4u": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_kvdnp": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_59ezk": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_ubaxv": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_1tdjq": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_0671w": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_2wymr": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_rmij3": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_iolyw": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_va0vn": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_ooaai": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_gcp81": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_hyjsg": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_h71mk": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_c68y8": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_dsaq9": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_bis1y": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_xvf4q": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_8vbsw": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_i0a4w": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_lbnrq": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_izj6n": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_wlmik": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_t3263": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_3jglf": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_p0jeh": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 0,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "q_1795938313807_6oo8e": {
+    "q_1795938482471_nwzos": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.5,
@@ -21858,7 +21198,7 @@
         "correct": 172
       },
       "2026-11-29": {
-        "seconds": 4710,
+        "seconds": 4780,
         "answered": 361,
         "correct": 309
       }
