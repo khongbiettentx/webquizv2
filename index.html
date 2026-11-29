@@ -15,7 +15,10 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Lora:ital,wght@1,500;1,600&display=swap');
+
+    /* Chữ serif có đủ dấu tiếng Việt (Georgia thiếu ố, ế... nên bị tách dấu) */
+    .font-serif { font-family: 'Lora', 'Noto Serif', 'Times New Roman', Times, serif !important; }
 
     * {
       box-sizing: border-box;
@@ -1740,7 +1743,7 @@
 
         <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
           <div>
-            <div class="font-bold text-slate-800">📜 Thành ngữ & lời dạy</div>
+            <div class="font-bold text-slate-800">📜 Thành ngữ & lời Bác dạy</div>
             <div class="text-xs text-slate-500">Hiện khi trả lời sai, ở "lời dạy hôm nay" và màn tổng kết</div>
           </div>
           <input id="setSayingsEnabled" type="checkbox" class="w-4 h-4 accent-indigo-600">
