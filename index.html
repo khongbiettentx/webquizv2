@@ -718,7 +718,7 @@
           <div id="masteryBarDone" class="h-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
           <div id="masteryBarWrong" class="h-full bg-rose-400 transition-all duration-300" style="width:0%"></div>
         </div>
-        <div id="dailyQuote" class="hidden mt-1.5 text-[11px] italic text-slate-500 leading-relaxed"></div>
+        <div id="dailyQuote" class="hidden mt-1.5 text-[11px] text-slate-500 leading-relaxed"></div>
       </div>
 
       <!-- Thanh trạng thái kiểu Kahoot -->
@@ -750,7 +750,7 @@
         </div>
         <div id="podiumStages" class="flex flex-wrap items-end justify-center gap-3 sm:gap-5 pt-4 max-w-lg mx-auto"></div>
         <div id="podiumReview" class="hidden max-w-lg mx-auto text-left space-y-2"></div>
-        <p id="podiumQuote" class="hidden max-w-lg mx-auto text-xs sm:text-sm italic text-amber-200 leading-relaxed"></p>
+        <p id="podiumQuote" class="hidden max-w-lg mx-auto text-center text-xs sm:text-sm leading-relaxed"></p>
         <div class="flex flex-wrap justify-center gap-3 pt-2">
           <button id="btnPodiumRetryWrong" onclick="retryWrongFromPodium()" class="hidden px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs sm:text-sm">
             🔁 Ôn lại câu sai
@@ -3609,7 +3609,18 @@
 
     function motivFormat(it) {
       if (typeof it === 'string') return it;
-      return '“' + it.t + '”' + (it.by ? ' — ' + it.by : '');
+      return '“' + it.t + '”' + (it.by && !it.bac ? ' — ' + it.by : '');
+    }
+
+    // Trình bày lời dạy trang trọng: chỉ ghi câu trích, không ghi tên người nói
+    function bacQuoteHTML(it, dark) {
+      const gold = dark ? '#fcd34d' : '#b45309';
+      const txt = dark ? 'text-amber-100' : 'text-slate-700';
+      const line = '<span class="block mx-auto h-px w-16" style="background:linear-gradient(90deg,transparent,' + gold + ',transparent)"></span>';
+      return '<span class="block not-italic text-[11px] leading-none" style="color:' + gold + '">★</span>' +
+        '<span class="block my-1">' + line + '</span>' +
+        '<span class="block font-serif italic ' + txt + '">“' + escapeHTML(it.t) + '”</span>' +
+        '<span class="block mt-1">' + line + '</span>';
     }
 
     function praiseOn() { const s = studyLogsAndSettings.settings; return s.praiseEnabled !== false && s.motivationEnabled !== false; }
@@ -3643,7 +3654,7 @@
       if (!sayingsOn()) { el.classList.add('hidden'); return; }
       const day = Math.floor((Date.now() + 7 * 3600000) / 86400000);
       const it = MOTIV_DAILY[day % MOTIV_DAILY.length];
-      el.innerHTML = (it.bac ? '<b class="not-italic text-slate-700">Lời Bác Hồ dạy:</b> ' : '💬 ') + escapeHTML(motivFormat(it));
+      el.innerHTML = it.bac ? bacQuoteHTML(it, false) : '💬 ' + escapeHTML(motivFormat(it));
       el.classList.remove('hidden');
     }
 
@@ -3651,7 +3662,7 @@
       const el = document.getElementById('podiumQuote');
       if (!el) return;
       if (!sayingsOn()) { el.classList.add('hidden'); return; }
-      el.innerHTML = '<b class="not-italic text-amber-300">Lời Bác Hồ dạy:</b> ' + escapeHTML(motivFormat(motivPick(MOTIV_BAC, 'podium')));
+      el.innerHTML = bacQuoteHTML(motivPick(MOTIV_BAC, 'podium'), true);
       el.classList.remove('hidden');
     }
 
