@@ -6697,6 +6697,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       { urls: 'stun:stun.l.google.com:19302' },
       { urls: 'stun:stun1.l.google.com:19302' },
       { urls: 'stun:stun2.l.google.com:19302' },
+      { urls: 'stun:stun.cloudflare.com:3478' },
       {
         urls: 'turn:openrelay.metered.ca:80',
         username: 'openrelayproject',
@@ -6713,6 +6714,17 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
         credential: 'openrelayproject'
       }
     ];
+    // TURN thật cho người ra đề: dán link API lấy iceServers (vd Metered: https://TENAPP.metered.live/api/v1/turn/credentials?apiKey=KEY)
+    // Để trống nếu chưa có. Mọi người chơi sẽ tự dùng chung cấu hình này, không phải cài từng máy.
+    const MP_TURN_FETCH_URL = 'https://khongbiettentx.metered.live/api/v1/turn/credentials?apiKey=0b41c95b520cc1334d9b524c8583ee6a057f';
+    let mpFetchedIce = [];
+    function mpPrefetchTurn() {
+      if (!MP_TURN_FETCH_URL) return;
+      fetch(MP_TURN_FETCH_URL, { cache: 'no-store' })
+        .then(r => r.json())
+        .then(a => { if (Array.isArray(a) && a.length) mpFetchedIce = a; })
+        .catch(() => {});
+    }
     function getMpPeerOptions() {
       let extra = [];
       try {
@@ -6722,7 +6734,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
           if (Array.isArray(parsed)) extra = parsed;
         }
       } catch (e) {}
-      return { config: { iceServers: MP_DEFAULT_ICE.concat(extra) } };
+      return { config: { iceServers: mpFetchedIce.concat(MP_DEFAULT_ICE, extra) } };
     }
     function mpConfigureTurn() {
       let cur = '';
@@ -6770,7 +6782,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
         showToast(link);
       }
     }
-    function mpOpen() { mpReset(); mp = { phase: 'menu' }; mpEl('mpOverlay').classList.remove('hidden'); mpRender(); }
+    function mpOpen() { mpPrefetchTurn(); mpReset(); mp = { phase: 'menu' }; mpEl('mpOverlay').classList.remove('hidden'); mpRender(); }
     function mpClose() { mpReset(); mpEl('mpOverlay').classList.add('hidden'); }
     function mpErr(m) { mpReset(); mp = { phase: 'menu', err: m }; mpRender(); }
 
@@ -6901,7 +6913,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       const my = mp = { phase: 'connecting', role: 'player', names: [] };
       mpRender();
       const peer = new Peer(getMpPeerOptions()); my.peer = peer;
-      const to = setTimeout(() => { if (mp === my) mpErr('Không tìm thấy phòng hoặc kết nối quá chậm.'); }, 12000);
+      const to = setTimeout(() => { if (mp === my) mpErr('Không kết nối được tới phòng (sai PIN, chủ phòng đã đóng, hoặc hai máy khác mạng và chưa có máy chủ TURN trung chuyển).'); }, 12000);
       peer.on('error', e => { clearTimeout(to); if (mp === my) mpErr(e.type === 'peer-unavailable' ? 'Không có phòng với PIN này.' : 'Lỗi kết nối: ' + e.type); });
       peer.on('open', () => {
         const c = peer.connect('qm-' + pin, { reliable: true }); my.conn = c;
