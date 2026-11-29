@@ -405,6 +405,10 @@
           class="px-3 py-1.5 rounded-xl text-xs lg:text-[13px] font-bold text-emerald-700 hover:bg-emerald-50/80 transition flex items-center gap-1.5">
           <span>📤 Ngân hàng đề</span>
         </button>
+        <button onclick="switchMainView('guide')" id="nav-guide"
+          class="px-3 py-1.5 rounded-xl text-xs lg:text-[13px] font-bold text-sky-700 hover:bg-sky-50/80 transition flex items-center gap-1.5">
+          <span>❓ Hướng dẫn</span>
+        </button>
       </nav>
 
       <!-- Cụm tiện ích nhanh gọn: Bộ chọn màu nền + Cỡ chữ + Pomodoro + Tập trung + Cài đặt -->
@@ -472,7 +476,7 @@
   </header>
 
   <!-- THANH ĐIỀU HƯỚNG DƯỚI ĐÁY MÀN HÌNH CHỈ HIỂN THỊ TRÊN ĐIỆN THOẠI -->
-  <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-40 px-1 py-1 grid grid-cols-6 gap-0.5 shadow-lg">
+  <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-40 px-1 py-1 grid grid-cols-7 gap-0.5 shadow-lg">
     <button onclick="switchMainView('dashboard')" id="mNav-dashboard"
       class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-slate-600">
       <span class="text-sm leading-none mb-0.5">📊</span>
@@ -503,6 +507,11 @@
       class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-slate-600">
       <span class="text-sm leading-none mb-0.5">📤</span>
       <span>Kho đề</span>
+    </button>
+    <button onclick="switchMainView('guide')" id="mNav-guide"
+      class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-sky-700">
+      <span class="text-sm leading-none mb-0.5">❓</span>
+      <span>Hướng dẫn</span>
     </button>
   </nav>
 
@@ -1381,22 +1390,32 @@
         </button>
       </div>
 
-      <!-- TAB 4.1: TẢI FILE WORD (.DOCX / .TXT) & XUẤT WORD -->
+      <!-- TAB 4.1: TẢI FILE WORD (.DOCX / .TXT) TÁCH BIỆT QUIZ & LÝ THUYẾT -->
       <div id="bankPanel-upload" class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-2xs space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
           <label class="text-xs sm:text-sm font-bold text-slate-800">Chọn môn học để nạp câu hỏi:</label>
           <select id="uploadSubjectSelect" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800"></select>
         </div>
 
+        <!-- Bộ chuyển chế độ nạp tách biệt Quiz & Lý thuyết -->
+        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+          <button type="button" id="uploadModeBtn-quiz" onclick="setBankUploadMode('quiz')"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-xs transition flex items-center justify-center gap-1.5">
+            <span>📝 Tải file Trắc nghiệm (Quiz)</span>
+          </button>
+          <button type="button" id="uploadModeBtn-theory" onclick="setBankUploadMode('theory')"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-purple-800 hover:bg-purple-50 transition flex items-center justify-center gap-1.5">
+            <span>📘 Tải file Lý thuyết (Tự luận)</span>
+          </button>
+        </div>
+
         <div id="fileDropArea" onclick="document.getElementById('wordFileInput').click()"
           class="border-2 border-dashed border-indigo-300 hover:border-indigo-500 bg-indigo-50/40 hover:bg-indigo-50 rounded-2xl p-6 text-center cursor-pointer transition space-y-1.5">
           <input type="file" id="wordFileInput" accept=".docx,.txt" onchange="handleWordFileUpload(event)" class="hidden">
-          <div class="text-3xl">📄</div>
-          <div class="text-sm sm:text-base font-extrabold text-indigo-950">Bấm để chọn hoặc kéo thả file đề thi (.docx, .txt) vào đây</div>
-          <p class="text-xs text-slate-500 max-w-lg mx-auto">
-            Hỗ trợ tách biệt 2 định dạng chuẩn:<br>
-            • <b>Trắc nghiệm Quiz:</b> <code>Câu 1. ... A. ... B. ... C. ... D. ... Đáp án: A</code><br>
-            • <b>Lý thuyết:</b> <code>Câu hỏi 1 : ... Lời giải : ...</code> (hoặc <code>Đáp án: ...</code>)
+          <div id="uploadDropIcon" class="text-3xl">📝</div>
+          <div id="uploadDropTitle" class="text-sm sm:text-base font-extrabold text-indigo-950">Bấm để chọn hoặc kéo thả file Trắc nghiệm Quiz (.docx, .txt)</div>
+          <p id="uploadDropHint" class="text-xs text-slate-500 max-w-lg mx-auto">
+            Định dạng chuẩn <b>Trắc nghiệm Quiz</b>: <code>Câu 1. Nội dung...</code> → <code>A. ... B. ... C. ... D. ...</code> → <code>Đáp án: A</code> (tùy chọn thêm <code>Giải thích: ...</code>).
           </p>
         </div>
 
@@ -1411,31 +1430,37 @@
 
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-            <label class="text-xs font-bold text-slate-700">Nội dung câu hỏi trích xuất (có thể chỉnh sửa trực tiếp tại đây):</label>
+            <label class="text-xs font-bold text-slate-700">Nội dung trích xuất (có thể chỉnh sửa trực tiếp trước khi nạp):</label>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="insertSampleQuestionsText('quiz')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition">
-                + Mẫu Trắc nghiệm Quiz
+              <button type="button" onclick="insertSampleQuestionsText(bankUploadMode)" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition">
+                + Chèn mẫu đúng chế độ đang chọn
               </button>
-              <button type="button" onclick="insertSampleQuestionsText('theory')" class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-[11px] font-bold transition">
-                + Mẫu Lý thuyết (Câu hỏi 1 : Lời giải)
+              <button type="button" onclick="switchMainView('guide')" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-[11px] font-bold transition">
+                ❓ Xem hướng dẫn
               </button>
             </div>
           </div>
           <textarea id="importRawTextarea" rows="8"
-            placeholder="Mẫu 1 (Trắc nghiệm Quiz):&#10;Câu 1. Thuật ngữ LAN là viết tắt của cụm từ nào?&#10;A. Local Access Networking&#10;B. Local Access Network&#10;C. Local Area Networking&#10;D. Local Area Network&#10;Đáp án: D&#10;&#10;Mẫu 2 (Lý thuyết):&#10;Câu hỏi 1 : Trình bày khái niệm và chức năng của giao thức DHCP?&#10;Lời giải : DHCP là giao thức cấp phát tự động địa chỉ IP, Subnet Mask, Default Gateway và DNS Server cho các thiết bị trong mạng."
+            placeholder="Câu 1. Thuật ngữ LAN là viết tắt của cụm từ nào?&#10;A. Local Access Networking&#10;B. Local Access Network&#10;C. Local Area Networking&#10;D. Local Area Network&#10;Đáp án: D"
             class="w-full p-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:outline-none text-xs font-mono leading-relaxed bg-slate-50"></textarea>
         </div>
 
         <div id="importValidationBox" class="hidden p-3.5 rounded-xl text-xs space-y-1.5"></div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-            <input type="checkbox" id="chkReplaceSubjectQuestions" class="w-4 h-4 accent-rose-600 rounded">
-            <span class="text-rose-700 font-bold">Thay thế toàn bộ câu hỏi cũ của môn này (Sẽ hỏi xác nhận trước khi ghi đè)</span>
-          </label>
+          <div class="space-y-1">
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="chkSkipDuplicates" checked class="w-4 h-4 accent-emerald-600 rounded">
+              <span class="text-emerald-700 font-bold">Tự động bỏ qua câu đã tồn tại (cùng câu hỏi nhưng khác bộ đáp án vẫn giữ)</span>
+            </label>
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="chkReplaceSubjectQuestions" class="w-4 h-4 accent-rose-600 rounded">
+              <span id="replaceOldLabel" class="text-rose-700 font-bold">Thay thế toàn bộ câu Trắc nghiệm Quiz cũ của môn này (giữ nguyên Lý thuyết)</span>
+            </label>
+          </div>
 
-          <button onclick="validateAndSaveImportedQuestions()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-extrabold shadow-xs">
-            ⚡ Kiểm tra & Nạp vào ngân hàng đề
+          <button id="btnSubmitBankImport" onclick="validateAndSaveImportedQuestions()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-extrabold shadow-xs">
+            ⚡ Kiểm tra & Nạp Trắc nghiệm Quiz
           </button>
         </div>
       </div>
@@ -1603,6 +1628,98 @@
             <input type="file" accept=".json" onchange="handleImportJSONSelection(event)" class="hidden">
           </label>
         </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MỤC RIÊNG: HƯỚNG DẪN SỬ DỤNG & LIÊN HỆ GÓP Ý
+         ===================================================================== -->
+    <section id="view-guide" class="hidden max-w-3xl mx-auto space-y-4">
+      <div class="bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 text-white rounded-3xl p-5 sm:p-7 shadow-sm space-y-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-extrabold uppercase tracking-wide">
+          📘 Hướng dẫn sử dụng QuizMaster Pro
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold leading-snug">
+          Chào mừng bạn đến với Web Trắc Nghiệm & Ôn Tập Thông Minh!
+        </h2>
+        <p class="text-xs sm:text-sm text-sky-100 leading-relaxed">
+          Đây là trang web học trắc nghiệm và ôn lý thuyết hoạt động trực tiếp trên trình duyệt (dùng được cả khi Offline). Mọi người có thể <b>tự tải file đề của riêng mình lên</b> hoặc <b>dùng sẵn bộ đề của mình</b> để luyện tập mỗi ngày.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Mục 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 pro-card p-5 space-y-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 font-black flex items-center justify-center text-sm shrink-0">1</span>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Tự tải file đề của bạn hoặc dùng bộ đề có sẵn</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed pl-10">
+            Đây là web trắc nghiệm mở cho tất cả mọi người: bạn có thể <b>tự up file Word (<code>.docx</code>) hoặc <code>.txt</code></b> của môn học bất kỳ lên để ôn tập, hoặc sử dụng ngay <b>bộ đề của mình</b> đã được biên soạn sẵn trên hệ thống.
+          </p>
+          <div class="pl-10 flex flex-wrap gap-2 pt-1">
+            <button onclick="switchMainView('practice')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+              📖 Bắt đầu Ôn Quiz ngay
+            </button>
+            <button onclick="switchMainView('theory')" class="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-xs font-bold transition">
+              📘 Vào mục Lý thuyết
+            </button>
+          </div>
+        </div>
+
+        <!-- Mục 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 pro-card p-5 space-y-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 font-black flex items-center justify-center text-sm shrink-0">2</span>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Cách lấy bộ đề của tôi hoặc tự up file đề của mọi người</h3>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-700 leading-relaxed pl-10 space-y-2">
+            <p>
+              • <b>Nếu muốn dùng file đề của tôi:</b> Hãy vào mục <b>📤 Ngân hàng đề → 💾 Sao lưu & Khôi phục JSON</b> (mục đồng bộ <code>de.json</code>) để tải và cập nhật bộ đề mới nhất mà không làm mất tiến độ ôn tập của bạn.
+            </p>
+            <p>
+              • <b>Nếu tự up file của mọi người:</b> Vào mục <b>📤 Ngân hàng đề → 📤 Tải file Word (.docx / .txt)</b>, chọn đúng chế độ <b>📝 Trắc nghiệm (Quiz)</b> hoặc <b>📘 Lý thuyết (Tự luận)</b> rồi tải file lên:
+            </p>
+            <div class="grid sm:grid-cols-2 gap-2.5 pt-1 text-[11px]">
+              <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 font-mono text-slate-800 whitespace-pre-wrap"><b>Mẫu Trắc nghiệm Quiz:</b>
+Câu 1. Nội dung câu hỏi?
+A. Phương án A
+B. Phương án B
+C. Phương án C
+D. Phương án D
+Đáp án: A</div>
+              <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-200 font-mono text-slate-800 whitespace-pre-wrap"><b>Mẫu Lý thuyết (Tự luận):</b>
+Câu hỏi 1 : Nội dung câu hỏi lý thuyết?
+Lời giải : Nội dung câu trả lời chi tiết...</div>
+            </div>
+          </div>
+          <div class="pl-10 flex flex-wrap gap-2 pt-1">
+            <button onclick="switchMainView('bank'); switchBankSubTab('backup');" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+              🔄 Vào Sao lưu & Đồng bộ đề của tôi
+            </button>
+            <button onclick="switchMainView('bank'); switchBankSubTab('upload');" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+              📤 Tự tải file đề của bạn
+            </button>
+          </div>
+        </div>
+
+        <!-- Mục 3 -->
+        <div class="bg-white rounded-2xl border border-slate-200 pro-card p-5 space-y-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 font-black flex items-center justify-center text-sm shrink-0">3</span>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Góp ý tính năng & Báo lỗi câu hỏi</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed pl-10">
+            Nếu bạn muốn đề xuất thêm tính năng nào khả thi cho web hoặc phát hiện câu hỏi/đáp án nào bị sai, hãy nhắn tin hoặc gọi báo lại cho mình qua số điện thoại / Zalo:
+            <a href="tel:0975018047" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 font-extrabold hover:bg-amber-200 transition">📞 0975018047</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Lời cảm ơn -->
+      <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 text-center space-y-1">
+        <div class="text-base sm:text-lg font-extrabold text-emerald-900">💖 Cảm ơn bạn đã sử dụng trang web!</div>
+        <p class="text-xs sm:text-sm text-emerald-800">Chúc bạn ôn tập thật hiệu quả, ghi nhớ vững vàng và đạt kết quả cao trong các kỳ thi!</p>
       </div>
     </section>
 
@@ -3206,7 +3323,7 @@
     }
 
     function switchMainView(viewName) {
-      ['dashboard', 'practice', 'theory', 'flashcard', 'exam', 'bank'].forEach(v => {
+      ['dashboard', 'practice', 'theory', 'flashcard', 'exam', 'bank', 'guide'].forEach(v => {
         const sec = document.getElementById(`view-${v}`);
         if (sec) sec.classList.toggle('hidden', v !== viewName);
 
@@ -3216,6 +3333,10 @@
             dBtn.className = viewName === 'bank'
               ? 'px-3 py-1.5 rounded-xl text-xs lg:text-[13px] font-bold bg-emerald-600 text-white shadow-xs transition flex items-center gap-1.5'
               : 'px-3 py-1.5 rounded-xl text-xs lg:text-[13px] font-bold text-emerald-700 hover:bg-emerald-50/80 transition flex items-center gap-1.5';
+          } else if (v === 'guide') {
+            dBtn.className = viewName === 'guide'
+              ? 'px-3 py-1.5 rounded-xl text-xs lg:text-[13px] font-bold bg-sky-600 text-white shadow-xs transition flex items-center gap-1.5'
+              : 'px-3 py-1.5 rounded-xl text-xs lg:text-[13px] font-bold text-sky-700 hover:bg-sky-50/80 transition flex items-center gap-1.5';
           } else {
             dBtn.className = viewName === v
               ? 'px-3 py-1.5 rounded-xl text-xs lg:text-[13px] font-bold bg-white text-indigo-700 shadow-xs transition flex items-center gap-1.5'
@@ -4632,23 +4753,47 @@ Câu hỏi 2 : So sánh sự khác nhau cơ bản giữa Switch và Hub?
 Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng bá tín hiệu ra tất cả các cổng gây đụng độ (Collision). Switch hoạt động ở tầng Liên kết dữ liệu (Layer 2), học bảng địa chỉ MAC để chuyển tiếp khung dữ liệu chính xác tới cổng đích và chia nhỏ miền đụng độ.`;
     }
 
+    function buildQuestionDedupKey(q) {
+      const kind = isTheoryQuestion(q) ? 'theory' : 'quiz';
+      return kind + '||' + qSig(q);
+    }
+
+    function filterDuplicateQuestions(existingList, incomingList) {
+      const seen = new Set((existingList || []).map(buildQuestionDedupKey));
+      const unique = [];
+      let skipped = 0;
+      incomingList.forEach(item => {
+        const key = buildQuestionDedupKey(item);
+        if (seen.has(key)) {
+          skipped++;
+        } else {
+          seen.add(key);
+          unique.push(item);
+        }
+      });
+      return { unique, skipped };
+    }
+
     function handleTheoryBatchFileUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
       const box = document.getElementById('theoryBatchValidationBox');
-      box.classList.remove('hidden', 'bg-rose-50', 'text-rose-800', 'bg-emerald-50', 'text-emerald-800', 'border', 'border-rose-200', 'border-emerald-200');
+      box.classList.remove('hidden', 'bg-rose-50', 'text-rose-800', 'bg-amber-50', 'text-amber-900', 'bg-emerald-50', 'text-emerald-800', 'border', 'border-rose-200', 'border-amber-200', 'border-emerald-200');
 
       const fillText = (txt) => {
         document.getElementById('theoryBatchTextarea').value = txt;
-        const { valid, errors } = parseQuestionsStrict(txt);
-        const theoryItems = valid.filter(q => isTheoryQuestion(q));
-        if (errors.length > 0) {
+        const { valid, errors, suspectedWrongMode } = parseQuestionsStrict(txt, 'theory');
+        if (suspectedWrongMode) {
+          box.classList.add('bg-amber-50', 'text-amber-900', 'border', 'border-amber-200');
+          box.innerHTML = `<div>⚠️ File <b>"${escapeHTML(file.name)}"</b> có cấu trúc giống <b>đề Trắc nghiệm Quiz (A/B/C/D + Đáp án)</b>!</div>
+            <div>Hãy vào <b>📤 Ngân hàng đề → 📝 Tải file Trắc nghiệm (Quiz)</b> để nạp, tránh nhầm sang kho Lý thuyết.</div>`;
+        } else if (errors.length > 0) {
           box.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200');
-          box.innerHTML = `<div>⚠️ Đã đọc file <b>"${escapeHTML(file.name)}"</b>: Phát hiện ${errors.length} lỗi định dạng:</div>
+          box.innerHTML = `<div>⚠️ Đã đọc file <b>"${escapeHTML(file.name)}"</b>: Phát hiện ${errors.length} lỗi định dạng Lý thuyết:</div>
             <ul class="list-disc pl-5">${errors.map(e => `<li>${escapeHTML(e)}</li>`).join('')}</ul>`;
         } else {
           box.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
-          box.textContent = `✅ Đã trích xuất ${theoryItems.length} câu hỏi lý thuyết từ "${file.name}". Bấm "Lưu vào Kho Lý thuyết" để hoàn tất.`;
+          box.textContent = `✅ Đã trích xuất ${valid.length} câu hỏi Lý thuyết từ "${file.name}". Bấm "Lưu vào Kho Lý thuyết" để hoàn tất.`;
         }
       };
 
@@ -4664,6 +4809,8 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
             .catch(() => showToast('❌ Không thể đọc tệp .docx này.'));
         };
         reader.readAsArrayBuffer(file);
+      } else {
+        showToast('⚠️ Trình đọc .docx cần Internet lần đầu. Bạn có thể dùng file .txt hoặc dán trực tiếp.');
       }
       event.target.value = '';
     }
@@ -4674,9 +4821,14 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
       const sub = bankData.subjects.find(s => s.id === targetSubId);
       const box = document.getElementById('theoryBatchValidationBox');
 
-      const { valid, errors } = parseQuestionsStrict(rawText);
-      const theoryItems = valid.filter(q => isTheoryQuestion(q));
-      box.classList.remove('hidden', 'bg-rose-50', 'text-rose-800', 'bg-emerald-50', 'text-emerald-800', 'border', 'border-rose-200', 'border-emerald-200');
+      const { valid, errors, suspectedWrongMode } = parseQuestionsStrict(rawText, 'theory');
+      box.classList.remove('hidden', 'bg-rose-50', 'text-rose-800', 'bg-amber-50', 'text-amber-900', 'bg-emerald-50', 'text-emerald-800', 'border', 'border-rose-200', 'border-amber-200', 'border-emerald-200');
+
+      if (suspectedWrongMode) {
+        box.classList.add('bg-amber-50', 'text-amber-900', 'border', 'border-amber-200');
+        box.innerHTML = '⚠️ Nội dung này là <b>câu hỏi Trắc nghiệm (A/B/C/D)</b>. Vui lòng nạp tại mục <b>📤 Ngân hàng đề → 📝 Tải file Trắc nghiệm (Quiz)</b>.';
+        return;
+      }
 
       if (errors.length > 0) {
         box.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200');
@@ -4685,13 +4837,20 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
         return;
       }
 
-      if (!sub || theoryItems.length === 0) {
+      if (!sub || valid.length === 0) {
         box.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200');
         box.textContent = '⚠️ Không tìm thấy câu hỏi lý thuyết nào. Hãy viết theo mẫu: "Câu hỏi 1 : ... Lời giải : ..."';
         return;
       }
 
-      sub.questions = sub.questions.concat(theoryItems);
+      const { unique, skipped } = filterDuplicateQuestions(sub.questions, valid);
+      if (unique.length === 0) {
+        box.classList.add('bg-amber-50', 'text-amber-900', 'border', 'border-amber-200');
+        box.textContent = `ℹ️ Tất cả ${skipped} câu lý thuyết này đã có trong môn "${sub.name}" nên không nạp trùng.`;
+        return;
+      }
+
+      sub.questions = sub.questions.concat(unique);
       studyLogsAndSettings.activeSubjectId = sub.id;
       saveAllStores();
       renderSubjectTabs();
@@ -4699,7 +4858,7 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
       initTheoryView();
       document.getElementById('theoryBatchTextarea').value = '';
       closeTheoryBatchImportModal();
-      showToast(`📘 Đã nạp thành công ${theoryItems.length} câu lý thuyết vào môn "${sub.name}"!`);
+      showToast(`📘 Đã nạp ${unique.length} câu lý thuyết vào "${sub.name}"${skipped ? ` (bỏ qua ${skipped} câu trùng)` : ''}!`);
     }
 
     /* =========================================================================
@@ -5507,7 +5666,71 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
       if (tab === 'backup') updateStorageSummaryUI();
     }
 
-    function parseQuestionsStrict(rawText) {
+    let bankUploadMode = 'quiz'; // 'quiz' | 'theory'
+
+    function setBankUploadMode(mode) {
+      bankUploadMode = mode === 'theory' ? 'theory' : 'quiz';
+      const isTheory = bankUploadMode === 'theory';
+
+      const btnQuiz = document.getElementById('uploadModeBtn-quiz');
+      const btnTheory = document.getElementById('uploadModeBtn-theory');
+      const drop = document.getElementById('fileDropArea');
+      const icon = document.getElementById('uploadDropIcon');
+      const title = document.getElementById('uploadDropTitle');
+      const hint = document.getElementById('uploadDropHint');
+      const ta = document.getElementById('importRawTextarea');
+      const repLbl = document.getElementById('replaceOldLabel');
+      const submitBtn = document.getElementById('btnSubmitBankImport');
+      const box = document.getElementById('importValidationBox');
+
+      if (btnQuiz) {
+        btnQuiz.className = !isTheory
+          ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-xs transition flex items-center justify-center gap-1.5'
+          : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-indigo-800 hover:bg-indigo-50 transition flex items-center justify-center gap-1.5';
+      }
+      if (btnTheory) {
+        btnTheory.className = isTheory
+          ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-600 text-white shadow-xs transition flex items-center justify-center gap-1.5'
+          : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-purple-800 hover:bg-purple-50 transition flex items-center justify-center gap-1.5';
+      }
+      if (drop) {
+        drop.className = isTheory
+          ? 'border-2 border-dashed border-purple-300 hover:border-purple-500 bg-purple-50/40 hover:bg-purple-50 rounded-2xl p-6 text-center cursor-pointer transition space-y-1.5'
+          : 'border-2 border-dashed border-indigo-300 hover:border-indigo-500 bg-indigo-50/40 hover:bg-indigo-50 rounded-2xl p-6 text-center cursor-pointer transition space-y-1.5';
+      }
+      if (icon) icon.textContent = isTheory ? '📘' : '📝';
+      if (title) {
+        title.textContent = isTheory
+          ? 'Bấm để chọn hoặc kéo thả file Lý thuyết (.docx, .txt)'
+          : 'Bấm để chọn hoặc kéo thả file Trắc nghiệm Quiz (.docx, .txt)';
+      }
+      if (hint) {
+        hint.innerHTML = isTheory
+          ? 'Định dạng chuẩn <b>Lý thuyết</b>: <code>Câu hỏi 1 : Nội dung...</code> → <code>Lời giải : ...</code> (hỗ trợ ý nhỏ <code>a. b. c.</code> không bị nhầm thành trắc nghiệm).'
+          : 'Định dạng chuẩn <b>Trắc nghiệm Quiz</b>: <code>Câu 1. Nội dung...</code> → <code>A. ... B. ... C. ... D. ...</code> → <code>Đáp án: A</code> (tùy chọn <code>Giải thích: ...</code>).';
+      }
+      if (ta) {
+        ta.placeholder = isTheory
+          ? 'Câu hỏi 1 : Trình bày khái niệm và chức năng của giao thức DHCP?\nLời giải :\n- Cấp phát tự động IP, Subnet Mask, Gateway, DNS.\n- Giảm lỗi cấu hình thủ công và tránh trùng IP.'
+          : 'Câu 1. Thuật ngữ LAN là viết tắt của cụm từ nào?\nA. Local Access Networking\nB. Local Access Network\nC. Local Area Networking\nD. Local Area Network\nĐáp án: D';
+      }
+      if (repLbl) {
+        repLbl.textContent = isTheory
+          ? 'Thay thế toàn bộ câu Lý thuyết cũ của môn này (giữ nguyên toàn bộ câu Trắc nghiệm Quiz)'
+          : 'Thay thế toàn bộ câu Trắc nghiệm Quiz cũ của môn này (giữ nguyên toàn bộ câu Lý thuyết)';
+      }
+      if (submitBtn) {
+        submitBtn.className = isTheory
+          ? 'px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs sm:text-sm font-extrabold shadow-xs'
+          : 'px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-extrabold shadow-xs';
+        submitBtn.textContent = isTheory
+          ? '⚡ Kiểm tra & Nạp vào Kho Lý thuyết'
+          : '⚡ Kiểm tra & Nạp Trắc nghiệm Quiz';
+      }
+      if (box) box.classList.add('hidden');
+    }
+
+    function parseQuestionsStrict(rawText, mode = 'auto') {
       const lines = rawText.replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean);
       const valid = [];
       const errors = [];
@@ -5515,20 +5738,63 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
       let readingExplanation = false;
       let readingTheoryAns = false;
       let autoCounter = 0;
+      let quizSignalCount = 0;
+      let theorySignalCount = 0;
+
+      const looksLikeQuizBlock = (blockLines) => {
+        const optLetters = new Set();
+        let hasSingleLetterAns = false;
+        for (const l of blockLines) {
+          const om = l.match(/^\[?([A-D])\]?\s*[.)]\s+\S+/);
+          if (om) optLetters.add(om[1]);
+          const am = l.match(/^(?:đáp\s*án(?:\s*đúng)?|correct\s*answer|answer)\s*[:\-]\s*([A-D])(?:\s*[.)\-:]|\s*$)/i);
+          if (am) hasSingleLetterAns = true;
+        }
+        return optLetters.size >= 3 && hasSingleLetterAns;
+      };
 
       const flush = () => {
         if (!current) return;
-        const optKeys = Object.keys(current.options);
         if (!current.question) {
           errors.push(`Câu ${current.num}: Thiếu nội dung câu hỏi.`);
           return;
         }
 
-        // Hỗ trợ cả câu hỏi lý thuyết (không có A, B, C, D nhưng có "Lời giải : ..." hoặc "Đáp án : ...")
-        if (optKeys.length === 0) {
+        if (mode === 'theory') {
+          if (looksLikeQuizBlock(current.rawLines || [])) {
+            quizSignalCount++;
+          }
           const theoryAnsText = (current.rawAnswerLine || '').trim();
           if (!theoryAnsText) {
-            errors.push(`Câu ${current.num} ("${current.question.slice(0, 50)}..."): THIẾU LỜI GIẢI / ĐÁP ÁN! Hãy thêm dòng "Lời giải : <nội dung>" ngay bên dưới câu hỏi.`);
+            errors.push(`Câu ${current.num} ("${current.question.slice(0, 50)}..."): THIẾU LỜI GIẢI! Hãy thêm dòng "Lời giải : <nội dung>" ngay bên dưới câu hỏi.`);
+            return;
+          }
+          valid.push({
+            id: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            kind: 'theory',
+            question: current.question.trim(),
+            options: {},
+            answer: '',
+            theoryAnswer: theoryAnsText,
+            explanation: (current.explanation || '').trim(),
+            topic: detectTopic(current.question),
+            starred: false,
+            note: ''
+          });
+          return;
+        }
+
+        const optKeys = Object.keys(current.options);
+
+        if (optKeys.length === 0) {
+          const theoryAnsText = (current.rawAnswerLine || '').trim();
+          if (mode === 'quiz') {
+            if (theoryAnsText) theorySignalCount++;
+            errors.push(`Câu ${current.num} ("${current.question.slice(0, 50)}..."): Không có phương án A/B/C/D (có vẻ là câu Lý thuyết — hãy chuyển sang tab "📘 Tải file Lý thuyết").`);
+            return;
+          }
+          if (!theoryAnsText) {
+            errors.push(`Câu ${current.num} ("${current.question.slice(0, 50)}..."): THIẾU LỜI GIẢI / ĐÁP ÁN! Hãy thêm dòng "Lời giải : <nội dung>".`);
             return;
           }
           valid.push({
@@ -5547,7 +5813,7 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
         }
 
         if (optKeys.length < 2) {
-          errors.push(`Câu ${current.num}: Câu trắc nghiệm cần có ít nhất 2 phương án trả lời.`);
+          errors.push(`Câu ${current.num}: Câu trắc nghiệm cần có ít nhất 2 phương án trả lời (A, B, ...).`);
           return;
         }
         if (!current.answer) {
@@ -5580,20 +5846,42 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
         if (qMatch) {
           flush();
           autoCounter++;
-          current = { num: qMatch[1] || autoCounter, question: qMatch[2], options: {}, answer: '', rawAnswerLine: '', explanation: '' };
+          current = { num: qMatch[1] || autoCounter, question: qMatch[2], options: {}, answer: '', rawAnswerLine: '', explanation: '', rawLines: [] };
           readingExplanation = false;
           readingTheoryAns = false;
           continue;
         }
 
         if (!current) continue;
+        current.rawLines.push(line);
 
-        const optMatch = line.match(/^\[?([A-D])\]?\s*[.)\-:]\s*(.+)$/i);
-        if (optMatch && !/^đáp\s*án/i.test(line)) {
-          current.options[optMatch[1].toUpperCase()] = optMatch[2].trim();
-          readingExplanation = false;
-          readingTheoryAns = false;
+        if (mode === 'theory') {
+          const thAnsMatch = line.match(/^(?:lời\s*giải|đáp\s*án(?:\s*đúng)?|trả\s*lời|nội\s*dung|answer)\s*[:\-]\s*(.*)$/i);
+          if (thAnsMatch && !readingTheoryAns) {
+            current.rawAnswerLine = (thAnsMatch[1] || '').trim();
+            readingTheoryAns = true;
+            readingExplanation = false;
+            continue;
+          }
+          const thExpMatch = line.match(/^(?:giải\s*thích|ghi\s*chú|explanation)\s*[:\-]\s*(.*)$/i);
+          if (thExpMatch && readingTheoryAns) {
+            current.explanation = (thExpMatch[1] || '').trim();
+            readingExplanation = true;
+            readingTheoryAns = false;
+            continue;
+          }
+          if (readingExplanation) current.explanation += (current.explanation ? '\n' : '') + line;
+          else if (readingTheoryAns) current.rawAnswerLine += (current.rawAnswerLine ? '\n' : '') + line;
+          else current.question += '\n' + line;
           continue;
+        }
+
+        if (!readingExplanation && !readingTheoryAns) {
+          const optMatch = line.match(/^\[?([A-D])\]?\s*[.)\-:]\s*(.+)$/);
+          if (optMatch && !/^đáp\s*án/i.test(line)) {
+            current.options[optMatch[1]] = optMatch[2].trim();
+            continue;
+          }
         }
 
         const ansMatch = line.match(/^(?:đáp\s*án(?:\s*đúng)?|trả\s*lời|correct\s*answer|answer)\s*[:\-]\s*(.*)$/i);
@@ -5628,25 +5916,39 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
         else if (Object.keys(current.options).length === 0) current.question += ' ' + line;
       }
       flush();
-      return { valid, errors };
+
+      const totalDetected = valid.length + errors.length;
+      const suspectedWrongMode =
+        (mode === 'theory' && totalDetected > 0 && quizSignalCount >= Math.ceil(totalDetected * 0.5)) ||
+        (mode === 'quiz' && totalDetected > 0 && theorySignalCount >= Math.ceil(totalDetected * 0.5) && valid.length === 0);
+
+      return { valid, errors, suspectedWrongMode };
     }
 
-    function handleWordFileUpload(event) {
-      const file = event.target.files[0];
+    function processBankUploadedFile(file) {
       if (!file) return;
       const box = document.getElementById('importValidationBox');
-      box.classList.remove('hidden', 'bg-rose-50', 'text-rose-800', 'bg-emerald-50', 'text-emerald-800', 'border', 'border-rose-200', 'border-emerald-200');
+      box.classList.remove('hidden', 'bg-rose-50', 'text-rose-800', 'bg-amber-50', 'text-amber-900', 'bg-emerald-50', 'text-emerald-800', 'border', 'border-rose-200', 'border-amber-200', 'border-emerald-200');
 
       const inspectExtractedText = (text) => {
         document.getElementById('importRawTextarea').value = text;
-        const { valid, errors } = parseQuestionsStrict(text);
-        if (errors.length > 0) {
+        const { valid, errors, suspectedWrongMode } = parseQuestionsStrict(text, bankUploadMode);
+        if (suspectedWrongMode) {
+          const suggestMode = bankUploadMode === 'theory' ? 'quiz' : 'theory';
+          const suggestLabel = suggestMode === 'theory' ? '📘 Tải file Lý thuyết (Tự luận)' : '📝 Tải file Trắc nghiệm (Quiz)';
+          box.classList.add('bg-amber-50', 'text-amber-900', 'border', 'border-amber-200');
+          box.innerHTML = `<div class="font-bold">⚠️ Phát hiện file "${escapeHTML(file.name)}" có vẻ khác loại bạn đang chọn!</div>
+            <div>Hãy bấm nút bên dưới để chuyển đúng chế độ rồi kiểm tra lại:</div>
+            <button type="button" onclick="setBankUploadMode('${suggestMode}'); validateAndPreviewCurrentImportText();" class="mt-1 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs">
+              🔄 Chuyển sang chế độ ${suggestLabel}
+            </button>`;
+        } else if (errors.length > 0) {
           box.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200');
-          box.innerHTML = `<div>⚠️ Đã đọc file <b>"${escapeHTML(file.name)}"</b>: Có <b>${valid.length}</b> câu hợp lệ và <b>${errors.length}</b> câu thiếu/sai đáp án:</div>
+          box.innerHTML = `<div>⚠️ Đã đọc file <b>"${escapeHTML(file.name)}"</b> (${bankUploadMode === 'theory' ? 'Lý thuyết' : 'Trắc nghiệm Quiz'}): Có <b>${valid.length}</b> câu hợp lệ và <b>${errors.length}</b> câu lỗi định dạng:</div>
             <ul class="list-disc pl-5 space-y-0.5">${errors.map(e => `<li>${escapeHTML(e)}</li>`).join('')}</ul>`;
         } else {
           box.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
-          box.textContent = `✅ Đã đọc file "${file.name}" — Phát hiện ${valid.length} câu hỏi hợp lệ! Bấm "⚡ Kiểm tra & Nạp vào ngân hàng đề" để lưu.`;
+          box.textContent = `✅ Đã đọc file "${file.name}" — Phát hiện ${valid.length} câu ${bankUploadMode === 'theory' ? 'Lý thuyết' : 'Trắc nghiệm Quiz'} hợp lệ! Bấm nút nạp bên dưới để lưu.`;
         }
       };
 
@@ -5655,7 +5957,7 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
         reader.onload = e => inspectExtractedText(e.target.result);
         reader.onerror = () => showToast('❌ Lỗi khi đọc tệp .txt!');
         reader.readAsText(file);
-      } else {
+      } else if (file.name.toLowerCase().endsWith('.docx')) {
         if (typeof mammoth === 'undefined') {
           showToast('⚠️ Trình đọc .docx cần Internet lần đầu. Bạn có thể dùng file .txt hoặc dán trực tiếp văn bản!');
           return;
@@ -5670,7 +5972,28 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
             });
         };
         reader.readAsArrayBuffer(file);
+      } else {
+        showToast('⚠️ Chỉ hỗ trợ tệp .docx hoặc .txt!');
       }
+    }
+
+    function validateAndPreviewCurrentImportText() {
+      const text = document.getElementById('importRawTextarea').value;
+      const box = document.getElementById('importValidationBox');
+      const { valid, errors } = parseQuestionsStrict(text, bankUploadMode);
+      box.classList.remove('hidden', 'bg-rose-50', 'text-rose-800', 'bg-amber-50', 'text-amber-900', 'bg-emerald-50', 'text-emerald-800', 'border', 'border-rose-200', 'border-amber-200', 'border-emerald-200');
+      if (errors.length > 0) {
+        box.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200');
+        box.innerHTML = `<div>⚠️ Có <b>${valid.length}</b> câu hợp lệ và <b>${errors.length}</b> câu lỗi:</div><ul class="list-disc pl-5">${errors.map(e => `<li>${escapeHTML(e)}</li>`).join('')}</ul>`;
+      } else {
+        box.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+        box.textContent = `✅ Đã chuyển chế độ — Phát hiện ${valid.length} câu ${bankUploadMode === 'theory' ? 'Lý thuyết' : 'Trắc nghiệm Quiz'} hợp lệ!`;
+      }
+    }
+
+    function handleWordFileUpload(event) {
+      const file = event.target.files[0];
+      if (file) processBankUploadedFile(file);
       event.target.value = '';
     }
 
@@ -5678,15 +6001,27 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
       const rawText = document.getElementById('importRawTextarea').value;
       const targetSubId = document.getElementById('uploadSubjectSelect').value;
       const replaceOld = document.getElementById('chkReplaceSubjectQuestions').checked;
+      const skipDups = document.getElementById('chkSkipDuplicates') ? document.getElementById('chkSkipDuplicates').checked : true;
       const sub = bankData.subjects.find(s => s.id === targetSubId);
       const box = document.getElementById('importValidationBox');
+      const isTheoryMode = bankUploadMode === 'theory';
 
-      const { valid, errors } = parseQuestionsStrict(rawText);
-      box.classList.remove('hidden', 'bg-rose-50', 'text-rose-800', 'bg-emerald-50', 'text-emerald-800', 'border', 'border-rose-200', 'border-emerald-200');
+      const { valid, errors, suspectedWrongMode } = parseQuestionsStrict(rawText, bankUploadMode);
+      box.classList.remove('hidden', 'bg-rose-50', 'text-rose-800', 'bg-amber-50', 'text-amber-900', 'bg-emerald-50', 'text-emerald-800', 'border', 'border-rose-200', 'border-amber-200', 'border-emerald-200');
+
+      if (suspectedWrongMode) {
+        const suggestMode = isTheoryMode ? 'quiz' : 'theory';
+        box.classList.add('bg-amber-50', 'text-amber-900', 'border', 'border-amber-200');
+        box.innerHTML = `<div>⚠️ Nội dung này không khớp với chế độ <b>${isTheoryMode ? 'Lý thuyết' : 'Trắc nghiệm Quiz'}</b> đang chọn!</div>
+          <button type="button" onclick="setBankUploadMode('${suggestMode}'); validateAndPreviewCurrentImportText();" class="mt-1 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs">
+            🔄 Chuyển sang đúng chế độ
+          </button>`;
+        return;
+      }
 
       if (errors.length > 0) {
         box.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200');
-        box.innerHTML = `<div>❌ Từ chối nạp do có <b>${errors.length}</b> câu bị thiếu hoặc sai định dạng đáp án:</div>
+        box.innerHTML = `<div>❌ Từ chối nạp do có <b>${errors.length}</b> câu bị thiếu hoặc sai định dạng:</div>
           <ul class="list-disc pl-5 space-y-0.5">${errors.map(e => `<li>${escapeHTML(e)}</li>`).join('')}</ul>`;
         return;
       }
@@ -5697,24 +6032,51 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
         return;
       }
 
+      const sameKindOld = sub.questions.filter(q => isTheoryMode ? isTheoryQuestion(q) : !isTheoryQuestion(q));
+      const otherKindOld = sub.questions.filter(q => isTheoryMode ? !isTheoryQuestion(q) : isTheoryQuestion(q));
+
       const executeSave = () => {
-        sub.questions = replaceOld ? valid : sub.questions.concat(valid);
+        let toAdd = valid;
+        let skipped = 0;
+
+        if (replaceOld) {
+          if (skipDups) {
+            const dedupSelf = filterDuplicateQuestions([], valid);
+            toAdd = dedupSelf.unique;
+            skipped = dedupSelf.skipped;
+          }
+          sub.questions = otherKindOld.concat(toAdd);
+        } else {
+          if (skipDups) {
+            const res = filterDuplicateQuestions(sub.questions, valid);
+            toAdd = res.unique;
+            skipped = res.skipped;
+          }
+          if (toAdd.length === 0) {
+            box.classList.add('bg-amber-50', 'text-amber-900', 'border', 'border-amber-200');
+            box.textContent = `ℹ️ Toàn bộ ${skipped} câu này đã có trong môn "${sub.name}" nên không nạp trùng.`;
+            return;
+          }
+          sub.questions = sub.questions.concat(toAdd);
+        }
+
         studyLogsAndSettings.activeSubjectId = sub.id;
         saveAllStores();
         renderSubjectTabs();
         updateGlobalStats();
         initBankView();
+        if (isTheoryMode) initTheoryView();
 
         box.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
-        box.textContent = `🎉 Đã nạp thành công ${valid.length} câu hỏi vào môn "${sub.name}" (Tổng: ${sub.questions.length} câu)!`;
+        box.textContent = `🎉 Đã nạp ${toAdd.length} câu ${isTheoryMode ? 'Lý thuyết' : 'Trắc nghiệm Quiz'} vào môn "${sub.name}"${skipped ? ` (bỏ qua ${skipped} câu trùng)` : ''}!`;
         document.getElementById('importRawTextarea').value = '';
-        showToast(`✅ Đã nạp ${valid.length} câu hỏi mới!`);
+        showToast(`✅ Đã nạp ${toAdd.length} câu ${isTheoryMode ? 'Lý thuyết' : 'Quiz'} mới!`);
       };
 
-      if (replaceOld && sub.questions.length > 0) {
+      if (replaceOld && sameKindOld.length > 0) {
         openCustomConfirmDialog({
-          title: '⚠️ Xác nhận ghi đè dữ liệu cũ',
-          message: `Môn "${sub.name}" đang có ${sub.questions.length} câu hỏi. Bạn có chắc chắn muốn xóa toàn bộ câu hỏi cũ và thay bằng ${valid.length} câu mới không?`,
+          title: '⚠️ Xác nhận ghi đè dữ liệu cùng loại',
+          message: `Môn "${sub.name}" đang có ${sameKindOld.length} câu ${isTheoryMode ? 'Lý thuyết' : 'Trắc nghiệm Quiz'}. Bạn có chắc muốn thay thế chúng bằng ${valid.length} câu mới không? (Các câu ${isTheoryMode ? 'Quiz' : 'Lý thuyết'} khác vẫn được giữ nguyên.)`,
           confirmText: 'Ghi đè dữ liệu',
           confirmClass: 'bg-rose-600 hover:bg-rose-500 text-white',
           onConfirm: executeSave
@@ -7083,6 +7445,21 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       const su = document.getElementById('syncUrlInput');
       try { if (su) su.value = localStorage.getItem(SYNC_URL_KEY) || 'de.json'; } catch (e) {}
       updateSyncMetaUI();
+      const dropArea = document.getElementById('fileDropArea');
+      if (dropArea) {
+        ['dragenter', 'dragover'].forEach(ev => dropArea.addEventListener(ev, e => {
+          e.preventDefault(); e.stopPropagation();
+          dropArea.classList.add('ring-2', 'ring-indigo-500', 'scale-[1.01]');
+        }));
+        ['dragleave', 'drop'].forEach(ev => dropArea.addEventListener(ev, e => {
+          e.preventDefault(); e.stopPropagation();
+          dropArea.classList.remove('ring-2', 'ring-indigo-500', 'scale-[1.01]');
+        }));
+        dropArea.addEventListener('drop', e => {
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) processBankUploadedFile(file);
+        });
+      }
       try {
         const urlPin = new URLSearchParams(location.search).get('pin');
         if (urlPin && /^\d{5}$/.test(urlPin)) {
