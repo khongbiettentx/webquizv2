@@ -1482,9 +1482,9 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-1.5 flex-wrap font-bold">
-              <button onclick="setBankFilterType('all')" id="bkFlt-all" class="px-3 py-1 rounded-lg bg-indigo-600 text-white">Tất cả</button>
-              <button onclick="setBankFilterType('quiz')" id="bkFlt-quiz" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700">📝 Trắc nghiệm Quiz</button>
-              <button onclick="setBankFilterType('theory')" id="bkFlt-theory" class="px-3 py-1 rounded-lg bg-slate-100 text-purple-700">📖 Câu lý thuyết</button>
+              <button onclick="setBankFilterType('all')" id="bkFlt-all" class="px-3 py-1 rounded-lg bg-indigo-600 text-white">Tất cả (<span id="bkCntAll">0</span>)</button>
+              <button onclick="setBankFilterType('quiz')" id="bkFlt-quiz" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700">📝 Trắc nghiệm Quiz (<span id="bkCntQuiz">0</span>)</button>
+              <button onclick="setBankFilterType('theory')" id="bkFlt-theory" class="px-3 py-1 rounded-lg bg-slate-100 text-purple-700">📖 Câu lý thuyết (<span id="bkCntTheory">0</span>)</button>
               <button onclick="setBankFilterType('wrong')" id="bkFlt-wrong" class="px-3 py-1 rounded-lg bg-slate-100 text-rose-700">❌ Câu hay sai</button>
               <button onclick="setBankFilterType('starred')" id="bkFlt-starred" class="px-3 py-1 rounded-lg bg-slate-100 text-amber-700">⭐ Được đánh dấu</button>
               <button onclick="setBankFilterType('has_note')" id="bkFlt-has_note" class="px-3 py-1 rounded-lg bg-slate-100 text-indigo-700">✍️ Có ghi chú riêng</button>
@@ -2270,6 +2270,12 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
       return optCount === 0 && !!(q.theoryAnswer || q.explanation);
     }
 
+    function countSubjectKinds(sub) {
+      const qs = (sub && sub.questions) || [];
+      const theory = qs.filter(q => isTheoryQuestion(q)).length;
+      return { quiz: qs.length - theory, theory: theory, total: qs.length };
+    }
+
     function getTodayDateKey(offsetDays = 0) {
       const d = new Date(Date.now() - offsetDays * 86400000);
       const y = d.getFullYear();
@@ -2512,6 +2518,13 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
       if (badgeDesktop) badgeDesktop.textContent = String(dueQuizCount);
       if (badgeMobile) badgeMobile.textContent = String(dueQuizCount);
       if (badgeTheory) badgeTheory.textContent = String(theoryQs.length);
+      const bkA = document.getElementById('bkCntAll'), bkQ = document.getElementById('bkCntQuiz'), bkT = document.getElementById('bkCntTheory');
+      if (bkA) bkA.textContent = String(sub.questions.length);
+      if (bkQ) bkQ.textContent = String(quizQs.length);
+      if (bkT) bkT.textContent = String(theoryQs.length);
+      const navQ = document.getElementById('nav-practice'), navT = document.getElementById('nav-theory');
+      if (navQ) navQ.title = quizQs.length + ' câu trắc nghiệm (' + dueQuizCount + ' đến hạn ôn hôm nay)';
+      if (navT) navT.title = theoryQs.length + ' câu lý thuyết';
       if (cntDue) cntDue.textContent = String(dueQuizCount);
       if (cntWrong) cntWrong.textContent = String(wrongCount);
     }
@@ -3306,23 +3319,30 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
 
       const btn = document.createElement('button');
       btn.className = 'flex items-center gap-2 max-w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 text-xs font-bold text-slate-800 transition';
-      btn.innerHTML = '<span>📚</span><span class="truncate"></span><span class="text-slate-400 shrink-0">(' + cur.questions.length + ')</span><span class="text-slate-400 shrink-0">▾</span>';
+      const curK = countSubjectKinds(cur);
+      btn.innerHTML = '<span>📚</span><span class="truncate"></span>'
+        + '<span class="shrink-0 px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold">📝 ' + curK.quiz + ' trắc nghiệm</span>'
+        + '<span class="shrink-0 px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[10px] font-extrabold">📘 ' + curK.theory + ' lý thuyết</span>'
+        + '<span class="text-slate-400 shrink-0">▾</span>';
       btn.querySelector('.truncate').textContent = cur.name;
       btn.onclick = ev => toggleMenu('subjectMenu', ev);
       container.appendChild(btn);
 
       const menu = document.createElement('div');
       menu.id = 'subjectMenu';
-      menu.className = 'app-menu hidden absolute left-0 top-full mt-1.5 w-72 max-w-[85vw] max-h-72 overflow-y-auto bg-white rounded-2xl border border-slate-200 shadow-lg p-1.5 z-50 text-xs font-semibold';
+      menu.className = 'app-menu hidden absolute left-0 top-full mt-1.5 w-80 max-w-[90vw] max-h-72 overflow-y-auto bg-white rounded-2xl border border-slate-200 shadow-lg p-1.5 z-50 text-xs font-semibold';
       subs.forEach(sub => {
         const it = document.createElement('button');
         if (sub.id === cur.id) it.classList.add('is-active');
         const nm = document.createElement('span');
         nm.className = 'flex-1';
         nm.textContent = sub.name;
+        const k = countSubjectKinds(sub);
         const ct = document.createElement('span');
-        ct.className = 'text-slate-400';
-        ct.textContent = sub.questions.length;
+        ct.className = 'flex items-center gap-1 shrink-0';
+        ct.innerHTML = '<span class="px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-extrabold" title="Câu trắc nghiệm">📝 ' + k.quiz + '</span>'
+          + '<span class="px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-800 text-[10px] font-extrabold" title="Câu lý thuyết">📘 ' + k.theory + '</span>';
+        it.classList.add('flex', 'items-center', 'gap-2');
         it.append(nm, ct);
         it.onclick = () => {
           studyLogsAndSettings.activeSubjectId = sub.id;
@@ -5028,7 +5048,7 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
         const lbl = document.createElement('label');
         lbl.className = 'flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200 cursor-pointer text-xs';
         lbl.innerHTML = `
-          <span class="font-bold text-slate-800 truncate">${escapeHTML(s.name)} (${quizCount} câu quiz)</span>
+          <span class="font-bold text-slate-800 truncate">${escapeHTML(s.name)} (📝 ${quizCount} trắc nghiệm · 📘 ${s.questions.length - quizCount} lý thuyết)</span>
           <input type="checkbox" value="${s.id}" ${s.id === studyLogsAndSettings.activeSubjectId ? 'checked' : ''}
             onchange="refreshExamSetupPool()" class="exam-sub-checkbox w-4 h-4 accent-indigo-600">
         `;
@@ -5655,7 +5675,7 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
         bankData.subjects.forEach(s => {
           const opt = document.createElement('option');
           opt.value = s.id;
-          opt.textContent = `${s.name} (${s.questions.length} câu)`;
+          { const k = countSubjectKinds(s); opt.textContent = `${s.name} (📝 ${k.quiz} trắc nghiệm · 📘 ${k.theory} lý thuyết)`; }
           if (s.id === studyLogsAndSettings.activeSubjectId) opt.selected = true;
           sel.appendChild(opt);
         });
@@ -6428,7 +6448,11 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
         row.innerHTML = `
           <div>
             <div class="font-extrabold text-slate-900">${escapeHTML(s.name)}</div>
-            <div class="text-xs text-slate-500">${s.questions.length} câu hỏi</div>
+            <div class="text-xs text-slate-500 flex flex-wrap gap-1.5 mt-1">
+              <span class="px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-bold">📝 ${countSubjectKinds(s).quiz} trắc nghiệm</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-800 font-bold">📘 ${countSubjectKinds(s).theory} lý thuyết</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold">Tổng ${s.questions.length}</span>
+            </div>
           </div>
           <div class="flex gap-2">
             <button onclick="openRenameSubjectDialog('${s.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:bg-slate-100">Đổi tên</button>
