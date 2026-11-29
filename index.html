@@ -6718,12 +6718,18 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
     // Để trống nếu chưa có. Mọi người chơi sẽ tự dùng chung cấu hình này, không phải cài từng máy.
     const MP_TURN_FETCH_URL = 'https://khongbiettentx.metered.live/api/v1/turn/credentials?apiKey=0b41c95b520cc1334d9b524c8583ee6a057f';
     let mpFetchedIce = [];
+    let mpTurnPromise = null;
     function mpPrefetchTurn() {
       if (!MP_TURN_FETCH_URL) return;
-      fetch(MP_TURN_FETCH_URL, { cache: 'no-store' })
+      mpTurnPromise = fetch(MP_TURN_FETCH_URL, { cache: 'no-store' })
         .then(r => r.json())
         .then(a => { if (Array.isArray(a) && a.length) mpFetchedIce = a; })
         .catch(() => {});
+    }
+    function mpWaitTurn() {
+      if (mpFetchedIce.length || !MP_TURN_FETCH_URL) return Promise.resolve();
+      if (!mpTurnPromise) mpPrefetchTurn();
+      return Promise.race([mpTurnPromise, new Promise(r => setTimeout(r, 4000))]);
     }
     function getMpPeerOptions() {
       let extra = [];
@@ -6912,14 +6918,16 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       if (typeof Peer === 'undefined') return mpErr('Cần có mạng để chơi cùng bạn bè.');
       const my = mp = { phase: 'connecting', role: 'player', names: [] };
       mpRender();
+      const to = setTimeout(() => { if (mp === my) mpErr('Không kết nối được tới phòng (sai PIN, chủ phòng đã đóng, hoặc mạng chặn kết nối). TURN trên máy này: ' + (mpFetchedIce.length ? 'ĐÃ tải (' + mpFetchedIce.length + ' máy chủ)' : 'CHƯA tải được — hãy tải lại trang hoặc kiểm tra mạng.')); }, 25000);
+      mpWaitTurn().then(() => { if (mp !== my) return;
       const peer = new Peer(getMpPeerOptions()); my.peer = peer;
-      const to = setTimeout(() => { if (mp === my) mpErr('Không kết nối được tới phòng (sai PIN, chủ phòng đã đóng, hoặc hai máy khác mạng và chưa có máy chủ TURN trung chuyển).'); }, 12000);
       peer.on('error', e => { clearTimeout(to); if (mp === my) mpErr(e.type === 'peer-unavailable' ? 'Không có phòng với PIN này.' : 'Lỗi kết nối: ' + e.type); });
       peer.on('open', () => {
         const c = peer.connect('qm-' + pin, { reliable: true }); my.conn = c;
         c.on('open', () => { clearTimeout(to); c.send({ t: 'join', name }); });
         c.on('data', d => { if (mp === my) mpOnMsg(d); });
         c.on('close', () => { if (mp === my && mp.phase !== 'end') mpErr('Chủ phòng đã thoát hoặc mất kết nối.'); });
+      });
       });
     }
 
@@ -6947,7 +6955,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
           c.on('close', () => { if (mp === my) mpHostLeave(c); });
         });
       };
-      open();
+      mpWaitTurn().then(() => { if (mp === my) open(); });
     }
 
     function mpLobbyNames() { return Object.values(mp.players).map(p => p.name); }
