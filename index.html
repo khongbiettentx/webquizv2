@@ -1954,6 +1954,7 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
         <div>
           <label class="block font-bold text-slate-700 mb-1">Nhà cung cấp AI:</label>
           <select id="aiProvider" onchange="aiOnProviderChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold bg-white">
+            <option value="shared" id="aiOptShared">🆓 Miễn phí dùng chung (không cần key)</option>
             <option value="gemini">Google Gemini (có gói miễn phí — khuyên dùng)</option>
             <option value="openai">OpenAI / tương thích OpenAI (OpenRouter, Groq...)</option>
             <option value="anthropic">Anthropic Claude</option>
@@ -1964,20 +1965,20 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
           <label class="block font-bold text-slate-700 mb-1">Base URL:</label>
           <input id="aiBase" type="text" placeholder="https://api.openai.com/v1" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs">
         </div>
-        <div>
+        <div id="aiKeyWrap">
           <label class="block font-bold text-slate-700 mb-1">API key:</label>
           <div class="flex gap-2">
             <input id="aiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Dán API key vào đây..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs">
             <button type="button" onclick="const i=document.getElementById('aiKey');i.type=i.type==='password'?'text':'password'" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold shrink-0">👁️</button>
           </div>
         </div>
-        <div>
+        <div id="aiModelWrap">
           <label class="block font-bold text-slate-700 mb-1">Tên model:</label>
           <input id="aiModel" list="aiModelList" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs">
           <datalist id="aiModelList"></datalist>
           <div class="mt-1 text-[11px] text-slate-500">Model đổi tên theo thời gian — bấm nút bên dưới để tải danh sách model đang dùng được với key của bạn.</div>
         </div>
-        <div class="flex items-center gap-2 flex-wrap">
+        <div id="aiBtnRow" class="flex items-center gap-2 flex-wrap">
           <button onclick="aiTestAndListModels()" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold">🔎 Kiểm tra key & tải model</button>
           <button onclick="aiClearKey()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold">🗑️ Xóa key</button>
         </div>
@@ -7470,16 +7471,21 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
        - API key do người dùng tự nhập, lưu riêng ở localStorage (không nằm trong file sao lưu)
        ========================================================================= */
     const AI_CFG_KEY = 'qm_ai_cfg_v1';
+    // Địa chỉ proxy dùng chung (Cloudflare Worker) do chủ web triển khai — xem file ai-proxy-worker.js.
+    // Để trống '' thì ẩn lựa chọn "Miễn phí dùng chung". KHÔNG bao giờ dán API key thật vào đây.
+    const AI_SHARED_URL = '';
     const AI_DEFAULTS = {
+      shared: { key: '', model: '' },
       gemini: { key: '', model: 'gemini-2.5-flash' },
       openai: { key: '', model: 'gpt-4o-mini', base: 'https://api.openai.com/v1' },
       anthropic: { key: '', model: 'claude-haiku-5-5' }
     };
-    const AI_NAMES = { gemini: 'Gemini', openai: 'OpenAI-compatible', anthropic: 'Claude' };
+    const AI_NAMES = { shared: 'AI dùng chung (miễn phí)', gemini: 'Gemini', openai: 'OpenAI-compatible', anthropic: 'Claude' };
     const AI_KEY_HELP = {
-      gemini: 'Lấy key miễn phí: vào <b>aistudio.google.com/apikey</b> → đăng nhập Google → <b>Create API key</b> → copy dán vào đây. (Gói miễn phí có giới hạn lượt gọi và Google có thể dùng nội dung để cải thiện sản phẩm.)',
-      openai: 'OpenAI: <b>platform.openai.com/api-keys</b> (trả phí). OpenRouter: <b>openrouter.ai/keys</b> (có model miễn phí) với Base URL <code>https://openrouter.ai/api/v1</code>. Groq: <b>console.groq.com/keys</b> với Base URL <code>https://api.groq.com/openai/v1</code>.',
-      anthropic: 'Lấy key tại <b>console.anthropic.com</b> → API Keys (trả phí, cần nạp credit). Web sẽ gửi header cho phép gọi trực tiếp từ trình duyệt.'
+      shared: 'Dùng AI do chủ web cung cấp, không cần key.',
+      gemini: '<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1"><div class="font-extrabold text-emerald-900">📖 Lấy key Gemini miễn phí (khoảng 2 phút)</div><ol class="list-decimal pl-5 space-y-0.5 text-slate-700"><li>Mở <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="underline font-bold text-indigo-700">aistudio.google.com/apikey</a> và đăng nhập bằng tài khoản Google.</li><li>Bấm <b>Create API key</b> (nếu hỏi project thì chọn tạo mới).</li><li>Bấm biểu tượng copy để sao chép key (chuỗi bắt đầu bằng <code>AIza...</code>).</li><li>Quay lại đây, dán vào ô <b>API key</b>.</li><li>Bấm <b>🔎 Kiểm tra key &amp; tải model</b>, rồi chọn một model ở ô <b>Tên model</b> (ưu tiên tên có chữ <code>flash</code>).</li><li>Bấm <b>💾 Lưu</b>. Xong, vào câu lý thuyết và bấm ✨ Chấm bài.</li></ol><div class="text-slate-500">Lưu ý: gói miễn phí có giới hạn số lượt mỗi phút/ngày và chỉ áp dụng cho một số model; Google có thể dùng nội dung gửi lên để cải thiện sản phẩm. Nếu báo lỗi 429 là hết lượt, đợi một lát hoặc sang hôm sau.</div></div>',
+      openai: '<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1"><div class="font-extrabold text-emerald-900">📖 Lấy key (có lựa chọn miễn phí)</div><ul class="list-disc pl-5 space-y-1 text-slate-700"><li><b>Groq</b> (có gói miễn phí giới hạn lượt): tạo key tại <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" class="underline font-bold text-indigo-700">console.groq.com/keys</a>, Base URL là <code>https://api.groq.com/openai/v1</code>.</li><li><b>OpenRouter</b> (có một số model đuôi <code>:free</code>): tạo key tại <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" class="underline font-bold text-indigo-700">openrouter.ai/keys</a>, Base URL là <code>https://openrouter.ai/api/v1</code>.</li><li><b>OpenAI</b> (trả phí): <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer" class="underline font-bold text-indigo-700">platform.openai.com/api-keys</a>, Base URL mặc định.</li></ul><div class="text-slate-700">Sau đó dán key, bấm <b>🔎 Kiểm tra key &amp; tải model</b> để chọn model, rồi <b>💾 Lưu</b>. Gói miễn phí của các bên có thể thay đổi.</div></div>',
+      anthropic: '<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1"><div class="font-extrabold text-emerald-900">📖 Lấy key Claude (trả phí)</div><ol class="list-decimal pl-5 space-y-0.5 text-slate-700"><li>Vào <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer" class="underline font-bold text-indigo-700">console.anthropic.com</a> và đăng ký, nạp credit.</li><li>Mở <b>API Keys</b> → tạo key mới và copy.</li><li>Dán vào ô API key, bấm <b>🔎 Kiểm tra key &amp; tải model</b> rồi <b>💾 Lưu</b>.</li></ol></div>'
     };
     let aiModalCfg = null;
     let aiReqId = 0;
@@ -7489,17 +7495,18 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
     function aiLoadCfg() {
       let c = {};
       try { c = JSON.parse(localStorage.getItem(AI_CFG_KEY) || '{}') || {}; } catch (e) {}
-      const out = { provider: AI_DEFAULTS[c.provider] ? c.provider : 'gemini' };
+      const out = { provider: (AI_DEFAULTS[c.provider] && (c.provider !== 'shared' || AI_SHARED_URL)) ? c.provider : (AI_SHARED_URL ? 'shared' : 'gemini') };
       Object.keys(AI_DEFAULTS).forEach(p => { out[p] = Object.assign({}, AI_DEFAULTS[p], c[p] || {}); });
       return out;
     }
+    function aiHasAccess() { const c = aiActive(); return c.provider === 'shared' ? !!AI_SHARED_URL : !!c.key; }
     function aiActive() { const c = aiLoadCfg(); return Object.assign({ provider: c.provider }, c[c.provider]); }
 
     function aiRefreshStatus() {
       const el = document.getElementById('thAiStatus');
       if (!el) return;
       const c = aiActive();
-      el.textContent = c.key ? `Đang dùng: ${AI_NAMES[c.provider]} · ${c.model}` : 'Chưa cài API key — bấm "Cài AI" để nhập';
+      el.textContent = c.provider === 'shared' ? 'Đang dùng: AI miễn phí dùng chung (không cần key)' : (c.key ? `Đang dùng: ${AI_NAMES[c.provider]} · ${c.model}` : 'Chưa cài API key — bấm "Cài AI" để nhập');
     }
 
     function openAiSettingsModal() {
@@ -7512,6 +7519,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
     function closeAiSettingsModal() { document.getElementById('aiSettingsModal').classList.add('hidden'); }
     function aiStashFields() {
       const p = aiModalCfg.provider, o = aiModalCfg[p];
+      if (p === 'shared') return;
       o.key = document.getElementById('aiKey').value.trim();
       o.model = document.getElementById('aiModel').value.trim() || AI_DEFAULTS[p].model;
       if (p === 'openai') o.base = (document.getElementById('aiBase').value.trim().replace(/\/+$/, '')) || AI_DEFAULTS.openai.base;
@@ -7523,6 +7531,8 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       document.getElementById('aiModel').value = o.model || '';
       document.getElementById('aiBase').value = o.base || '';
       document.getElementById('aiBaseWrap').classList.toggle('hidden', p !== 'openai');
+      ['aiKeyWrap', 'aiModelWrap', 'aiBtnRow'].forEach(id => document.getElementById(id).classList.toggle('hidden', p === 'shared'));
+      const so = document.getElementById('aiOptShared'); if (so) so.hidden = !AI_SHARED_URL;
       document.getElementById('aiGetKeyHelp').innerHTML = AI_KEY_HELP[p];
       document.getElementById('aiModelList').innerHTML = '';
       document.getElementById('aiTestResult').textContent = '';
@@ -7597,6 +7607,10 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
 
     async function aiComplete(system, user) {
       const c = aiActive();
+      if (c.provider === 'shared') {
+        const t = await aiFetch(AI_SHARED_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ system: system, user: user }) });
+        return (JSON.parse(t).text) || '';
+      }
       if (c.provider === 'gemini') {
         const t = await aiFetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(c.model) + ':generateContent', {
           method: 'POST',
@@ -7662,7 +7676,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       const box = document.getElementById('thAiResult');
       const btn = document.getElementById('thAiBtn');
       box.classList.remove('hidden');
-      if (!aiActive().key) {
+      if (!aiHasAccess()) {
         box.innerHTML = '<div class="p-3 rounded-xl bg-white border border-fuchsia-200 text-slate-700">Bạn chưa nhập API key. <button onclick="openAiSettingsModal()" class="underline font-bold text-fuchsia-700">Bấm để cài đặt</button> (có hướng dẫn lấy key).</div>';
         return;
       }
