@@ -529,6 +529,16 @@
           <button onclick="snoozeBackupReminder()" class="px-3.5 py-2 rounded-xl bg-white border border-amber-200 text-amber-800 text-xs font-bold hover:bg-amber-100">Để sau</button>
         </div>
       </div>
+      <!-- Đếm ngày thi -->
+      <div id="examCountdownCard" class="hidden bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div class="min-w-0">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">⏳ Đếm ngược ngày thi</div>
+            <div id="examCdMain" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5"></div>
+          </div>
+          <div id="examCdChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
       <!-- Banner đề xuất học tập thông minh -->
       <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 text-white rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div class="space-y-1">
@@ -2083,6 +2093,16 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
   <div id="imageZoomModal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-50 flex items-center justify-center p-4 cursor-zoom-out">
     <img id="imageZoomTarget" src="" alt="Phóng to hình ảnh" class="max-w-full max-h-[90vh] rounded-2xl bg-white p-2 shadow-2xl object-contain">
   </div>
+  <!-- Lời nhắn nhỏ trước/ngày thi (hiện 1 lần) -->
+  <div id="examGreet" class="hidden fixed top-3 left-3 right-3 sm:left-auto sm:right-4 sm:w-80 z-50 bg-white border border-indigo-200 rounded-2xl shadow-lg p-3.5 flex items-start gap-3">
+    <div id="examGreetEmoji" class="text-2xl leading-none mt-0.5">🍀</div>
+    <div class="flex-1 min-w-0">
+      <div id="examGreetTitle" class="text-sm font-extrabold text-slate-900"></div>
+      <div id="examGreetText" class="text-xs text-slate-600 leading-relaxed mt-0.5"></div>
+    </div>
+    <button type="button" onclick="closeExamGreet()" aria-label="Đóng" class="shrink-0 w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-bold leading-none">✕</button>
+  </div>
+
   <div id="toastNotification" class="hidden fixed bottom-16 md:bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg z-50 whitespace-nowrap"></div>
 
   <script>
@@ -7890,6 +7910,73 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
         }
       } catch (e) {}
     };
+  </script>
+  <script>
+    /* ===== Lịch thi: chỉnh ngày/môn tại đây (tháng 1-12) ===== */
+    const EXAM_SCHEDULE = [
+      { id: 'mang', name: 'Mạng máy tính',      y: 2026, m: 12, d: 7 },
+      { id: 'kt',   name: 'Kiến trúc máy tính', y: 2026, m: 12, d: 10 },
+      { id: 'toan', name: 'Toán',               y: 2026, m: 12, d: 21 }
+    ];
+    const EXAM_GREET_KEY = 'qm_exam_greet_seen';
+
+    function examDaysLeft(ex) {
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      return Math.round((new Date(ex.y, ex.m - 1, ex.d) - now) / 86400000);
+    }
+    function examLabel(n) { return n === 0 ? 'hôm nay' : n === 1 ? 'ngày mai' : 'còn ' + n + ' ngày'; }
+
+    function renderExamCountdown() {
+      const card = document.getElementById('examCountdownCard');
+      if (!card) return;
+      const list = EXAM_SCHEDULE.map(ex => ({ ex, n: examDaysLeft(ex) }));
+      const next = list.filter(x => x.n >= 0).sort((a, b) => a.n - b.n)[0];
+      if (!next) { card.classList.add('hidden'); return; }
+      card.classList.remove('hidden');
+      document.getElementById('examCdMain').textContent =
+        next.ex.name + ' · ' + next.ex.d + '/' + next.ex.m + ' · ' + examLabel(next.n);
+      document.getElementById('examCdChips').innerHTML = list.map(x => {
+        const done = x.n < 0, cur = x.ex.id === next.ex.id;
+        const cls = done ? 'bg-slate-100 text-slate-400 line-through'
+                  : cur ? 'bg-indigo-600 text-white' : 'bg-indigo-50 text-indigo-700';
+        return '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold ' + cls + '">' +
+          x.ex.name + ' ' + x.ex.d + '/' + x.ex.m + (done ? ' ✓' : ' · ' + (x.n === 0 ? 'hôm nay' : x.n + ' ngày')) + '</span>';
+      }).join('');
+    }
+
+    function closeExamGreet() { const el = document.getElementById('examGreet'); if (el) el.classList.add('hidden'); }
+
+    function showExamGreetOnce() {
+      const list = EXAM_SCHEDULE.map(ex => ({ ex, n: examDaysLeft(ex) })).filter(x => x.n >= 0);
+      let pick = null;
+      const day = list.find(x => x.n === 0), eve = list.find(x => x.n === 1);
+      if (day) pick = { ...day, phase: 'day' };
+      else if (eve) pick = { ...eve, phase: 'eve' };
+      else {
+        const soon = list.filter(x => x.n >= 2 && x.n <= 7).sort((a, b) => a.n - b.n)[0];
+        if (soon) pick = { ...soon, phase: 'soon' };
+      }
+      if (!pick) return;
+      const key = pick.ex.id + ':' + pick.phase;
+      let seen = [];
+      try { seen = JSON.parse(localStorage.getItem(EXAM_GREET_KEY) || '[]'); } catch (e) {}
+      if (seen.includes(key)) return;
+      const name = pick.ex.name;
+      const M = {
+        soon: ['⏳', 'Sắp thi ' + name + ' rồi!', 'Còn ' + pick.n + ' ngày nữa mà vẫn ôn chăm nhỉ, cố lên nhé! 💪'],
+        eve:  ['🌙', 'Mai thi ' + name + ' rồi!', 'Ôn nhẹ thôi, ngủ sớm để mai thi thật tốt nhé ✨'],
+        day:  ['🍀', 'Hôm nay thi ' + name + '!', 'Chúc các bạn thi thật tốt, bình tĩnh và đạt điểm cao nhé!']
+      }[pick.phase];
+      document.getElementById('examGreetEmoji').textContent = M[0];
+      document.getElementById('examGreetTitle').textContent = M[1];
+      document.getElementById('examGreetText').textContent = M[2];
+      document.getElementById('examGreet').classList.remove('hidden');
+      try { seen.push(key); localStorage.setItem(EXAM_GREET_KEY, JSON.stringify(seen)); } catch (e) {} // chỉ hiện 1 lần
+    }
+
+    renderExamCountdown();
+    setInterval(renderExamCountdown, 600000);
+    setTimeout(showExamGreetOnce, 800);
   </script>
 </body>
 </html>
