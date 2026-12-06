@@ -354,6 +354,14 @@
     .app-menu button:hover { background:rgba(100,116,139,.15); }
     .app-menu button.is-active { background:#eef2ff; color:#4338ca; }
     .app-menu-opts button { border:1px solid #e2e8f0; font-weight:700; }
+
+    /* Thông báo chúc thi (giữa màn hình) */
+    @keyframes examGreetPop { 0% { transform: scale(.7) translateY(20px); opacity: 0; } 70% { transform: scale(1.03); opacity: 1; } 100% { transform: scale(1); } }
+    @keyframes examGreetBounce { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
+    .exam-greet-card { animation: examGreetPop .55s cubic-bezier(.2,.9,.3,1.2) both; }
+    .exam-greet-emoji { display: inline-block; animation: examGreetBounce 1.6s ease-in-out infinite; }
+    #examGreet > .exam-greet-card { z-index: 1; }
+    @media (prefers-reduced-motion: reduce) { .exam-greet-card, .exam-greet-emoji { animation: none; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2093,14 +2101,18 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
   <div id="imageZoomModal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-50 flex items-center justify-center p-4 cursor-zoom-out">
     <img id="imageZoomTarget" src="" alt="Phóng to hình ảnh" class="max-w-full max-h-[90vh] rounded-2xl bg-white p-2 shadow-2xl object-contain">
   </div>
-  <!-- Lời nhắn nhỏ trước/ngày thi (hiện 1 lần) -->
-  <div id="examGreet" class="hidden fixed top-3 left-3 right-3 sm:left-auto sm:right-4 sm:w-80 z-50 bg-white border border-indigo-200 rounded-2xl shadow-lg p-3.5 flex items-start gap-3">
-    <div id="examGreetEmoji" class="text-2xl leading-none mt-0.5">🍀</div>
-    <div class="flex-1 min-w-0">
-      <div id="examGreetTitle" class="text-sm font-extrabold text-slate-900"></div>
-      <div id="examGreetText" class="text-xs text-slate-600 leading-relaxed mt-0.5"></div>
+  <!-- Thông báo lớn giữa màn hình trước/ngày thi (hiện 1 lần mỗi mốc) -->
+  <div id="examGreet" onclick="if(event.target===this)closeExamGreet()" class="hidden fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <canvas id="examConfetti" class="pointer-events-none fixed inset-0 w-full h-full"></canvas>
+    <div class="exam-greet-card relative w-full max-w-md sm:max-w-lg text-center rounded-3xl bg-white shadow-2xl border border-indigo-100 px-6 py-8 sm:px-10 sm:py-10 overflow-hidden">
+      <div class="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-amber-400"></div>
+      <button type="button" onclick="closeExamGreet()" aria-label="Đóng" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-bold leading-none">✕</button>
+      <div id="examGreetEmoji" class="exam-greet-emoji text-7xl sm:text-8xl leading-none">🍀</div>
+      <div id="examGreetBadge" class="mt-4 inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] sm:text-xs font-extrabold tracking-wide uppercase"></div>
+      <h2 id="examGreetTitle" class="mt-3 text-2xl sm:text-4xl font-black text-slate-900 leading-tight"></h2>
+      <p id="examGreetText" class="mt-3 text-sm sm:text-lg text-slate-600 leading-relaxed"></p>
+      <button type="button" onclick="closeExamGreet()" class="mt-6 w-full sm:w-auto px-8 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm sm:text-base font-extrabold shadow-lg transition">Cảm ơn, mình sẽ cố gắng! 💪</button>
     </div>
-    <button type="button" onclick="closeExamGreet()" aria-label="Đóng" class="shrink-0 w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-bold leading-none">✕</button>
   </div>
 
   <div id="toastNotification" class="hidden fixed bottom-16 md:bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg z-50 whitespace-nowrap"></div>
@@ -7918,7 +7930,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       { id: 'kt',   name: 'Kiến trúc máy tính', y: 2026, m: 12, d: 10 },
       { id: 'toan', name: 'Toán',               y: 2026, m: 12, d: 21 }
     ];
-    const EXAM_GREET_KEY = 'qm_exam_greet_seen';
+    const EXAM_GREET_KEY = 'qm_exam_greet_seen_v2';
 
     function examDaysLeft(ex) {
       const now = new Date(); now.setHours(0, 0, 0, 0);
@@ -7944,7 +7956,27 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       }).join('');
     }
 
-    function closeExamGreet() { const el = document.getElementById('examGreet'); if (el) el.classList.add('hidden'); }
+    function closeExamGreet() { const el = document.getElementById('examGreet'); if (el) el.classList.add('hidden'); examConfettiStop(); }
+
+    let examConfettiRaf = 0;
+    function examConfettiStop() { cancelAnimationFrame(examConfettiRaf); const c = document.getElementById('examConfetti'); if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height); }
+    function examConfettiStart() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const c = document.getElementById('examConfetti'); if (!c) return;
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const ctx = c.getContext('2d'), colors = ['#6366f1', '#ec4899', '#f59e0b', '#10b981', '#38bdf8', '#ef4444'];
+      const parts = Array.from({ length: 140 }, () => ({
+        x: Math.random() * c.width, y: -Math.random() * c.height * 0.6, w: 6 + Math.random() * 7, h: 8 + Math.random() * 8,
+        vy: 2 + Math.random() * 3.5, vx: -1.5 + Math.random() * 3, r: Math.random() * 6.28, vr: -.2 + Math.random() * .4,
+        col: colors[(Math.random() * colors.length) | 0]
+      }));
+      const t0 = performance.now();
+      (function frame(t) {
+        ctx.clearRect(0, 0, c.width, c.height);
+        parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.col; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore(); });
+        if (t - t0 < 6000) examConfettiRaf = requestAnimationFrame(frame); else ctx.clearRect(0, 0, c.width, c.height);
+      })(t0);
+    }
 
     function showExamGreetOnce() {
       const list = EXAM_SCHEDULE.map(ex => ({ ex, n: examDaysLeft(ex) })).filter(x => x.n >= 0);
@@ -7963,14 +7995,16 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       if (seen.includes(key)) return;
       const name = pick.ex.name;
       const M = {
-        soon: ['⏳', 'Sắp thi ' + name + ' rồi!', 'Còn ' + pick.n + ' ngày nữa mà vẫn ôn chăm nhỉ, cố lên nhé! 💪'],
-        eve:  ['🌙', 'Mai thi ' + name + ' rồi!', 'Ôn nhẹ thôi, ngủ sớm để mai thi thật tốt nhé ✨'],
-        day:  ['🍀', 'Hôm nay thi ' + name + '!', 'Chúc các bạn thi thật tốt, bình tĩnh và đạt điểm cao nhé!']
+        soon: ['⏳', 'Sắp thi ' + name + ' rồi!', 'Còn ' + pick.n + ' ngày nữa mà vẫn ôn chăm nhỉ, cố lên nhé! 💪', 'Sắp đến kỳ thi'],
+        eve:  ['🌙', 'Mai thi ' + name + ' rồi!', 'Ôn nhẹ thôi, ngủ sớm để mai thi thật tốt nhé ✨', 'Ngày mai thi'],
+        day:  ['🍀', 'Chúc các bạn thi ' + name + ' thật tốt!', 'Hôm nay thi rồi — bình tĩnh, tự tin, làm hết sức và đạt điểm cao nhé! 🎉', 'Hôm nay thi']
       }[pick.phase];
       document.getElementById('examGreetEmoji').textContent = M[0];
+      document.getElementById('examGreetBadge').textContent = M[3];
       document.getElementById('examGreetTitle').textContent = M[1];
       document.getElementById('examGreetText').textContent = M[2];
       document.getElementById('examGreet').classList.remove('hidden');
+      examConfettiStart();
       try { seen.push(key); localStorage.setItem(EXAM_GREET_KEY, JSON.stringify(seen)); } catch (e) {} // chỉ hiện 1 lần
     }
 
