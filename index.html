@@ -2114,6 +2114,15 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
     </div>
   </div>
 
+  <div id="syncReminderBanner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-1.5rem)] max-w-md bg-indigo-600 text-white rounded-2xl shadow-xl px-4 py-3 text-xs sm:text-sm">
+    <div class="font-extrabold">🔔 Nhắc nhỏ trước khi ôn tập</div>
+    <p class="mt-1 leading-relaxed">Hãy vào phần <b>Đồng bộ</b> để xem đã có <b>câu mới</b> và đã <b>xoá câu thừa</b> chưa nhé.</p>
+    <div class="mt-2.5 flex flex-wrap gap-2">
+      <button type="button" onclick="goToSyncFromReminder()" class="px-3 py-1.5 rounded-lg bg-white text-indigo-700 font-bold">🔄 Vào Đồng bộ</button>
+      <button type="button" onclick="hideSyncReminder()" class="px-3 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white font-bold">Đóng</button>
+    </div>
+  </div>
+
   <div id="toastNotification" class="hidden fixed bottom-16 md:bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg z-50 whitespace-nowrap"></div>
 
   <script>
@@ -7879,6 +7888,32 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
+    // Nhắc vào phần Đồng bộ: chỉ hiện 1 lần duy nhất cho mỗi người (lần truy cập đầu, sau ~7s)
+    const SYNC_REMINDER_DELAYS_MS = [7000];
+    const SYNC_REMINDER_SEEN_KEY = 'qm_sync_reminder_seen_v1';
+    function showSyncReminder() {
+      const el = document.getElementById('syncReminderBanner');
+      if (!el) return;
+      try {
+        if (localStorage.getItem(SYNC_REMINDER_SEEN_KEY)) return; // đã hiện rồi thì không hiện lại
+        localStorage.setItem(SYNC_REMINDER_SEEN_KEY, '1');
+      } catch (e) {}
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(hideSyncReminder, 12000);
+    }
+    function hideSyncReminder() {
+      const el = document.getElementById('syncReminderBanner');
+      if (el) el.classList.add('hidden');
+    }
+    function goToSyncFromReminder() {
+      hideSyncReminder();
+      switchMainView('bank');
+      switchBankSubTab('backup');
+      const box = document.getElementById('syncMetaInfo');
+      if (box && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
     window.onload = function() {
       loadAllStores();
       setTimeout(() => { if (backupIsDue()) { showToast('💾 Đã lâu bạn chưa sao lưu — vào Tổng quan hoặc Ngân hàng đề ➜ Sao lưu.'); try { localStorage.setItem(BACKUP_SNOOZE_KEY, String(Date.now() + 86400000)); } catch (e) {} } }, 2500);
@@ -7889,6 +7924,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       updateGlobalStats();
       switchMainView('practice');
       syncQuestionsFromUrl(true);
+      SYNC_REMINDER_DELAYS_MS.forEach(ms => setTimeout(showSyncReminder, ms));
       const su = document.getElementById('syncUrlInput');
       try { if (su) su.value = localStorage.getItem(SYNC_URL_KEY) || 'de.json'; } catch (e) {}
       updateSyncMetaUI();
