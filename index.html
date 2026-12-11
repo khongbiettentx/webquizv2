@@ -463,6 +463,12 @@
           <span id="pomodoroTimerLabel" class="tabular-nums">25:00</span>
         </button>
 
+        <button onclick="openStudyUntilModal()" id="btnStudyUntil" title="Hẹn giờ ngừng học: chọn mấy giờ thì báo nghỉ"
+          class="flex px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition items-center gap-1">
+          <span>⏰</span>
+          <span id="studyUntilLabel" class="tabular-nums">Học đến…</span>
+        </button>
+
         <button onclick="toggleFocusMode()" id="btnFocusMode" title="Chế độ tập trung: Ẩn thanh công cụ phụ"
           class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
           🎯
@@ -2077,6 +2083,42 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
     </div>
   </div>
 
+  <!-- Hẹn giờ ngừng học: chọn giờ -->
+  <div id="studyUntilModal" onclick="if(event.target===this)closeStudyUntilModal()" class="hidden fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4" style="z-index:9990">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full shadow-xl p-4 sm:p-5 text-sm space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-slate-900 text-base">⏰ Hẹn giờ ngừng học</h3>
+        <button onclick="closeStudyUntilModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">✕</button>
+      </div>
+      <div class="text-xs text-slate-500">Chọn giờ bạn muốn nghỉ. Đến giờ đó sẽ có màn hình + chuông báo, kể cả khi đang toàn màn hình (F11).</div>
+      <div id="studyUntilNow" class="text-xs font-bold text-slate-600"></div>
+      <input id="studyUntilInput" type="time" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-extrabold text-lg text-center">
+      <div class="grid grid-cols-4 gap-1.5 text-xs font-bold">
+        <button onclick="studyUntilQuick(30)" class="px-2 py-2 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100">+30 phút</button>
+        <button onclick="studyUntilQuick(60)" class="px-2 py-2 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100">+1 giờ</button>
+        <button onclick="studyUntilQuick(90)" class="px-2 py-2 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100">+1,5 giờ</button>
+        <button onclick="studyUntilQuick(120)" class="px-2 py-2 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100">+2 giờ</button>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="clearStudyUntil()" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Tắt hẹn giờ</button>
+        <button onclick="saveStudyUntil()" class="flex-1 px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-extrabold">Đặt giờ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hẹn giờ ngừng học: màn hình báo nghỉ -->
+  <div id="studyUntilAlarm" class="hidden fixed inset-0 flex items-center justify-center p-4 text-center" style="z-index:9999;background:rgba(15,23,42,.94)">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-4">
+      <div style="font-size:64px;line-height:1">⏰</div>
+      <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">Đến giờ nghỉ rồi!</div>
+      <div id="studyUntilAlarmText" class="text-slate-600 font-semibold"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+        <button onclick="dismissStudyUntilAlarm(false)" class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold">😴 Nghỉ thôi</button>
+        <button onclick="dismissStudyUntilAlarm(true)" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold">+10 phút nữa</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Thông báo Toast nổi góc dưới -->
   <!-- Thanh công cụ nhỏ của chế độ Tập trung -->
   <div id="focusPill" class="focus-pill" role="toolbar" aria-label="Chế độ tập trung">
@@ -2084,6 +2126,7 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
     <span id="focusElapsed" class="tabular-nums" title="Thời gian đã tập trung">00:00</span>
     <span id="focusQ" class="fp-q"></span>
     <button id="focusPomoBtn" onclick="togglePomodoroTimer()" title="Bật/tạm dừng Pomodoro">🍅 <span id="focusPomoLbl" class="tabular-nums">25:00</span></button>
+    <button id="focusUntilBtn" onclick="openStudyUntilModal()" title="Hẹn giờ ngừng học">⏰ <span id="focusUntilLbl" class="tabular-nums">Học đến…</span></button>
     <button id="focusBgmBtn" onclick="toggleQuickBgm()" title="Bật/tắt nhạc tập trung">🎧</button>
     <button id="focusFsBtn" onclick="focusToggleFullscreen()" title="Toàn màn hình">⛶</button>
     <button class="exit" onclick="toggleFocusMode()" title="Thoát (Esc)">Thoát</button>
@@ -2825,6 +2868,151 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
         }
         updatePomodoroLabel();
       }, 1000);
+    }
+
+    /* =========================================================================
+       HẸN GIỜ NGỪNG HỌC: chọn giờ (vd 21:30), đến giờ báo nghỉ toàn màn hình + chuông
+       ========================================================================= */
+    const STUDY_UNTIL_KEY = 'qm_study_until';
+    let studyUntilTs = 0;          // mốc thời gian (ms) sẽ báo nghỉ, 0 = không hẹn
+    let studyUntilWarned = false;  // đã nhắc "còn 5 phút" chưa
+    let studyUntilTimer = null;
+    let studyUntilAlarmTimer = null;
+    let studyUntilTitleBackup = '';
+
+    function suPad(n) { return String(n).padStart(2, '0'); }
+    function suHHMM(ts) { const d = new Date(ts); return suPad(d.getHours()) + ':' + suPad(d.getMinutes()); }
+    function suRemainText(ms) {
+      const m = Math.max(0, Math.ceil(ms / 60000));
+      if (m >= 60) return Math.floor(m / 60) + 'h' + suPad(m % 60);
+      return m + 'p';
+    }
+
+    function loadStudyUntil() {
+      try {
+        const v = parseInt(localStorage.getItem(STUDY_UNTIL_KEY) || '0', 10) || 0;
+        if (v > Date.now()) { studyUntilTs = v; startStudyUntilTicker(); }
+        else { localStorage.removeItem(STUDY_UNTIL_KEY); studyUntilTs = 0; }
+      } catch (e) {}
+      updateStudyUntilLabel();
+    }
+
+    function updateStudyUntilLabel() {
+      const a = document.getElementById('studyUntilLabel');
+      const b = document.getElementById('focusUntilLbl');
+      const btn = document.getElementById('btnStudyUntil');
+      const fb = document.getElementById('focusUntilBtn');
+      let txt = 'Học đến…';
+      if (studyUntilTs) txt = suHHMM(studyUntilTs) + ' · còn ' + suRemainText(studyUntilTs - Date.now());
+      if (a) a.textContent = txt;
+      if (b) b.textContent = txt;
+      if (btn) {
+        btn.classList.toggle('bg-amber-500', !!studyUntilTs);
+        btn.classList.toggle('text-white', !!studyUntilTs);
+        btn.classList.toggle('bg-amber-50', !studyUntilTs);
+        btn.classList.toggle('text-amber-800', !studyUntilTs);
+      }
+      if (fb) fb.classList.toggle('on', !!studyUntilTs);
+    }
+
+    function startStudyUntilTicker() {
+      clearInterval(studyUntilTimer);
+      studyUntilTimer = setInterval(studyUntilTick, 1000);
+    }
+
+    function studyUntilTick() {
+      if (!studyUntilTs) return;
+      const left = studyUntilTs - Date.now();
+      if (left <= 0) { fireStudyUntilAlarm(); return; }
+      if (!studyUntilWarned && left <= 5 * 60 * 1000) {
+        studyUntilWarned = true;
+        showToast('⏰ Còn 5 phút nữa là đến giờ nghỉ (' + suHHMM(studyUntilTs) + ')');
+        try { playFeedbackTone('correct'); } catch (e) {}
+      }
+      updateStudyUntilLabel();
+    }
+
+    function openStudyUntilModal() {
+      const inp = document.getElementById('studyUntilInput');
+      const now = new Date();
+      document.getElementById('studyUntilNow').textContent = 'Bây giờ là ' + suHHMM(now.getTime()) + (studyUntilTs ? ' · đang hẹn nghỉ lúc ' + suHHMM(studyUntilTs) : '');
+      inp.value = studyUntilTs ? suHHMM(studyUntilTs) : suHHMM(now.getTime() + 60 * 60000);
+      document.getElementById('studyUntilModal').classList.remove('hidden');
+    }
+    function closeStudyUntilModal() { document.getElementById('studyUntilModal').classList.add('hidden'); }
+
+    function studyUntilQuick(mins) {
+      document.getElementById('studyUntilInput').value = suHHMM(Date.now() + mins * 60000);
+    }
+
+    function setStudyUntilTs(ts) {
+      studyUntilTs = ts;
+      studyUntilWarned = (ts - Date.now()) <= 5 * 60 * 1000; // hẹn dưới 5 phút thì khỏi nhắc
+      try { localStorage.setItem(STUDY_UNTIL_KEY, String(ts)); } catch (e) {}
+      startStudyUntilTicker();
+      updateStudyUntilLabel();
+    }
+
+    function saveStudyUntil() {
+      const v = document.getElementById('studyUntilInput').value;
+      if (!/^\d{1,2}:\d{2}$/.test(v || '')) { showToast('Hãy chọn giờ hợp lệ'); return; }
+      const [h, m] = v.split(':').map(Number);
+      const t = new Date(); t.setHours(h, m, 0, 0);
+      let ts = t.getTime();
+      if (ts <= Date.now()) ts += 24 * 3600 * 1000; // giờ đã qua hôm nay -> hiểu là ngày mai
+      ensureAudioContext(); // mở khóa âm thanh bằng thao tác bấm
+      setStudyUntilTs(ts);
+      closeStudyUntilModal();
+      showToast('⏰ Sẽ báo nghỉ lúc ' + suHHMM(ts) + (new Date(ts).getDate() !== new Date().getDate() ? ' (ngày mai)' : ''));
+    }
+
+    function clearStudyUntil() {
+      studyUntilTs = 0; studyUntilWarned = false;
+      clearInterval(studyUntilTimer); studyUntilTimer = null;
+      try { localStorage.removeItem(STUDY_UNTIL_KEY); } catch (e) {}
+      updateStudyUntilLabel();
+      closeStudyUntilModal();
+      showToast('Đã tắt hẹn giờ ngừng học');
+    }
+
+    function studyUntilBeep() {
+      const ac = ensureAudioContext();
+      if (!ac) return;
+      const t0 = ac.currentTime;
+      [880, 1175, 880, 1175].forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        const st = t0 + i * 0.28;
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(0.35, st + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + 0.24);
+        o.connect(g); g.connect(ac.destination);
+        o.start(st); o.stop(st + 0.26);
+      });
+    }
+
+    function fireStudyUntilAlarm() {
+      const at = studyUntilTs;
+      studyUntilTs = 0; studyUntilWarned = false;
+      clearInterval(studyUntilTimer); studyUntilTimer = null;
+      try { localStorage.removeItem(STUDY_UNTIL_KEY); } catch (e) {}
+      updateStudyUntilLabel();
+      document.getElementById('studyUntilAlarmText').textContent = 'Bạn đã hẹn học đến ' + suHHMM(at) + '. Đứng dậy vận động, uống nước và nghỉ ngơi nhé!';
+      document.getElementById('studyUntilAlarm').classList.remove('hidden');
+      studyUntilTitleBackup = document.title;
+      let flip = false;
+      clearInterval(studyUntilAlarmTimer);
+      const ring = () => { studyUntilBeep(); flip = !flip; document.title = flip ? '⏰ ĐẾN GIỜ NGHỈ!' : studyUntilTitleBackup; };
+      ring();
+      studyUntilAlarmTimer = setInterval(ring, 2500);
+      try { if ('Notification' in window && Notification.permission === 'granted') new Notification('⏰ Đến giờ nghỉ rồi!', { body: 'Bạn đã hẹn học đến ' + suHHMM(at) }); } catch (e) {}
+    }
+
+    function dismissStudyUntilAlarm(extend) {
+      clearInterval(studyUntilAlarmTimer); studyUntilAlarmTimer = null;
+      if (studyUntilTitleBackup) document.title = studyUntilTitleBackup;
+      document.getElementById('studyUntilAlarm').classList.add('hidden');
+      if (extend) { setStudyUntilTs(Date.now() + 10 * 60000); showToast('⏰ Học thêm 10 phút, nghỉ lúc ' + suHHMM(studyUntilTs)); }
     }
 
     // Hệ thống âm thanh nội bộ (Web Audio API - 100% Offline)
@@ -7920,6 +8108,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       syncBgmState();
       updateQuickBgmBtn();
       startStudyTimeTracker();
+      loadStudyUntil();
       renderSubjectTabs();
       updateGlobalStats();
       switchMainView('practice');
