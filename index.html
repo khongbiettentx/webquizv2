@@ -2903,7 +2903,7 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
       const btn = document.getElementById('btnStudyUntil');
       const fb = document.getElementById('focusUntilBtn');
       let txt = 'Học đến…';
-      if (studyUntilTs) txt = suHHMM(studyUntilTs) + ' · còn ' + suRemainText(studyUntilTs - Date.now());
+      if (studyUntilTs) txt = suHHMM(studyUntilTs);
       if (a) a.textContent = txt;
       if (b) b.textContent = txt;
       if (btn) {
