@@ -846,7 +846,7 @@
         </div>
 
         <!-- Nội dung câu hỏi -->
-        <h2 id="practiceQuestionText" class="text-base sm:text-xl font-extrabold text-slate-900 leading-relaxed">
+        <h2 id="practiceQuestionText" class="text-base sm:text-xl font-extrabold text-slate-900 leading-relaxed whitespace-pre-line">
           Đang tải câu hỏi...
         </h2>
 
@@ -862,7 +862,7 @@
                 <span id="practiceReviewStatusBadge" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold"></span>
               </div>
               <p id="practiceMotivation" class="hidden text-xs sm:text-sm italic font-semibold leading-relaxed pt-0.5"></p>
-              <p id="practiceFeedbackExp" class="text-xs sm:text-sm leading-relaxed font-medium pt-0.5"></p>
+              <p id="practiceFeedbackExp" class="text-xs sm:text-sm leading-relaxed font-medium pt-0.5 whitespace-pre-line"></p>
             </div>
             <span id="practiceCorrectLetter" class="px-2.5 py-1 rounded-lg bg-white font-extrabold text-xs border shadow-2xs shrink-0">
               Đáp án: A
@@ -5710,7 +5710,7 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
               <div class="font-bold">
                 ${!chosen ? `⚪ Chưa trả lời • Đáp án đúng: <b>${q.answer}</b>` : isRight ? `✅ Chính xác! Bạn chọn <b>${chosen}</b>` : `❌ Sai! Bạn chọn <b>${chosen}</b> • Đáp án đúng: <b>${q.answer}</b>`}
               </div>
-              <div>💡 <b>Giải thích:</b> ${escapeHTML(q.explanation || 'Chưa có giải thích chi tiết.')}</div>
+              <div class="whitespace-pre-line">💡 <b>Giải thích:</b> ${escapeHTML(q.explanation || 'Chưa có giải thích chi tiết.')}</div>
             </div>
           `;
         }
