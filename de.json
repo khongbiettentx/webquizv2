@@ -1,6 +1,6 @@
 {
   "schemaVersion": "quizmaster_pro_v2",
-  "exportedAt": "2026-12-15T03:04:00.232Z",
+  "exportedAt": "2026-12-15T03:07:35.994Z",
   "bankData": {
     "subjects": [
       {
@@ -4052,10 +4052,10 @@
               "C": "01010001",
               "D": "01010110"
             },
-            "answer": "C",
+            "answer": "D",
             "theoryAnswer": "",
             "topic": "Thuật toán sinh & Quay lui",
-            "explanation": "Dãy theo thứ tự từ điển:\n01010001 < 01010011 < 01010100 < 01010110",
+            "explanation": "Dãy theo thứ tự từ điển:01010001 < 01010011 < 01010100 < 01010110",
             "image": "",
             "starred": false,
             "note": ""
@@ -9100,166 +9100,26 @@
       "streakAfterError": 2
     },
     "trr_2024_q1": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 1.8999999999999997,
-      "dueAt": 0,
-      "srsLevel": 1,
-      "correctCount": 0,
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 1.9999999999999998,
+      "dueAt": 1828839952658,
+      "srsLevel": 3,
+      "correctCount": 1,
       "wrongCount": 3,
-      "streakAfterError": 0
+      "streakAfterError": 1
     },
     "trr_2024_q2": {
       "repetitions": 0,
       "intervalDays": 0,
-      "easeFactor": 2.1999999999999997,
+      "easeFactor": 1.9999999999999998,
       "dueAt": 0,
       "srsLevel": 1,
       "correctCount": 1,
-      "wrongCount": 2,
+      "wrongCount": 3,
       "streakAfterError": 0
     },
     "trr_2024_q3": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 1.8999999999999997,
-      "dueAt": 0,
-      "srsLevel": 1,
-      "correctCount": 0,
-      "wrongCount": 3,
-      "streakAfterError": 0
-    },
-    "trr_2024_q4": {
-      "repetitions": 1,
-      "intervalDays": 365,
-      "easeFactor": 2.1999999999999997,
-      "dueAt": 1828779114149,
-      "srsLevel": 3,
-      "correctCount": 1,
-      "wrongCount": 2,
-      "streakAfterError": 1
-    },
-    "trr_2024_q5": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.5,
-      "dueAt": 0,
-      "srsLevel": 1,
-      "correctCount": 2,
-      "wrongCount": 1,
-      "streakAfterError": 0
-    },
-    "trr_2024_q6": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.1999999999999997,
-      "dueAt": 0,
-      "srsLevel": 1,
-      "correctCount": 1,
-      "wrongCount": 2,
-      "streakAfterError": 0
-    },
-    "trr_2024_q7": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 1.8999999999999997,
-      "dueAt": 0,
-      "srsLevel": 1,
-      "correctCount": 0,
-      "wrongCount": 3,
-      "streakAfterError": 0
-    },
-    "trr_2024_q8": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.1999999999999997,
-      "dueAt": 0,
-      "srsLevel": 1,
-      "correctCount": 1,
-      "wrongCount": 2,
-      "streakAfterError": 0
-    },
-    "trr_2024_q9": {
-      "repetitions": 2,
-      "intervalDays": 365,
-      "easeFactor": 2.8000000000000003,
-      "dueAt": 1828779153133,
-      "srsLevel": 3,
-      "correctCount": 3,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "trr_2024_q10": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.1999999999999997,
-      "dueAt": 0,
-      "srsLevel": 1,
-      "correctCount": 1,
-      "wrongCount": 2,
-      "streakAfterError": 0
-    },
-    "trr_2024_q11": {
-      "repetitions": 1,
-      "intervalDays": 365,
-      "easeFactor": 2.1999999999999997,
-      "dueAt": 1828779155932,
-      "srsLevel": 3,
-      "correctCount": 1,
-      "wrongCount": 2,
-      "streakAfterError": 1
-    },
-    "trr_2024_q12": {
-      "repetitions": 1,
-      "intervalDays": 365,
-      "easeFactor": 2.7,
-      "dueAt": 1828779158213,
-      "srsLevel": 3,
-      "correctCount": 2,
-      "wrongCount": 0,
-      "streakAfterError": 2
-    },
-    "trr_2024_q13": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 1.8999999999999997,
-      "dueAt": 0,
-      "srsLevel": 1,
-      "correctCount": 0,
-      "wrongCount": 3,
-      "streakAfterError": 0
-    },
-    "trr_2024_q14": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.1999999999999997,
-      "dueAt": 0,
-      "srsLevel": 1,
-      "correctCount": 1,
-      "wrongCount": 2,
-      "streakAfterError": 0
-    },
-    "trr_2024_q15": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 1.8999999999999997,
-      "dueAt": 0,
-      "srsLevel": 1,
-      "correctCount": 0,
-      "wrongCount": 3,
-      "streakAfterError": 0
-    },
-    "trr_2024_q16": {
-      "repetitions": 1,
-      "intervalDays": 365,
-      "easeFactor": 1.9999999999999998,
-      "dueAt": 1828779170093,
-      "srsLevel": 3,
-      "correctCount": 1,
-      "wrongCount": 3,
-      "streakAfterError": 1
-    },
-    "trr_2024_q17": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 1.6999999999999997,
@@ -9269,17 +9129,177 @@
       "wrongCount": 4,
       "streakAfterError": 0
     },
-    "trr_2024_q18": {
+    "trr_2024_q4": {
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 1.9999999999999998,
+      "dueAt": 0,
+      "srsLevel": 1,
+      "correctCount": 1,
+      "wrongCount": 3,
+      "streakAfterError": 0
+    },
+    "trr_2024_q5": {
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 2.3,
+      "dueAt": 0,
+      "srsLevel": 1,
+      "correctCount": 2,
+      "wrongCount": 2,
+      "streakAfterError": 0
+    },
+    "trr_2024_q6": {
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 1.9999999999999998,
+      "dueAt": 0,
+      "srsLevel": 1,
+      "correctCount": 1,
+      "wrongCount": 3,
+      "streakAfterError": 0
+    },
+    "trr_2024_q7": {
       "repetitions": 1,
       "intervalDays": 365,
-      "easeFactor": 2.1999999999999997,
-      "dueAt": 1828779184597,
+      "easeFactor": 1.9999999999999998,
+      "dueAt": 1828839958225,
       "srsLevel": 3,
       "correctCount": 1,
+      "wrongCount": 3,
+      "streakAfterError": 1
+    },
+    "trr_2024_q8": {
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 1.9999999999999998,
+      "dueAt": 0,
+      "srsLevel": 1,
+      "correctCount": 1,
+      "wrongCount": 3,
+      "streakAfterError": 0
+    },
+    "trr_2024_q9": {
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 2.9000000000000004,
+      "dueAt": 1828839959641,
+      "srsLevel": 3,
+      "correctCount": 4,
+      "wrongCount": 0,
+      "streakAfterError": 2
+    },
+    "trr_2024_q10": {
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 1.9999999999999998,
+      "dueAt": 0,
+      "srsLevel": 1,
+      "correctCount": 1,
+      "wrongCount": 3,
+      "streakAfterError": 0
+    },
+    "trr_2024_q11": {
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 1.9999999999999998,
+      "dueAt": 0,
+      "srsLevel": 1,
+      "correctCount": 1,
+      "wrongCount": 3,
+      "streakAfterError": 0
+    },
+    "trr_2024_q12": {
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 2.5,
+      "dueAt": 0,
+      "srsLevel": 1,
+      "correctCount": 2,
+      "wrongCount": 1,
+      "streakAfterError": 0
+    },
+    "trr_2024_q13": {
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 1.9999999999999998,
+      "dueAt": 1828839962785,
+      "srsLevel": 3,
+      "correctCount": 1,
+      "wrongCount": 3,
+      "streakAfterError": 1
+    },
+    "trr_2024_q14": {
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 2.3,
+      "dueAt": 1828839963401,
+      "srsLevel": 3,
+      "correctCount": 2,
       "wrongCount": 2,
       "streakAfterError": 1
     },
+    "trr_2024_q15": {
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 1.6999999999999997,
+      "dueAt": 0,
+      "srsLevel": 1,
+      "correctCount": 0,
+      "wrongCount": 4,
+      "streakAfterError": 0
+    },
+    "trr_2024_q16": {
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 1.7999999999999998,
+      "dueAt": 0,
+      "srsLevel": 1,
+      "correctCount": 1,
+      "wrongCount": 4,
+      "streakAfterError": 0
+    },
+    "trr_2024_q17": {
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 1.4999999999999998,
+      "dueAt": 0,
+      "srsLevel": 1,
+      "correctCount": 0,
+      "wrongCount": 5,
+      "streakAfterError": 0
+    },
+    "trr_2024_q18": {
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 1.9999999999999998,
+      "dueAt": 0,
+      "srsLevel": 1,
+      "correctCount": 1,
+      "wrongCount": 3,
+      "streakAfterError": 0
+    },
     "trr_2024_q19": {
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 1.6999999999999997,
+      "dueAt": 0,
+      "srsLevel": 1,
+      "correctCount": 0,
+      "wrongCount": 4,
+      "streakAfterError": 0
+    },
+    "trr_2024_q20": {
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 2.4,
+      "dueAt": 1828839983656,
+      "srsLevel": 3,
+      "correctCount": 1,
+      "wrongCount": 1,
+      "streakAfterError": 1
+    },
+    "trr_2024_q21": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 1.8999999999999997,
@@ -9289,164 +9309,144 @@
       "wrongCount": 3,
       "streakAfterError": 0
     },
-    "trr_2024_q20": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.3,
-      "dueAt": 0,
-      "srsLevel": 1,
-      "correctCount": 0,
-      "wrongCount": 1,
-      "streakAfterError": 0
-    },
-    "trr_2024_q21": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.0999999999999996,
-      "dueAt": 0,
-      "srsLevel": 1,
-      "correctCount": 0,
-      "wrongCount": 2,
-      "streakAfterError": 0
-    },
     "trr_2024_q22": {
       "repetitions": 0,
       "intervalDays": 0,
-      "easeFactor": 2.0999999999999996,
+      "easeFactor": 1.8999999999999997,
       "dueAt": 0,
       "srsLevel": 1,
       "correctCount": 0,
-      "wrongCount": 2,
+      "wrongCount": 3,
       "streakAfterError": 0
     },
     "trr_2024_q23": {
-      "repetitions": 1,
-      "intervalDays": 365,
-      "easeFactor": 2.6,
-      "dueAt": 1828779206725,
-      "srsLevel": 3,
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 2.4,
+      "dueAt": 0,
+      "srsLevel": 1,
       "correctCount": 1,
-      "wrongCount": 0,
-      "streakAfterError": 2
+      "wrongCount": 1,
+      "streakAfterError": 0
     },
     "trr_2024_q24": {
       "repetitions": 0,
       "intervalDays": 0,
-      "easeFactor": 2.3,
+      "easeFactor": 2.0999999999999996,
       "dueAt": 0,
       "srsLevel": 1,
       "correctCount": 0,
-      "wrongCount": 1,
+      "wrongCount": 2,
       "streakAfterError": 0
     },
     "trr_2024_q25": {
       "repetitions": 0,
       "intervalDays": 0,
-      "easeFactor": 2.3,
+      "easeFactor": 2.0999999999999996,
       "dueAt": 0,
       "srsLevel": 1,
       "correctCount": 0,
-      "wrongCount": 1,
+      "wrongCount": 2,
       "streakAfterError": 0
     },
     "trr_2024_q26": {
-      "repetitions": 1,
-      "intervalDays": 365,
-      "easeFactor": 2.6,
-      "dueAt": 1828779210893,
-      "srsLevel": 3,
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 2.4,
+      "dueAt": 0,
+      "srsLevel": 1,
       "correctCount": 1,
-      "wrongCount": 0,
-      "streakAfterError": 2
+      "wrongCount": 1,
+      "streakAfterError": 0
     },
     "trr_2024_q27": {
-      "repetitions": 1,
-      "intervalDays": 365,
-      "easeFactor": 2.6,
-      "dueAt": 1828779211837,
-      "srsLevel": 3,
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 2.4,
+      "dueAt": 0,
+      "srsLevel": 1,
       "correctCount": 1,
-      "wrongCount": 0,
-      "streakAfterError": 2
+      "wrongCount": 1,
+      "streakAfterError": 0
     },
     "trr_2024_q28": {
-      "repetitions": 1,
-      "intervalDays": 365,
-      "easeFactor": 2.6,
-      "dueAt": 1828779212581,
-      "srsLevel": 3,
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 2.4,
+      "dueAt": 0,
+      "srsLevel": 1,
       "correctCount": 1,
-      "wrongCount": 0,
-      "streakAfterError": 2
+      "wrongCount": 1,
+      "streakAfterError": 0
     },
     "trr_2024_q29": {
       "repetitions": 0,
       "intervalDays": 0,
-      "easeFactor": 2.3,
+      "easeFactor": 2.0999999999999996,
       "dueAt": 0,
       "srsLevel": 1,
       "correctCount": 0,
-      "wrongCount": 1,
+      "wrongCount": 2,
       "streakAfterError": 0
     },
     "trr_2024_q30": {
       "repetitions": 0,
       "intervalDays": 0,
-      "easeFactor": 2.3,
+      "easeFactor": 2.0999999999999996,
       "dueAt": 0,
       "srsLevel": 1,
       "correctCount": 0,
-      "wrongCount": 1,
+      "wrongCount": 2,
       "streakAfterError": 0
     },
     "trr_2024_q31": {
       "repetitions": 0,
       "intervalDays": 0,
-      "easeFactor": 2.3,
+      "easeFactor": 2.0999999999999996,
       "dueAt": 0,
       "srsLevel": 1,
       "correctCount": 0,
-      "wrongCount": 1,
+      "wrongCount": 2,
       "streakAfterError": 0
     },
     "trr_2024_q32": {
       "repetitions": 0,
       "intervalDays": 0,
-      "easeFactor": 2.3,
+      "easeFactor": 2.0999999999999996,
       "dueAt": 0,
       "srsLevel": 1,
       "correctCount": 0,
-      "wrongCount": 1,
+      "wrongCount": 2,
       "streakAfterError": 0
     },
     "trr_2024_q33": {
       "repetitions": 0,
       "intervalDays": 0,
-      "easeFactor": 2.3,
+      "easeFactor": 2.0999999999999996,
       "dueAt": 0,
       "srsLevel": 1,
       "correctCount": 0,
-      "wrongCount": 1,
+      "wrongCount": 2,
       "streakAfterError": 0
     },
     "trr_2024_q34": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.3,
-      "dueAt": 0,
-      "srsLevel": 1,
-      "correctCount": 0,
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 2.4,
+      "dueAt": 1828839992896,
+      "srsLevel": 3,
+      "correctCount": 1,
       "wrongCount": 1,
-      "streakAfterError": 0
+      "streakAfterError": 1
     },
     "trr_2024_q35": {
       "repetitions": 0,
       "intervalDays": 0,
-      "easeFactor": 2.3,
+      "easeFactor": 2.0999999999999996,
       "dueAt": 0,
       "srsLevel": 1,
       "correctCount": 0,
-      "wrongCount": 1,
+      "wrongCount": 2,
       "streakAfterError": 0
     },
     "trr_2024_q36": {
@@ -9454,7 +9454,7 @@
       "intervalDays": 0,
       "easeFactor": 2.3,
       "dueAt": 0,
-      "srsLevel": 1,
+      "srsLevel": 0,
       "correctCount": 0,
       "wrongCount": 1,
       "streakAfterError": 0
@@ -9464,7 +9464,7 @@
       "intervalDays": 0,
       "easeFactor": 2.3,
       "dueAt": 0,
-      "srsLevel": 1,
+      "srsLevel": 0,
       "correctCount": 0,
       "wrongCount": 1,
       "streakAfterError": 0
@@ -9474,37 +9474,37 @@
       "intervalDays": 0,
       "easeFactor": 2.3,
       "dueAt": 0,
-      "srsLevel": 1,
+      "srsLevel": 0,
       "correctCount": 0,
       "wrongCount": 1,
       "streakAfterError": 0
     },
     "trr_2024_q39": {
-      "repetitions": 1,
-      "intervalDays": 365,
+      "repetitions": 0,
+      "intervalDays": 0,
       "easeFactor": 2.6,
-      "dueAt": 1828779221637,
-      "srsLevel": 3,
+      "dueAt": 0,
+      "srsLevel": 0,
       "correctCount": 1,
       "wrongCount": 0,
       "streakAfterError": 2
     },
     "trr_2024_q40": {
-      "repetitions": 1,
-      "intervalDays": 365,
+      "repetitions": 0,
+      "intervalDays": 0,
       "easeFactor": 2.6,
-      "dueAt": 1828779222260,
-      "srsLevel": 3,
+      "dueAt": 0,
+      "srsLevel": 0,
       "correctCount": 1,
       "wrongCount": 0,
       "streakAfterError": 2
     },
     "trr_2024_q41": {
-      "repetitions": 1,
-      "intervalDays": 365,
+      "repetitions": 0,
+      "intervalDays": 0,
       "easeFactor": 2.6,
-      "dueAt": 1828779222925,
-      "srsLevel": 3,
+      "dueAt": 0,
+      "srsLevel": 0,
       "correctCount": 1,
       "wrongCount": 0,
       "streakAfterError": 2
@@ -9514,7 +9514,7 @@
       "intervalDays": 0,
       "easeFactor": 2.3,
       "dueAt": 0,
-      "srsLevel": 1,
+      "srsLevel": 0,
       "correctCount": 0,
       "wrongCount": 1,
       "streakAfterError": 0
@@ -9524,7 +9524,7 @@
       "intervalDays": 0,
       "easeFactor": 2.3,
       "dueAt": 0,
-      "srsLevel": 1,
+      "srsLevel": 0,
       "correctCount": 0,
       "wrongCount": 1,
       "streakAfterError": 0
@@ -9534,7 +9534,7 @@
       "intervalDays": 0,
       "easeFactor": 2.3,
       "dueAt": 0,
-      "srsLevel": 1,
+      "srsLevel": 0,
       "correctCount": 0,
       "wrongCount": 1,
       "streakAfterError": 0
@@ -9544,7 +9544,7 @@
       "intervalDays": 0,
       "easeFactor": 2.3,
       "dueAt": 0,
-      "srsLevel": 1,
+      "srsLevel": 0,
       "correctCount": 0,
       "wrongCount": 1,
       "streakAfterError": 0
@@ -9554,7 +9554,7 @@
       "intervalDays": 0,
       "easeFactor": 2.3,
       "dueAt": 0,
-      "srsLevel": 1,
+      "srsLevel": 0,
       "correctCount": 0,
       "wrongCount": 1,
       "streakAfterError": 0
@@ -9564,17 +9564,17 @@
       "intervalDays": 0,
       "easeFactor": 2.0999999999999996,
       "dueAt": 0,
-      "srsLevel": 1,
+      "srsLevel": 0,
       "correctCount": 0,
       "wrongCount": 2,
       "streakAfterError": 0
     },
     "trr_2024_q48": {
-      "repetitions": 1,
-      "intervalDays": 365,
+      "repetitions": 0,
+      "intervalDays": 0,
       "easeFactor": 2.4,
-      "dueAt": 1828779239532,
-      "srsLevel": 3,
+      "dueAt": 0,
+      "srsLevel": 0,
       "correctCount": 1,
       "wrongCount": 1,
       "streakAfterError": 1
@@ -9584,7 +9584,7 @@
       "intervalDays": 0,
       "easeFactor": 2.3,
       "dueAt": 0,
-      "srsLevel": 1,
+      "srsLevel": 0,
       "correctCount": 0,
       "wrongCount": 1,
       "streakAfterError": 0
@@ -9594,17 +9594,17 @@
       "intervalDays": 0,
       "easeFactor": 2.3,
       "dueAt": 0,
-      "srsLevel": 1,
+      "srsLevel": 0,
       "correctCount": 0,
       "wrongCount": 1,
       "streakAfterError": 0
     },
     "trr_2024_q51": {
-      "repetitions": 1,
-      "intervalDays": 365,
+      "repetitions": 0,
+      "intervalDays": 0,
       "easeFactor": 2.6,
-      "dueAt": 1828779243693,
-      "srsLevel": 3,
+      "dueAt": 0,
+      "srsLevel": 0,
       "correctCount": 1,
       "wrongCount": 0,
       "streakAfterError": 2
@@ -11395,9 +11395,9 @@
         "correct": 17
       },
       "2026-12-15": {
-        "seconds": 110,
-        "answered": 0,
-        "correct": 0
+        "seconds": 235,
+        "answered": 35,
+        "correct": 7
       }
     },
     "settings": {
