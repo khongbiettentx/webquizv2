@@ -396,6 +396,11 @@
           <span>📖 Ôn Quiz</span>
           <span id="navDueBadge" class="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">0</span>
         </button>
+        <button onclick="switchMainView('patterns')" id="nav-patterns"
+          class="hidden px-3 py-1.5 rounded-xl text-xs lg:text-[13px] font-bold text-teal-700 hover:bg-teal-50/80 transition flex items-center gap-1.5">
+          <span>📐 Dạng toán</span>
+          <span id="navPatternsBadge" class="px-1.5 py-0.2 rounded-full bg-teal-100 text-teal-800 text-[10px] font-black">0</span>
+        </button>
         <button onclick="switchMainView('theory')" id="nav-theory"
           class="px-3 py-1.5 rounded-xl text-xs lg:text-[13px] font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
           <span>📘 Lý thuyết</span>
@@ -501,6 +506,11 @@
       <span class="text-sm leading-none mb-0.5">📖</span>
       <span>Ôn Quiz</span>
       <span id="mNavDueBadge" class="absolute top-0.5 right-1.5 px-1 rounded-full bg-amber-400 text-slate-950 text-[8px] font-black">0</span>
+    </button>
+    <button onclick="switchMainView('patterns')" id="mNav-patterns"
+      class="hidden relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-teal-700">
+      <span class="text-sm leading-none mb-0.5">📐</span>
+      <span>Dạng</span>
     </button>
     <button onclick="switchMainView('theory')" id="mNav-theory"
       class="relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-slate-600">
@@ -709,6 +719,14 @@
             📚 Chọn môn (<span id="interleaveSubCount">Tất cả</span>)
           </button>
 
+          <button onclick="openPatternPickerModal()" id="btnPracticePatternPicker"
+            class="hidden flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 whitespace-nowrap max-w-[170px] sm:max-w-[260px] transition"
+            title="Chọn dạng toán hoặc kiểu câu cùng cách làm">
+            <span>📐</span>
+            <span id="practicePatternBtnLabel" class="truncate">Tất cả dạng</span>
+            <span class="opacity-70 shrink-0">▾</span>
+          </button>
+
           <div class="flex-1"></div>
 
           <!-- Nút bật/tắt nhạc nhanh -->
@@ -772,6 +790,22 @@
         <div id="dailyQuote" class="hidden mt-1.5 text-[11px] text-slate-500 leading-relaxed"></div>
       </div>
 
+      <!-- Thanh hiển thị dạng/kiểu toán đang lọc & gợi ý cách làm -->
+      <div id="practicePatternBanner" class="hidden bg-teal-50/90 border border-teal-200 rounded-2xl px-3.5 py-2.5 space-y-2 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+            <span class="px-2 py-0.5 rounded-md bg-teal-600 text-white font-extrabold shrink-0">📐 Đang lọc</span>
+            <span id="practicePatternBannerTitle" class="font-extrabold text-teal-950"></span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="togglePracticeMethodHint()" id="btnTogglePatternMethod" class="hidden px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold transition">💡 Cách làm</button>
+            <button onclick="openPatternPickerModal()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-teal-100 border border-teal-200 text-teal-800 font-bold transition">Đổi dạng</button>
+            <button onclick="clearPracticePatternFilter()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 font-bold transition">✕ Bỏ lọc</button>
+          </div>
+        </div>
+        <div id="practiceMethodHintBox" class="hidden bg-white/95 border border-amber-200 rounded-xl p-3 text-slate-800 leading-relaxed whitespace-pre-line font-medium"></div>
+      </div>
+
       <!-- Thanh trạng thái kiểu Kahoot -->
       <div id="kahootHudBar" class="hidden bg-gradient-to-r from-purple-900 via-indigo-900 to-purple-900 text-white rounded-2xl p-3.5 shadow-sm space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold">
@@ -825,11 +859,16 @@
           <div class="flex items-center gap-1.5 flex-wrap">
             <span id="practiceSubjectOriginTag" class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-100 text-[11px] sm:text-xs font-extrabold">Môn học</span>
             <span id="practiceTopicTag" class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] sm:text-xs font-bold">Chuyên đề</span>
+            <span id="practiceKieuTag" class="hidden px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 text-[11px] sm:text-xs font-bold"></span>
             <span id="practiceErrorHistoryTag" class="hidden px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-[11px] sm:text-xs font-bold">Sai 0 lần</span>
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0 ml-auto">
             <span id="practiceQuestionTimerBadge" class="hidden px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] sm:text-xs font-extrabold tabular-nums">⏱ 0s</span>
+            <button onclick="toggleInlineCardMethodHint()" id="btnCardMethodHint" title="Xem công thức / mẹo làm nhanh của kiểu bài này"
+              class="hidden px-2.5 h-8 sm:h-9 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-extrabold text-[11px] sm:text-xs transition">
+              💡 Mẹo giải
+            </button>
             <button onclick="useFiftyFiftyHint()" id="btnFiftyFifty" title="Trợ giúp 50:50 — Loại bỏ 2 đáp án sai"
               class="px-2.5 h-8 sm:h-9 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-extrabold text-[11px] sm:text-xs transition">
               ½ 50:50
@@ -849,6 +888,12 @@
         <h2 id="practiceQuestionText" class="text-base sm:text-xl font-extrabold text-slate-900 leading-relaxed whitespace-pre-line">
           Đang tải câu hỏi...
         </h2>
+
+        <!-- Gợi ý cách làm nhanh của kiểu bài (chỉ hiện khi bấm nút Mẹo giải) -->
+        <div id="practiceInlineMethodBox" class="hidden bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed space-y-1">
+          <div class="font-extrabold text-amber-900">💡 Cách làm nhanh cho kiểu bài này:</div>
+          <div id="practiceInlineMethodText" class="whitespace-pre-line font-medium"></div>
+        </div>
 
         <!-- DANH SÁCH 4 PHƯƠNG ÁN TRẮC NGHIỆM -->
         <div id="practiceOptionsList" class="grid grid-cols-1 gap-2.5 sm:gap-3"></div>
@@ -935,13 +980,78 @@
         </p>
         <div class="flex flex-wrap justify-center gap-2 pt-1">
           <button onclick="setPracticeFilter('sequential')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold hover:bg-indigo-500">
-            📋 Ôn tuần tự toàn bộ môn
+            📋 Ôn tuần tự
+          </button>
+          <button onclick="clearPracticePatternFilter()" id="btnEmptyClearPattern" class="hidden px-4 py-2 rounded-xl bg-teal-600 text-white text-xs sm:text-sm font-bold hover:bg-teal-500">
+            📐 Bỏ lọc dạng toán
           </button>
           <button onclick="switchMainView('bank')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-200">
             📤 Nạp thêm câu hỏi
           </button>
         </div>
       </div>
+    </section>
+
+    <!-- =====================================================================
+         MỤC CHUYÊN BIỆT: PHÂN DẠNG TOÁN & GOM NHÓM CÂU CÙNG KIỂU
+         ===================================================================== -->
+    <section id="view-patterns" class="hidden max-w-4xl mx-auto space-y-4">
+      <div class="bg-gradient-to-r from-teal-600 via-emerald-600 to-cyan-700 text-white rounded-3xl p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-extrabold uppercase tracking-wide">
+              📐 Ôn theo dạng bài & gom câu cùng kiểu
+            </div>
+            <h2 id="patternsHeaderTitle" class="text-lg sm:text-2xl font-extrabold leading-snug">Phân Dạng Toán</h2>
+            <p id="patternsHeaderSub" class="text-xs sm:text-sm text-teal-100 leading-relaxed"></p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 shrink-0">
+            <button onclick="startPracticeWithPattern('', '', 'srs_due')" class="px-3.5 py-2 rounded-xl bg-white text-teal-800 hover:bg-teal-50 text-xs font-extrabold shadow-2xs transition">
+              🧠 Luyện tất cả dạng
+            </button>
+            <button onclick="toggleAllPatternAccordions(true)" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
+              📂 Mở hết
+            </button>
+            <button onclick="toggleAllPatternAccordions(false)" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
+              📁 Thu gọn
+            </button>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs font-bold text-teal-50">
+            <span id="patternsProgressLabel">✅ 0 / 0 câu hoàn thành</span>
+            <span id="patternsProgressPct">0%</span>
+          </div>
+          <div class="w-full h-2 bg-black/20 rounded-full overflow-hidden">
+            <div id="patternsProgressBar" class="h-full bg-amber-300 transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh lọc theo Phần/Chương, chế độ luyện và ô tìm kiếm -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-3.5 pro-card space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="patternsPartPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-bold"></div>
+          <div class="flex items-center gap-1.5 text-xs shrink-0">
+            <span class="text-slate-500 font-bold hidden sm:inline">Khi bấm luyện:</span>
+            <select id="patternsStartModeSel" onchange="patternsStartMode=this.value" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-slate-800 text-xs">
+              <option value="sequential">📋 Làm hết các câu của dạng</option>
+              <option value="srs_due">🧠 Chỉ câu chưa làm & sai</option>
+              <option value="error_bank">❌ Chỉ câu từng sai</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="patternsSearchInput" type="text" oninput="renderPatternsView()"
+            placeholder="🔍 Tìm tên dạng, mã kiểu (VD: K5, K28), công thức (Dirichlet, Dijkstra, Kruskal...) hoặc số câu (VD: 154)..."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-teal-500 focus:outline-none">
+          <button onclick="document.getElementById('patternsSearchInput').value=''; renderPatternsView();" title="Xóa tìm kiếm"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold shrink-0">✕</button>
+        </div>
+      </div>
+
+      <!-- Danh sách các Dạng toán & Kiểu bài -->
+      <div id="patternsListContainer" class="space-y-3"></div>
     </section>
 
     <!-- =====================================================================
@@ -2041,6 +2151,29 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
     </div>
   </div>
 
+  <!-- Modal Chọn nhanh Dạng toán / Kiểu bài ngay trong Ôn Quiz -->
+  <div id="patternPickerModal" onclick="if(event.target===this)closePatternPickerModal()" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-2xs z-50 flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-xl w-full shadow-xl text-xs sm:text-sm flex flex-col overflow-hidden" style="max-height: min(88dvh, 100dvh - 16px);">
+      <div class="shrink-0 flex items-center justify-between gap-2 border-b border-slate-100 px-4 sm:px-5 py-3 bg-white">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">📐 Chọn Dạng Toán / Kiểu Câu Cùng Cách Làm</h3>
+          <p class="text-[11px] text-slate-500">Chọn 1 dạng lớn hoặc 1 kiểu bài cụ thể để luyện tập trung</p>
+        </div>
+        <button onclick="closePatternPickerModal()" class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">✕ Đóng</button>
+      </div>
+      <div class="shrink-0 px-4 sm:px-5 pt-3 pb-2 space-y-2 border-b border-slate-100 bg-slate-50/70">
+        <div class="flex items-center gap-2">
+          <input id="patternPickerSearch" type="text" oninput="renderPatternPickerList()" placeholder="🔍 Tìm dạng, kiểu (K1–K44) hoặc số câu..."
+            class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium focus:border-teal-500 focus:outline-none">
+          <button onclick="closePatternPickerModal(); switchMainView('patterns');" class="shrink-0 px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-extrabold">
+            📐 Trang Dạng toán
+          </button>
+        </div>
+      </div>
+      <div id="patternPickerList" class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-5 py-3 space-y-2"></div>
+    </div>
+  </div>
+
   <!-- Modal 5: Nhập nhanh hàng loạt câu hỏi Lý thuyết riêng biệt -->
   <div id="theoryBatchImportModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-2xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full p-5 sm:p-6 shadow-xl space-y-4 text-xs sm:text-sm">
@@ -2330,6 +2463,12 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
 
     // Biến trạng thái phiên làm việc
     let practiceFilter = 'srs_due';
+    let practiceDangFilter = '';
+    let practiceKieuFilter = '';
+    let practiceJumpToQId = '';
+    let patternsPartFilter = 'all';
+    let patternsStartMode = 'sequential';
+    let patternsExpandedDangs = new Set();
     const PRACTICE_RESUME_KEY = 'quizmaster_pro_resume_v1';
     let practiceResumeMap = (() => { try { return JSON.parse(localStorage.getItem('quizmaster_pro_resume_v1') || '{}') || {}; } catch (e) { return {}; } })();
     let practiceFirstTry = {};   // id -> 1 (đúng ngay lần đầu) | 0 (sai lần đầu) trong lượt hiện tại
@@ -2523,6 +2662,10 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
           answer: (q.answer || '').toUpperCase(),
           theoryAnswer: q.theoryAnswer || '',
           topic: q.topic || detectTopic(q.question),
+          part: q.part || '',
+          dang: q.dang || '',
+          kieu: q.kieu || '',
+          method: q.method || '',
           explanation: q.explanation || '',
           image: q.image || '',
           starred: !!q.starred,
@@ -3665,10 +3808,19 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
         it.append(nm, ct);
         it.onclick = () => {
           studyLogsAndSettings.activeSubjectId = sub.id;
+          practiceDangFilter = '';
+          practiceKieuFilter = '';
+          patternsPartFilter = 'all';
+          patternsExpandedDangs.clear();
           saveAllStores();
           renderSubjectTabs();
           updateGlobalStats();
-          refreshActiveView();
+          updatePatternsNavVisibility();
+          if (!document.getElementById('view-patterns').classList.contains('hidden') && !subjectHasPatterns(sub)) {
+            switchMainView('practice');
+          } else {
+            refreshActiveView();
+          }
         };
         menu.appendChild(it);
       });
@@ -3676,13 +3828,20 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
     }
 
     function switchMainView(viewName) {
-      ['dashboard', 'practice', 'theory', 'flashcard', 'exam', 'bank', 'guide'].forEach(v => {
+      const hasPat = subjectHasPatterns(getCurrentSubject());
+      if (viewName === 'patterns' && !hasPat) viewName = 'practice';
+
+      ['dashboard', 'practice', 'patterns', 'theory', 'flashcard', 'exam', 'bank', 'guide'].forEach(v => {
         const sec = document.getElementById(`view-${v}`);
         if (sec) sec.classList.toggle('hidden', v !== viewName);
 
         const dBtn = document.getElementById(`nav-${v}`);
         if (dBtn) {
-          if (v === 'bank') {
+          if (v === 'patterns') {
+            dBtn.className = (hasPat ? '' : 'hidden ') + (viewName === 'patterns'
+              ? 'px-3 py-1.5 rounded-xl text-xs lg:text-[13px] font-bold bg-teal-600 text-white shadow-xs transition flex items-center gap-1.5'
+              : 'px-3 py-1.5 rounded-xl text-xs lg:text-[13px] font-bold text-teal-700 hover:bg-teal-50/80 transition flex items-center gap-1.5');
+          } else if (v === 'bank') {
             dBtn.className = viewName === 'bank'
               ? 'px-3 py-1.5 rounded-xl text-xs lg:text-[13px] font-bold bg-emerald-600 text-white shadow-xs transition flex items-center gap-1.5'
               : 'px-3 py-1.5 rounded-xl text-xs lg:text-[13px] font-bold text-emerald-700 hover:bg-emerald-50/80 transition flex items-center gap-1.5';
@@ -3699,14 +3858,23 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
 
         const mBtn = document.getElementById(`mNav-${v}`);
         if (mBtn) {
-          mBtn.className = viewName === v
-            ? 'relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold text-indigo-600 bg-indigo-50'
-            : 'relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-slate-600';
+          const hideCls = (v === 'patterns' && !hasPat) ? 'hidden ' : '';
+          if (v === 'patterns') {
+            mBtn.className = hideCls + (viewName === 'patterns'
+              ? 'relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold text-teal-700 bg-teal-50'
+              : 'relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-teal-700');
+          } else {
+            mBtn.className = viewName === v
+              ? 'relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold text-indigo-600 bg-indigo-50'
+              : 'relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-slate-600';
+          }
         }
       });
+      updatePatternsNavVisibility();
 
       if (viewName === 'dashboard') { renderDashboardView(); updateBackupReminder(); }
       else if (viewName === 'practice') initPracticeView();
+      else if (viewName === 'patterns') renderPatternsView();
       else if (viewName === 'theory') initTheoryView();
       else if (viewName === 'flashcard') initFlashcardView();
       else if (viewName === 'exam') initExamView();
@@ -3714,8 +3882,10 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
     }
 
     function refreshActiveView() {
+      updatePatternsNavVisibility();
       if (!document.getElementById('view-dashboard').classList.contains('hidden')) renderDashboardView();
       else if (!document.getElementById('view-practice').classList.contains('hidden')) initPracticeView();
+      else if (!document.getElementById('view-patterns').classList.contains('hidden')) renderPatternsView();
       else if (!document.getElementById('view-theory').classList.contains('hidden')) initTheoryView();
       else if (!document.getElementById('view-flashcard').classList.contains('hidden')) initFlashcardView();
       else if (!document.getElementById('view-exam').classList.contains('hidden')) initExamView();
@@ -3927,6 +4097,7 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
       } else {
         list = sub.questions
           .filter(q => !isTheoryQuestion(q) && isValidQuestionItem(q))
+          .filter(q => (!practiceDangFilter || q.dang === practiceDangFilter) && (!practiceKieuFilter || q.kieu === practiceKieuFilter))
           .map(q => Object.assign({}, q, { _subId: sub.id }));
 
         if (practiceFilter === 'srs_due') list = list.filter(q => isQuestionDueToday(q.id));
@@ -3956,12 +4127,21 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
       practiceDeck = list;
       practiceIndex = 0;
       practiceFinished = false;
-      if (!tryResumePracticeSession(fullList)) {
+      if (practiceJumpToQId) {
+        const jIdx = practiceDeck.findIndex(item => item.id === practiceJumpToQId);
+        practiceJumpToQId = '';
+        practiceFirstTry = {};
+        practiceCombo = 0;
+        practiceSessionCorrect = 0;
+        practiceSessionTotal = 0;
+        if (jIdx !== -1) practiceIndex = jIdx;
+      } else if (!tryResumePracticeSession(fullList)) {
         practiceFirstTry = {};
         practiceCombo = 0;
         practiceSessionCorrect = 0;
         practiceSessionTotal = 0;
       }
+      updatePracticePatternUI();
       updateMasteryStrip();
 
       const card = document.getElementById('practiceCard');
@@ -3973,10 +4153,13 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
         emptyBox.classList.remove('hidden');
         document.getElementById('practiceCounter').textContent = '0 / 0';
         document.getElementById('practiceSessionProgressBar').style.width = '100%';
+        const emptyClearPat = document.getElementById('btnEmptyClearPattern');
+        if (emptyClearPat) emptyClearPat.classList.toggle('hidden', !(practiceDangFilter || practiceKieuFilter));
+        const patSuffix = (practiceKieuFilter || practiceDangFilter) ? ` trong "${practiceKieuFilter || practiceDangFilter}"` : '';
         document.getElementById('practiceEmptyTitle').textContent =
-          practiceFilter === 'srs_due' ? '🎉 Bạn đã học hết và làm đúng tất cả các câu!' :
-          practiceFilter === 'error_bank' ? '👏 Không còn câu sai nào cần khắc phục!' :
-          practiceFilter === 'starred' ? '⭐ Chưa có câu hỏi nào được đánh dấu' :
+          practiceFilter === 'srs_due' ? `🎉 Bạn đã học hết và làm đúng tất cả các câu${patSuffix}!` :
+          practiceFilter === 'error_bank' ? `👏 Không còn câu sai nào cần khắc phục${patSuffix}!` :
+          practiceFilter === 'starred' ? `⭐ Chưa có câu hỏi nào được đánh dấu${patSuffix}` :
           'Môn học này chưa có câu hỏi trắc nghiệm nào';
         return;
       }
@@ -4029,7 +4212,25 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
       savePracticeResume();
 
       document.getElementById('practiceSubjectOriginTag').textContent = `📘 ${sub.name}`;
-      document.getElementById('practiceTopicTag').textContent = q.topic || detectTopic(q.question);
+      document.getElementById('practiceTopicTag').textContent = q.dang || q.topic || detectTopic(q.question);
+      const kieuTag = document.getElementById('practiceKieuTag');
+      if (kieuTag) {
+        if (q.kieu) { kieuTag.textContent = q.kieu; kieuTag.classList.remove('hidden'); }
+        else { kieuTag.classList.add('hidden'); kieuTag.textContent = ''; }
+      }
+      const cardMethodBtn = document.getElementById('btnCardMethodHint');
+      const inlineMethodBox = document.getElementById('practiceInlineMethodBox');
+      const inlineMethodText = document.getElementById('practiceInlineMethodText');
+      if (inlineMethodBox) inlineMethodBox.classList.add('hidden');
+      if (cardMethodBtn && inlineMethodText) {
+        if (q.method) {
+          cardMethodBtn.classList.remove('hidden');
+          inlineMethodText.textContent = q.method;
+        } else {
+          cardMethodBtn.classList.add('hidden');
+          inlineMethodText.textContent = '';
+        }
+      }
       document.getElementById('practiceQuestionText').textContent = q.question;
       let pImgWrap = document.getElementById('practiceQuestionImgWrap');
       if (!pImgWrap) {
@@ -4622,7 +4823,8 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
         return `interleaved|${ids || 'all'}`;
       }
       const sub = getCurrentSubject();
-      return `${practiceFilter}|${sub ? sub.id : ''}`;
+      const pat = (practiceDangFilter || practiceKieuFilter) ? `|${practiceDangFilter}|${practiceKieuFilter}` : '';
+      return `${practiceFilter}|${sub ? sub.id : ''}${pat}`;
     }
 
     function persistPracticeResume() {
@@ -4702,7 +4904,13 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
         subs = [getCurrentSubject()].filter(Boolean);
       }
       const out = [];
-      subs.forEach(s => s.questions.forEach(q => { if (!isTheoryQuestion(q) && isValidQuestionItem(q)) out.push(q); }));
+      const usePat = practiceFilter !== 'interleaved' && (practiceDangFilter || practiceKieuFilter);
+      subs.forEach(s => s.questions.forEach(q => {
+        if (!isTheoryQuestion(q) && isValidQuestionItem(q)) {
+          if (usePat && ((practiceDangFilter && q.dang !== practiceDangFilter) || (practiceKieuFilter && q.kieu !== practiceKieuFilter))) return;
+          out.push(q);
+        }
+      }));
       return out;
     }
 
@@ -4841,6 +5049,472 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
         practiceSessionCorrect = 0;
         practiceSessionTotal = 0;
         initPracticeView();
+      }
+    }
+
+    /* =========================================================================
+       NHÓM 7A: PHÂN DẠNG TOÁN & GOM NHÓM CÂU CÙNG KIỂU (TOÁN RỜI RẠC)
+       ========================================================================= */
+    function subjectHasPatterns(sub) {
+      if (!sub || !Array.isArray(sub.questions)) return false;
+      return sub.questions.some(q => !isTheoryQuestion(q) && (q.dang || q.kieu));
+    }
+
+    function extractNumFromPrefix(str, regex) {
+      const m = String(str || '').match(regex);
+      return m ? parseInt(m[1], 10) : 9999;
+    }
+
+    function buildSubjectPatternTree(sub) {
+      if (!sub || !Array.isArray(sub.questions)) return { parts: [], dangs: [], totalQuestions: 0, totalKieus: 0 };
+      const dangMap = new Map();
+      const partSet = new Set();
+      let totalQuestions = 0;
+
+      sub.questions.forEach(q => {
+        if (isTheoryQuestion(q) || !isValidQuestionItem(q)) return;
+        const dangName = q.dang || q.topic || 'Khác';
+        const kieuName = q.kieu || dangName;
+        const partName = q.part || 'Tổng hợp';
+        partSet.add(partName);
+        totalQuestions++;
+
+        if (!dangMap.has(dangName)) {
+          dangMap.set(dangName, {
+            name: dangName,
+            part: partName,
+            order: extractNumFromPrefix(dangName, /Dạng\s+(\d+)/i),
+            questions: [],
+            kieuMap: new Map()
+          });
+        }
+        const dObj = dangMap.get(dangName);
+        dObj.questions.push(q);
+
+        if (!dObj.kieuMap.has(kieuName)) {
+          dObj.kieuMap.set(kieuName, {
+            name: kieuName,
+            dang: dangName,
+            part: partName,
+            method: q.method || '',
+            order: extractNumFromPrefix(kieuName, /K(\d+)/i),
+            questions: []
+          });
+        }
+        const kObj = dObj.kieuMap.get(kieuName);
+        kObj.questions.push(q);
+        if (!kObj.method && q.method) kObj.method = q.method;
+      });
+
+      const dangs = Array.from(dangMap.values())
+        .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'vi'))
+        .map(d => ({
+          name: d.name,
+          part: d.part,
+          order: d.order,
+          questions: d.questions,
+          kieus: Array.from(d.kieuMap.values()).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'vi'))
+        }));
+
+      const parts = Array.from(partSet).sort((a, b) => extractNumFromPrefix(a, /Phần\s+(\d+)/i) - extractNumFromPrefix(b, /Phần\s+(\d+)/i));
+      const totalKieus = dangs.reduce((acc, d) => acc + d.kieus.length, 0);
+      return { parts, dangs, totalQuestions, totalKieus };
+    }
+
+    function updatePatternsNavVisibility() {
+      const sub = getCurrentSubject();
+      const hasPat = subjectHasPatterns(sub);
+      const navBtn = document.getElementById('nav-patterns');
+      const mNavBtn = document.getElementById('mNav-patterns');
+      const mNav = document.getElementById('mobileBottomNav');
+      const badge = document.getElementById('navPatternsBadge');
+      const pickerBtn = document.getElementById('btnPracticePatternPicker');
+
+      if (navBtn) navBtn.classList.toggle('hidden', !hasPat);
+      if (mNavBtn) mNavBtn.classList.toggle('hidden', !hasPat);
+      if (mNav) {
+        mNav.classList.toggle('grid-cols-8', hasPat);
+        mNav.classList.toggle('grid-cols-7', !hasPat);
+      }
+      if (hasPat && badge) {
+        const tree = buildSubjectPatternTree(sub);
+        badge.textContent = String(tree.dangs.length);
+      }
+      if (pickerBtn) {
+        pickerBtn.classList.toggle('hidden', !hasPat || practiceFilter === 'interleaved');
+      }
+      updatePracticePatternUI();
+    }
+
+    function updatePracticePatternUI() {
+      const sub = getCurrentSubject();
+      const hasPat = subjectHasPatterns(sub);
+      const pickerBtn = document.getElementById('btnPracticePatternPicker');
+      const lbl = document.getElementById('practicePatternBtnLabel');
+      const banner = document.getElementById('practicePatternBanner');
+      const bannerTitle = document.getElementById('practicePatternBannerTitle');
+      const methodBtn = document.getElementById('btnTogglePatternMethod');
+      const methodBox = document.getElementById('practiceMethodHintBox');
+
+      const activePat = hasPat && practiceFilter !== 'interleaved' && (practiceDangFilter || practiceKieuFilter);
+
+      if (pickerBtn) {
+        pickerBtn.classList.toggle('hidden', !hasPat || practiceFilter === 'interleaved');
+        pickerBtn.className = (!hasPat || practiceFilter === 'interleaved' ? 'hidden ' : '') + (activePat
+          ? 'flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-teal-600 text-white hover:bg-teal-500 whitespace-nowrap max-w-[170px] sm:max-w-[260px] transition shadow-2xs'
+          : 'flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 whitespace-nowrap max-w-[170px] sm:max-w-[260px] transition');
+      }
+      if (lbl) {
+        if (practiceKieuFilter) lbl.textContent = practiceKieuFilter;
+        else if (practiceDangFilter) lbl.textContent = practiceDangFilter;
+        else lbl.textContent = 'Tất cả dạng';
+      }
+
+      if (!banner) return;
+      if (!activePat) {
+        banner.classList.add('hidden');
+        if (methodBox) methodBox.classList.add('hidden');
+        return;
+      }
+
+      const scopeQs = practiceScopeQuestions();
+      banner.classList.remove('hidden');
+      if (practiceDangFilter && practiceKieuFilter) {
+        bannerTitle.textContent = `${practiceDangFilter} › ${practiceKieuFilter} (${scopeQs.length} câu)`;
+      } else {
+        bannerTitle.textContent = `${practiceKieuFilter || practiceDangFilter} (${scopeQs.length} câu)`;
+      }
+
+      let methodText = '';
+      if (practiceKieuFilter) {
+        const hit = scopeQs.find(q => q.method);
+        if (hit) methodText = hit.method;
+      }
+      if (methodBtn && methodBox) {
+        methodBox.classList.add('hidden');
+        if (methodText) {
+          methodBtn.classList.remove('hidden');
+          methodBox.textContent = methodText;
+        } else {
+          methodBtn.classList.add('hidden');
+          methodBox.textContent = '';
+        }
+      }
+    }
+
+    function togglePracticeMethodHint() {
+      const box = document.getElementById('practiceMethodHintBox');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function toggleInlineCardMethodHint() {
+      const box = document.getElementById('practiceInlineMethodBox');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function clearPracticePatternFilter() {
+      practiceDangFilter = '';
+      practiceKieuFilter = '';
+      initPracticeView();
+      showToast('📐 Đã bỏ lọc dạng — hiển thị toàn bộ môn');
+    }
+
+    function startPracticeWithPattern(dangName, kieuName, modeOverride, jumpQId) {
+      practiceDangFilter = dangName || '';
+      practiceKieuFilter = kieuName || '';
+      practiceJumpToQId = jumpQId || '';
+      const mode = modeOverride || patternsStartMode || 'sequential';
+      practiceFilter = mode;
+      ['srs_due', 'interleaved', 'error_bank', 'sequential', 'starred', 'cram'].forEach(k => {
+        const el = document.getElementById(`pFilter-${k}`);
+        if (el) {
+          el.classList.toggle('is-active', k === mode);
+          if (k === mode) {
+            const lb = document.getElementById('practiceModeLabel');
+            if (lb) lb.textContent = el.dataset.label;
+          }
+        }
+      });
+      const chooseBtn = document.getElementById('btnChooseInterleaveSubjects');
+      if (chooseBtn) chooseBtn.classList.toggle('hidden', mode !== 'interleaved');
+      closePatternPickerModal();
+      switchMainView('practice');
+    }
+
+    function togglePatternAccordion(dangName) {
+      if (patternsExpandedDangs.has(dangName)) patternsExpandedDangs.delete(dangName);
+      else patternsExpandedDangs.add(dangName);
+      renderPatternsView();
+    }
+
+    function toggleAllPatternAccordions(expand) {
+      const tree = buildSubjectPatternTree(getCurrentSubject());
+      patternsExpandedDangs.clear();
+      if (expand) tree.dangs.forEach(d => patternsExpandedDangs.add(d.name));
+      renderPatternsView();
+    }
+
+    function setPatternsPartFilter(partName) {
+      patternsPartFilter = partName;
+      renderPatternsView();
+    }
+
+    function getQuestionShortLabel(q) {
+      const m = String(q.question || '').match(/^Câu\s+(\d+)/i);
+      return m ? `Câu ${m[1]}` : q.id;
+    }
+
+    function renderPatternsView() {
+      const sub = getCurrentSubject();
+      const tree = buildSubjectPatternTree(sub);
+
+      const titleEl = document.getElementById('patternsHeaderTitle');
+      const subEl = document.getElementById('patternsHeaderSub');
+      if (titleEl) titleEl.textContent = `📐 Dạng Toán — ${sub ? sub.name : ''}`;
+
+      let totalDone = 0;
+      tree.dangs.forEach(d => d.questions.forEach(q => { if (!isQuestionDueToday(q.id)) totalDone++; }));
+      const pct = tree.totalQuestions ? Math.round((totalDone / tree.totalQuestions) * 100) : 0;
+
+      if (subEl) subEl.textContent = `${tree.dangs.length} dạng bài • ${tree.totalKieus} kiểu câu cùng cách làm • ${tree.totalQuestions} câu hỏi`;
+      const pl = document.getElementById('patternsProgressLabel');
+      const pp = document.getElementById('patternsProgressPct');
+      const pb = document.getElementById('patternsProgressBar');
+      if (pl) pl.textContent = `✅ Đã nắm vững ${totalDone} / ${tree.totalQuestions} câu`;
+      if (pp) pp.textContent = `${pct}%`;
+      if (pb) pb.style.width = `${pct}%`;
+
+      const modeSel = document.getElementById('patternsStartModeSel');
+      if (modeSel) modeSel.value = patternsStartMode;
+
+      // Render Part pills
+      const pillsBox = document.getElementById('patternsPartPills');
+      if (pillsBox) {
+        pillsBox.innerHTML = '';
+        const makePill = (val, text) => {
+          const btn = document.createElement('button');
+          btn.className = patternsPartFilter === val
+            ? 'px-3 py-1.5 rounded-xl bg-teal-600 text-white whitespace-nowrap shadow-2xs transition'
+            : 'px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition';
+          btn.textContent = text;
+          btn.onclick = () => setPatternsPartFilter(val);
+          pillsBox.appendChild(btn);
+        };
+        makePill('all', `Tất cả (${tree.dangs.length} dạng)`);
+        tree.parts.forEach(pt => {
+          const cnt = tree.dangs.filter(d => d.part === pt).reduce((a, d) => a + d.questions.length, 0);
+          makePill(pt, `${pt} (${cnt})`);
+        });
+      }
+
+      const kw = (document.getElementById('patternsSearchInput')?.value || '').trim().toLowerCase();
+      const listBox = document.getElementById('patternsListContainer');
+      if (!listBox) return;
+      listBox.innerHTML = '';
+
+      const filteredDangs = tree.dangs.filter(d => {
+        if (patternsPartFilter !== 'all' && d.part !== patternsPartFilter) return false;
+        if (!kw) return true;
+        if (d.name.toLowerCase().includes(kw) || d.part.toLowerCase().includes(kw)) return true;
+        return d.kieus.some(k =>
+          k.name.toLowerCase().includes(kw) ||
+          (k.method || '').toLowerCase().includes(kw) ||
+          k.questions.some(q => getQuestionShortLabel(q).toLowerCase().includes(kw) || String(q.question || '').toLowerCase().includes(kw))
+        );
+      });
+
+      if (!filteredDangs.length) {
+        listBox.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500 font-semibold">Không tìm thấy dạng toán hoặc câu hỏi phù hợp.</div>';
+        return;
+      }
+
+      filteredDangs.forEach(d => {
+        const dTotal = d.questions.length;
+        const dDone = d.questions.filter(q => !isQuestionDueToday(q.id)).length;
+        const dWrong = d.questions.filter(q => isQuestionNeedsErrorRemediation(q.id)).length;
+        const dPct = dTotal ? Math.round((dDone / dTotal) * 100) : 0;
+        const isOpen = !!kw || patternsExpandedDangs.has(d.name);
+
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 pro-card overflow-hidden';
+
+        const header = document.createElement('div');
+        header.className = 'p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition';
+        header.onclick = (e) => { if (!e.target.closest('button')) togglePatternAccordion(d.name); };
+
+        header.innerHTML = `
+          <div class="space-y-1.5 flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-bold">
+              <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200">${escapeHTML(d.part)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${d.kieus.length} kiểu • ${dTotal} câu</span>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">✅ ${dDone}/${dTotal}</span>
+              ${dWrong ? `<span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700">❌ ${dWrong} sai</span>` : ''}
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${escapeHTML(d.name)}</h3>
+            <div class="w-full max-w-md h-1.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-500 transition-all" style="width: ${dPct}%;"></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" class="btn-drill-dang px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-extrabold shadow-2xs transition">
+              ▶ Luyện cả dạng
+            </button>
+            <button type="button" class="btn-toggle-dang w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs flex items-center justify-center transition">
+              ${isOpen ? '▲' : '▼'}
+            </button>
+          </div>
+        `;
+        header.querySelector('.btn-drill-dang').onclick = () => startPracticeWithPattern(d.name, '');
+        header.querySelector('.btn-toggle-dang').onclick = () => togglePatternAccordion(d.name);
+        card.appendChild(header);
+
+        if (isOpen) {
+          const body = document.createElement('div');
+          body.className = 'border-t border-slate-100 bg-slate-50/60 p-3.5 sm:p-4 space-y-3';
+
+          const kieusToShow = !kw || d.name.toLowerCase().includes(kw) ? d.kieus : d.kieus.filter(k =>
+            k.name.toLowerCase().includes(kw) ||
+            (k.method || '').toLowerCase().includes(kw) ||
+            k.questions.some(q => getQuestionShortLabel(q).toLowerCase().includes(kw) || String(q.question || '').toLowerCase().includes(kw))
+          );
+
+          kieusToShow.forEach(k => {
+            const kTotal = k.questions.length;
+            const kDone = k.questions.filter(q => !isQuestionDueToday(q.id)).length;
+
+            const kCard = document.createElement('div');
+            kCard.className = 'bg-white rounded-xl border border-slate-200/90 p-3.5 space-y-2.5';
+
+            const kHead = document.createElement('div');
+            kHead.className = 'flex flex-wrap items-start justify-between gap-2';
+            kHead.innerHTML = `
+              <div class="space-y-1 flex-1 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHTML(k.name)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">${kTotal} câu</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">✅ ${kDone}/${kTotal}</span>
+                </div>
+              </div>
+              <button type="button" class="btn-drill-kieu shrink-0 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-2xs transition">
+                🎯 Luyện kiểu này
+              </button>
+            `;
+            kHead.querySelector('.btn-drill-kieu').onclick = () => startPracticeWithPattern(d.name, k.name);
+            kCard.appendChild(kHead);
+
+            if (k.method) {
+              const mBox = document.createElement('div');
+              mBox.className = 'bg-amber-50/70 border border-amber-200/80 rounded-xl p-2.5 text-xs text-slate-700 leading-relaxed whitespace-pre-line';
+              mBox.innerHTML = `<span class="font-extrabold text-amber-900">💡 Cách làm nhanh: </span>${escapeHTML(k.method)}`;
+              kCard.appendChild(mBox);
+            }
+
+            const chipsWrap = document.createElement('div');
+            chipsWrap.className = 'flex flex-wrap items-center gap-1.5';
+            const lblChip = document.createElement('span');
+            lblChip.className = 'text-[11px] font-bold text-slate-500 mr-0.5';
+            lblChip.textContent = 'Các câu cùng kiểu:';
+            chipsWrap.appendChild(lblChip);
+
+            k.questions.forEach(q => {
+              const done = !isQuestionDueToday(q.id);
+              const wrong = isQuestionNeedsErrorRemediation(q.id);
+              const chip = document.createElement('button');
+              chip.type = 'button';
+              chip.className = wrong
+                ? 'px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold transition'
+                : done
+                  ? 'px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition'
+                  : 'px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 border border-slate-200 text-[11px] font-bold transition';
+              chip.textContent = getQuestionShortLabel(q);
+              chip.title = q.question.slice(0, 120);
+              chip.onclick = () => startPracticeWithPattern(d.name, k.name, 'sequential', q.id);
+              chipsWrap.appendChild(chip);
+            });
+            kCard.appendChild(chipsWrap);
+
+            body.appendChild(kCard);
+          });
+
+          card.appendChild(body);
+        }
+
+        listBox.appendChild(card);
+      });
+    }
+
+    function openPatternPickerModal() {
+      const inp = document.getElementById('patternPickerSearch');
+      if (inp) inp.value = '';
+      renderPatternPickerList();
+      document.getElementById('patternPickerModal').classList.remove('hidden');
+    }
+
+    function closePatternPickerModal() {
+      const m = document.getElementById('patternPickerModal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function renderPatternPickerList() {
+      const box = document.getElementById('patternPickerList');
+      if (!box) return;
+      const sub = getCurrentSubject();
+      const tree = buildSubjectPatternTree(sub);
+      const kw = (document.getElementById('patternPickerSearch')?.value || '').trim().toLowerCase();
+      box.innerHTML = '';
+
+      // Option: Tất cả dạng
+      if (!kw) {
+        const allBtn = document.createElement('button');
+        const isAll = !practiceDangFilter && !practiceKieuFilter;
+        allBtn.className = `w-full text-left px-3.5 py-2.5 rounded-xl border font-extrabold text-xs flex items-center justify-between transition ${isAll ? 'bg-teal-600 text-white border-teal-600' : 'bg-slate-50 hover:bg-teal-50 text-slate-800 border-slate-200'}`;
+        allBtn.innerHTML = `<span>🌐 Tất cả dạng (${tree.totalQuestions} câu)</span><span>${isAll ? '✓ Đang chọn' : 'Bỏ lọc'}</span>`;
+        allBtn.onclick = () => {
+          practiceDangFilter = '';
+          practiceKieuFilter = '';
+          closePatternPickerModal();
+          initPracticeView();
+        };
+        box.appendChild(allBtn);
+      }
+
+      let shown = 0;
+      tree.dangs.forEach(d => {
+        const matchDang = !kw || d.name.toLowerCase().includes(kw) || d.part.toLowerCase().includes(kw);
+        const matchedKieus = matchDang ? d.kieus : d.kieus.filter(k =>
+          k.name.toLowerCase().includes(kw) ||
+          (k.method || '').toLowerCase().includes(kw) ||
+          k.questions.some(q => getQuestionShortLabel(q).toLowerCase().includes(kw))
+        );
+        if (!matchDang && !matchedKieus.length) return;
+        shown++;
+
+        const group = document.createElement('div');
+        group.className = 'rounded-xl border border-slate-200 overflow-hidden';
+
+        const dActive = practiceDangFilter === d.name && !practiceKieuFilter;
+        const dBtn = document.createElement('button');
+        dBtn.className = `w-full text-left px-3.5 py-2.5 font-extrabold text-xs flex items-center justify-between gap-2 transition ${dActive ? 'bg-teal-600 text-white' : 'bg-slate-50 hover:bg-teal-50 text-slate-900'}`;
+        dBtn.innerHTML = `<span class="truncate">📐 ${escapeHTML(d.name)}</span><span class="shrink-0 px-2 py-0.5 rounded-full ${dActive ? 'bg-white/20 text-white' : 'bg-teal-100 text-teal-800'} text-[10px]">${d.questions.length} câu</span>`;
+        dBtn.onclick = () => startPracticeWithPattern(d.name, '', practiceFilter === 'interleaved' ? 'sequential' : practiceFilter);
+        group.appendChild(dBtn);
+
+        const kList = document.createElement('div');
+        kList.className = 'divide-y divide-slate-100 bg-white';
+        matchedKieus.forEach(k => {
+          const kActive = practiceDangFilter === d.name && practiceKieuFilter === k.name;
+          const kBtn = document.createElement('button');
+          kBtn.className = `w-full text-left pl-6 pr-3.5 py-2 text-xs flex items-center justify-between gap-2 transition ${kActive ? 'bg-indigo-50 text-indigo-800 font-extrabold' : 'hover:bg-slate-50 text-slate-700 font-semibold'}`;
+          kBtn.innerHTML = `<span class="truncate">↳ ${escapeHTML(k.name)}</span><span class="shrink-0 text-[10px] font-bold text-slate-500">${k.questions.length} câu</span>`;
+          kBtn.onclick = () => startPracticeWithPattern(d.name, k.name, practiceFilter === 'interleaved' ? 'sequential' : practiceFilter);
+          kList.appendChild(kBtn);
+        });
+        group.appendChild(kList);
+        box.appendChild(group);
+      });
+
+      if (!shown) {
+        box.innerHTML = '<div class="text-center py-6 text-xs text-slate-500 font-semibold">Không tìm thấy dạng hoặc kiểu phù hợp.</div>';
       }
     }
 
@@ -7386,7 +8060,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
         const genId = (pre, n) => pre + Date.now() + '_' + Math.random().toString(36).slice(2, 2 + n);
         const usedQ = new Set(), usedS = new Set(bankData.subjects.map(x => x.id));
         bankData.subjects.forEach(x => x.questions.forEach(q => usedQ.add(q.id)));
-        const FIELDS = ['question', 'image', 'answer', 'theoryAnswer', 'explanation', 'topic', 'kind'];
+        const FIELDS = ['question', 'image', 'answer', 'theoryAnswer', 'explanation', 'topic', 'part', 'dang', 'kieu', 'method', 'kind'];
         subs.forEach(inSub => {
           if (!inSub || !inSub.name || !Array.isArray(inSub.questions)) return;
           // Môn: ưu tiên khớp theo id, sau đó theo tên; gộp và xóa môn trùng lặp nếu có
@@ -7497,7 +8171,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
           updateSyncMetaUI();
         } catch (e) {}
         if (added || updated || newSubs || relinked) {
-          saveAllStores(); renderSubjectTabs(); updateGlobalStats(); initBankView(); refreshActiveView();
+          saveAllStores(); renderSubjectTabs(); updateGlobalStats(); updatePatternsNavVisibility(); initBankView(); refreshActiveView();
         }
         const msg = (added || updated || newSubs || relinked)
           ? `✅ Đồng bộ: +${added} câu mới, ${updated} câu được cập nhật${newSubs ? `, ${newSubs} môn mới` : ''}.`
@@ -8134,6 +8808,7 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       setTimeout(showFirstVisitNotice, 500);
       renderSubjectTabs();
       updateGlobalStats();
+      updatePatternsNavVisibility();
       switchMainView('practice');
       syncQuestionsFromUrl(true);
       SYNC_REMINDER_DELAYS_MS.forEach(ms => setTimeout(showSyncReminder, ms));
