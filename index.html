@@ -363,6 +363,30 @@
     #examGreet > .exam-greet-card { z-index: 1; }
     @media (prefers-reduced-motion: reduce) { .exam-greet-card, .exam-greet-emoji { animation: none; } }
   </style>
+  <style id="kcStyle">
+    /* ===== 20h03 ngày 19/12: Lời kêu gọi Toàn quốc kháng chiến ===== */
+    #kcOverlay { position: fixed; inset: 0; z-index: 2147483000; display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; text-align: center; color: #fff7d1; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 38%, #f03a2e 0%, #da251d 45%, #9c120d 100%); }
+    #kcOverlay.kc-show { display: flex; animation: kcFade 1.2s ease both; }
+    #kcOverlay::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .09;
+      background-image: radial-gradient(#ffcd00 1.5px, transparent 1.6px); background-size: 38px 38px; }
+    #kcOverlay .kc-star { width: min(46vw, 260px); height: auto; filter: drop-shadow(0 0 28px rgba(255, 205, 0, .65)); animation: kcPulse 3.2s ease-in-out infinite; }
+    #kcOverlay .kc-kicker { margin-top: 26px; font-size: 13px; letter-spacing: .28em; font-weight: 800; color: #ffcd00; text-transform: uppercase; }
+    #kcOverlay h2 { margin: 10px 0 0; font-family: 'Lora', 'Noto Serif', 'Times New Roman', serif !important; font-style: italic; font-weight: 600;
+      font-size: clamp(26px, 6vw, 52px); line-height: 1.2; color: #ffdd33; text-shadow: 0 2px 14px rgba(80, 0, 0, .55); }
+    #kcOverlay .kc-sub { margin-top: 12px; font-size: clamp(14px, 2.6vw, 18px); font-weight: 600; opacity: .95; }
+    #kcOverlay .kc-bar { margin-top: 30px; width: min(80vw, 420px); height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+    #kcOverlay .kc-bar > i { display: block; height: 100%; width: 0; background: #ffcd00; border-radius: 99px; }
+    #kcOverlay .kc-time { margin-top: 8px; font-size: 12px; font-weight: 700; opacity: .8; font-variant-numeric: tabular-nums; }
+    #kcOverlay .kc-note { position: absolute; bottom: 18px; left: 0; right: 0; font-size: 12px; opacity: .7; }
+    #kcOverlay button { margin-top: 22px; padding: 12px 22px; border-radius: 14px; border: 2px solid #ffcd00; background: #ffcd00; color: #7f1d1d;
+      font-weight: 800; font-size: 15px; cursor: pointer; display: none; }
+    #kcOverlay button.kc-need { display: inline-block; animation: kcPulse 1.6s ease-in-out infinite; }
+    @keyframes kcFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes kcPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+    @media (prefers-reduced-motion: reduce) { #kcOverlay .kc-star, #kcOverlay button.kc-need { animation: none; } }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -6426,7 +6450,7 @@ Lời giải : Hub hoạt động ở tầng Vật lý (Layer 1), phát quảng 
 
       paintClock();
       examTimerId = setInterval(() => {
-        if (!activeExam || activeExam.submitted || document.getElementById('view-exam').classList.contains('hidden')) return;
+        if (window.__kcLock || !activeExam || activeExam.submitted || document.getElementById('view-exam').classList.contains('hidden')) return;
         activeExam.elapsedSec++;
         if (hasLimit) {
           activeExam.remainingSec = Math.max(0, activeExam.remainingSec - 1);
@@ -9201,6 +9225,152 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
     renderExamCountdown();
     setInterval(renderExamCountdown, 600000);
     setTimeout(showExamGreetOnce, 800);
+  </script>
+  <!-- ===== Màn hình 20h03 ngày 19/12 — Lời kêu gọi Toàn quốc kháng chiến ===== -->
+  <div id="kcOverlay" role="dialog" aria-modal="true" aria-label="Lời kêu gọi Toàn quốc kháng chiến">
+    <svg class="kc-star" viewBox="-100 -100 200 200" aria-hidden="true"><polygon fill="#ffcd00" points="0,-95 21.2,-29.2 90.3,-29.4 34.3,11.1 55.8,76.7 0,36.1 -55.8,76.7 -34.3,11.1 -90.3,-29.4 -21.2,-29.2"/></svg>
+    <div class="kc-kicker">20 giờ 03 phút · Ngày 19 tháng 12 năm 1946</div>
+    <h2>Lời kêu gọi Toàn quốc kháng chiến</h2>
+    <div class="kc-sub">Chủ tịch Hồ Chí Minh</div>
+    <div class="kc-bar"><i id="kcBar"></i></div>
+    <div class="kc-time" id="kcTime">0:00</div>
+    <button id="kcPlayBtn" type="button">▶ Bấm để phát lời kêu gọi</button>
+    <div class="kc-note">Các tính năng học tạm nghỉ trong lúc phát — sẽ tự mở lại khi kết thúc.</div>
+  </div>
+  <script>
+    /* ===== 20h03 ngày 19/12 hằng năm: phát Lời kêu gọi Toàn quốc kháng chiến =====
+       - Đúng 20:03:00 (giờ máy người dùng) ngày 19/12: đổi nền sang Việt Nam, khoá toàn bộ tính năng học, phát bản ghi âm.
+       - Hết bản ghi âm: tự mở lại và trả về giao diện cũ (không ghi đè cài đặt đã lưu).
+       - Mở trang giữa chừng: phát tiếp đúng đoạn theo đồng hồ. Thử ngay: thêm ?khangchien=now vào địa chỉ trang. */
+    (function () {
+      const CFG = { year: 2026, month: 12, day: 19, hour: 20, minute: 3, src: 'audio/loi-keu-goi.mp3', fallbackSec: 108, tailMs: 3000 };
+      const TEST_NOW = /[?&]khangchien=now\b/.test(location.search);
+      const testStart = Date.now();
+      /* Đóng vĩnh viễn: chỉ chạy đúng 1 lần ở 20:03 ngày 19/12/2026. Sau 20:05 cùng ngày (hoặc bất kỳ lúc nào về sau) mô-đun tự gỡ, không bao giờ chạy lại. */
+      const HARD_CLOSE = new Date(CFG.year, CFG.month - 1, CFG.day, CFG.hour, CFG.minute + 2, 0).getTime();
+      if (!TEST_NOW && Date.now() >= HARD_CLOSE) {
+        const o = document.getElementById('kcOverlay'); if (o) o.remove();
+        const st = document.getElementById('kcStyle'); if (st) st.remove();
+        return;
+      }
+      const audio = new Audio();
+      audio.preload = 'auto';
+      const FLAG = 'qm_khangchien_1946_v1';   // 'started' | 'done' — chỉ phát 1 lần duy nhất, xong là không hiện lại
+      const getFlag = () => { try { return localStorage.getItem(FLAG); } catch (e) { return null; } };
+      const setFlag = v => { if (TEST_NOW) return; try { localStorage.setItem(FLAG, v); } catch (e) {} };
+      let active = false, done = !TEST_NOW && getFlag() === 'done', unlocked = false, ticker = 0, prevThemeColor = null;
+
+      const el = id => document.getElementById(id);
+      const durSec = () => (isFinite(audio.duration) && audio.duration > 5) ? audio.duration : CFG.fallbackSec;
+      const startMs = () => TEST_NOW ? testStart : new Date(CFG.year, CFG.month - 1, CFG.day, CFG.hour, CFG.minute, 0).getTime();
+      const endMs = () => startMs() + durSec() * 1000 + CFG.tailMs;
+
+      /* Nạp sẵn âm thanh (qua blob để chạy tốt cả khi offline/Service Worker) */
+      fetch(CFG.src).then(r => { if (!r.ok) throw 0; return r.blob(); })
+        .then(b => { audio.src = URL.createObjectURL(b); })
+        .catch(() => { audio.src = CFG.src; });
+
+      /* Trình duyệt chặn tự phát tiếng nếu chưa tương tác: "mở khoá" ngay ở lần chạm/bấm đầu tiên */
+      function unlock() {
+        if (unlocked || active) return;
+        audio.muted = true;
+        const p = audio.play();
+        const done = () => { if (!active) { audio.pause(); audio.currentTime = 0; } audio.muted = false; unlocked = true; };
+        if (p && p.then) p.then(done).catch(() => { audio.muted = false; }); else done();
+      }
+      ['pointerdown', 'touchend', 'keydown', 'click'].forEach(ev => window.addEventListener(ev, unlock, { passive: true }));
+
+      /* Khoá bàn phím (phím tắt của phần học) trong lúc phát */
+      ['keydown', 'keyup', 'keypress'].forEach(ev => window.addEventListener(ev, e => {
+        if (!active) return;
+        e.stopImmediatePropagation(); e.preventDefault();
+      }, true));
+
+      /* Giữ nền Việt Nam kể cả khi app vẽ lại giao diện */
+      const _apply = window.applyVisualPreferences;
+      if (typeof _apply === 'function') {
+        window.applyVisualPreferences = function () { _apply.apply(this, arguments); if (active) forceVietnam(); };
+      }
+      function forceVietnam() {
+        const b = document.body;
+        [...b.classList].filter(c => c.indexOf('theme-') === 0).forEach(c => b.classList.remove(c));
+        b.classList.add('theme-vietnam');
+        const tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) { if (prevThemeColor === null) prevThemeColor = tc.getAttribute('content'); tc.setAttribute('content', '#da251d'); }
+      }
+
+      function setInert(on) {
+        [...document.body.children].forEach(n => {
+          if (n.id === 'kcOverlay' || n.tagName === 'SCRIPT' || n.tagName === 'STYLE') return;
+          if (on) n.setAttribute('inert', ''); else n.removeAttribute('inert');
+        });
+      }
+
+      function fmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+      function syncAndPlay() {
+        const off = Math.max(0, (Date.now() - startMs()) / 1000);
+        if (off > 2 && isFinite(audio.duration) && off < audio.duration) { try { audio.currentTime = off; } catch (e) {} }
+        else if (off <= 2) { try { audio.currentTime = 0; } catch (e) {} }
+        const p = audio.play();
+        if (p && p.catch) p.then(() => el('kcPlayBtn').classList.remove('kc-need')).catch(() => el('kcPlayBtn').classList.add('kc-need'));
+      }
+
+      function begin() {
+        if (active) return;
+        active = true;
+        setFlag('started');
+        window.__kcLock = true;                      // tạm dừng đồng hồ làm bài thi
+        try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+        try { if (typeof bgmStop === 'function') bgmStop(true); } catch (e) {}
+        try { if (typeof stopVoiceInput === 'function') stopVoiceInput(); } catch (e) {}
+        try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
+        document.querySelectorAll('.app-menu').forEach(m => m.classList.add('hidden'));
+        forceVietnam();
+        setInert(true);
+        el('kcOverlay').classList.add('kc-show');
+        if (audio.readyState >= 1) syncAndPlay(); else audio.addEventListener('loadedmetadata', syncAndPlay, { once: true });
+        ticker = setInterval(tick, 250);
+      }
+
+      function tick() {
+        const t = audio.currentTime || 0;
+        el('kcBar').style.width = Math.min(100, t / durSec() * 100) + '%';
+        el('kcTime').textContent = fmt(t) + ' / ' + fmt(durSec());
+        if (Date.now() >= endMs() || (audio.ended)) finish();
+      }
+
+      function finish() {
+        if (!active) return;
+        active = false; done = true; setFlag('done'); clearInterval(ticker);
+        audio.pause(); audio.currentTime = 0;
+        el('kcOverlay').classList.remove('kc-show');
+        el('kcPlayBtn').classList.remove('kc-need');
+        setInert(false);
+        window.__kcLock = false;
+        const tc = document.querySelector('meta[name="theme-color"]');
+        if (tc && prevThemeColor !== null) tc.setAttribute('content', prevThemeColor);
+        prevThemeColor = null;
+        if (typeof _apply === 'function') _apply();   // trả về giao diện người dùng đã chọn
+        try { if (typeof showToast === 'function') showToast('🇻🇳 Cảm ơn bạn đã cùng lắng nghe. Chúc bạn học tập tốt!'); } catch (e) {}
+        if (TEST_NOW) history.replaceState(null, '', location.pathname);
+      }
+
+      el('kcPlayBtn').addEventListener('click', syncAndPlay);
+
+      /* Kiểm tra mỗi 0,5 giây + hẹn giờ chính xác tới 20:03:00 */
+      function check() {
+        const now = Date.now();
+        if (!active && !done && now >= startMs() && now < startMs() + durSec() * 1000) begin();
+      }
+      // Đã bắt đầu từ trước nhưng giờ đã qua khung phát (đóng trang giữa chừng): coi như đã xong, không phát lại
+      if (!TEST_NOW && getFlag() === 'started' && !(Date.now() >= startMs() && Date.now() < startMs() + durSec() * 1000)) { done = true; setFlag('done'); }
+      const checkId = setInterval(() => { if (!TEST_NOW && !active && Date.now() >= HARD_CLOSE) { clearInterval(checkId); return; } check(); }, 500);
+      const wait = startMs() - Date.now();
+      if (wait > 0 && wait < 2147483000) setTimeout(check, wait);
+      document.addEventListener('visibilitychange', check);
+      check();
+    })();
   </script>
 </body>
 </html>
