@@ -1918,10 +1918,10 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
         <div class="bg-white rounded-2xl border border-slate-200 pro-card p-5 space-y-2">
           <div class="flex items-center gap-2.5">
             <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 font-black flex items-center justify-center text-sm shrink-0">3</span>
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Góp ý tính năng & Báo lỗi câu hỏi</h3>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Góp ý tính năng & Sửa câu hỏi sai</h3>
           </div>
           <p class="text-xs sm:text-sm text-slate-700 leading-relaxed pl-10">
-            Nếu bạn muốn đề xuất thêm tính năng nào khả thi cho web hoặc phát hiện câu hỏi/đáp án nào bị sai, hãy nhắn tin hoặc gọi báo lại cho mình qua số điện thoại / Zalo:
+            Khi học Toán rời rạc, nếu thấy câu nào <b>sai đáp án</b>, bạn có thể vào <b>📤 Ngân hàng đề → danh sách câu hỏi</b> để <b>tự đổi đáp án và giải thích</b> theo ý mình. Còn nếu muốn đề xuất thêm tính năng cho web, hãy nhắn tin hoặc gọi cho mình qua số điện thoại / Zalo:
             <a href="tel:0975018047" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 font-extrabold hover:bg-amber-200 transition">📞 0975018047</a>
           </p>
         </div>
@@ -1953,6 +1953,20 @@ Lời giải : Nội dung câu trả lời chi tiết...</div>
   <!-- =========================================================================
        CÁC HỘP THOẠI TÙY CHỈNH (THAY THẾ HOÀN TOÀN ALERT / CONFIRM / PROMPT)
        ========================================================================= -->
+  <!-- Thông báo: tự sửa đáp án trong Ngân hàng đề (chỉ hiện 2 lần) -->
+  <div id="bankEditNoticeModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-2xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 shadow-xl space-y-3">
+      <h3 class="text-base font-extrabold text-slate-900">📢 Thông báo môn Toán rời rạc</h3>
+      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+        Khi học Toán rời rạc, mọi người thấy câu nào <b>sai đáp án</b> thì có thể vào phần <b>📤 Ngân hàng đề</b> để <b>tự đổi đáp án và giải thích</b> nhé, theo ý của mỗi người.
+      </p>
+      <div class="flex flex-wrap justify-end gap-2 pt-1">
+        <button onclick="closeBankEditNotice(true)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">📤 Vào Ngân hàng đề</button>
+        <button onclick="closeBankEditNotice(false)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
   <div id="customDialogOverlay" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-2xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 shadow-xl space-y-4">
       <h3 id="customDialogTitle" class="text-base font-extrabold text-slate-900">Xác nhận thao tác</h3>
@@ -9091,8 +9105,25 @@ Giải thích: TCP (Transmission Control Protocol) thiết lập kết nối 3 b
       if (box && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
+    // Thông báo "tự sửa đáp án trong Ngân hàng đề": chỉ hiện tối đa 2 lần trên mỗi thiết bị
+    const BANK_EDIT_NOTICE_KEY = 'quizmaster_notice_bank_edit_v1';
+    function maybeShowBankEditNotice() {
+      let n = 0;
+      try { n = parseInt(localStorage.getItem(BANK_EDIT_NOTICE_KEY) || '0', 10) || 0; } catch (e) {}
+      if (n >= 2) return;
+      try { localStorage.setItem(BANK_EDIT_NOTICE_KEY, String(n + 1)); } catch (e) {}
+      const m = document.getElementById('bankEditNoticeModal');
+      if (m) m.classList.remove('hidden');
+    }
+    function closeBankEditNotice(goBank) {
+      const m = document.getElementById('bankEditNoticeModal');
+      if (m) m.classList.add('hidden');
+      if (goBank) { switchMainView('bank'); switchBankSubTab('list'); }
+    }
+
     window.onload = function() {
       loadAllStores();
+      setTimeout(maybeShowBankEditNotice, 800);
       setTimeout(() => { if (backupIsDue()) { showToast('💾 Đã lâu bạn chưa sao lưu — vào Tổng quan hoặc Ngân hàng đề ➜ Sao lưu.'); try { localStorage.setItem(BACKUP_SNOOZE_KEY, String(Date.now() + 86400000)); } catch (e) {} } }, 2500);
       syncBgmState();
       updateQuickBgmBtn();
