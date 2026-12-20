@@ -1,6 +1,6 @@
 {
   "schemaVersion": "quizmaster_pro_v2",
-  "exportedAt": "2026-12-20T01:19:35.858Z",
+  "exportedAt": "2026-12-20T01:37:02.186Z",
   "bankData": {
     "subjects": [
       {
@@ -83,7 +83,7 @@
               "C": "⌈n/k⌉ là số nguyên dương bé nhất trong các số lớn hơn hoặc bằng n/k",
               "D": "n/k ≤ ⌈n/k⌉"
             },
-            "answer": "C",
+            "answer": "A",
             "theoryAnswer": "",
             "topic": "Dạng 2. Nguyên lý Dirichlet",
             "part": "Phần 1 – Đếm & Thuật toán liệt kê",
@@ -4719,24 +4719,24 @@
       "streakAfterError": 1
     },
     "trr_2024_q3": {
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 2.3,
+      "dueAt": 1829266055219,
+      "srsLevel": 3,
+      "correctCount": 6,
+      "wrongCount": 4,
+      "streakAfterError": 1
+    },
+    "trr_2024_q4": {
       "repetitions": 0,
       "intervalDays": 0,
       "easeFactor": 2.1999999999999997,
       "dueAt": 0,
       "srsLevel": 1,
-      "correctCount": 5,
-      "wrongCount": 4,
-      "streakAfterError": 0
-    },
-    "trr_2024_q4": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.4,
-      "dueAt": 0,
-      "srsLevel": 0,
       "correctCount": 3,
-      "wrongCount": 2,
-      "streakAfterError": 2
+      "wrongCount": 3,
+      "streakAfterError": 0
     },
     "trr_2024_q5": {
       "repetitions": 0,
@@ -4759,12 +4759,12 @@
       "streakAfterError": 2
     },
     "trr_2024_q7": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 1.9,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 2,
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 2,
+      "dueAt": 1829266063762,
+      "srsLevel": 3,
+      "correctCount": 3,
       "wrongCount": 4,
       "streakAfterError": 2
     },
@@ -4789,24 +4789,24 @@
       "streakAfterError": 1
     },
     "trr_2024_q10": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.0999999999999996,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 2,
-      "wrongCount": 3,
-      "streakAfterError": 1
-    },
-    "trr_2024_q11": {
-      "repetitions": 0,
-      "intervalDays": 0,
+      "repetitions": 1,
+      "intervalDays": 365,
       "easeFactor": 2.1999999999999997,
-      "dueAt": 0,
-      "srsLevel": 0,
+      "dueAt": 1829266086139,
+      "srsLevel": 3,
       "correctCount": 3,
       "wrongCount": 3,
-      "streakAfterError": 1
+      "streakAfterError": 2
+    },
+    "trr_2024_q11": {
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 2.3,
+      "dueAt": 1829266112635,
+      "srsLevel": 3,
+      "correctCount": 4,
+      "wrongCount": 3,
+      "streakAfterError": 2
     },
     "trr_2024_q12": {
       "repetitions": 0,
@@ -4819,54 +4819,54 @@
       "streakAfterError": 2
     },
     "trr_2024_q13": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.0999999999999996,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 2,
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 2.1999999999999997,
+      "dueAt": 1829266123506,
+      "srsLevel": 3,
+      "correctCount": 3,
       "wrongCount": 3,
       "streakAfterError": 2
     },
     "trr_2024_q14": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.0999999999999996,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 2,
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 2.1999999999999997,
+      "dueAt": 1829266139699,
+      "srsLevel": 3,
+      "correctCount": 3,
       "wrongCount": 3,
-      "streakAfterError": 1
+      "streakAfterError": 2
     },
     "trr_2024_q15": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 1.7999999999999998,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 1,
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 1.9,
+      "dueAt": 1829266067994,
+      "srsLevel": 3,
+      "correctCount": 2,
       "wrongCount": 4,
-      "streakAfterError": 1
+      "streakAfterError": 2
     },
     "trr_2024_q16": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.0999999999999996,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 2,
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 2.1999999999999997,
+      "dueAt": 1829266510427,
+      "srsLevel": 3,
+      "correctCount": 3,
       "wrongCount": 3,
       "streakAfterError": 2
     },
     "trr_2024_q17": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 1.7,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 2,
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 1.8,
+      "dueAt": 1829266053107,
+      "srsLevel": 3,
+      "correctCount": 3,
       "wrongCount": 5,
-      "streakAfterError": 0
+      "streakAfterError": 1
     },
     "trr_2024_q18": {
       "repetitions": 0,
@@ -4879,14 +4879,14 @@
       "streakAfterError": 2
     },
     "trr_2024_q19": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 1.8999999999999997,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 2,
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 1.9999999999999998,
+      "dueAt": 1829266078451,
+      "srsLevel": 3,
+      "correctCount": 3,
       "wrongCount": 4,
-      "streakAfterError": 0
+      "streakAfterError": 1
     },
     "trr_2024_q20": {
       "repetitions": 0,
@@ -4989,14 +4989,14 @@
       "streakAfterError": 0
     },
     "trr_2024_q30": {
-      "repetitions": 0,
-      "intervalDays": 0,
-      "easeFactor": 2.0999999999999996,
-      "dueAt": 0,
-      "srsLevel": 0,
-      "correctCount": 2,
+      "repetitions": 1,
+      "intervalDays": 365,
+      "easeFactor": 2.1999999999999997,
+      "dueAt": 1829266538747,
+      "srsLevel": 3,
+      "correctCount": 3,
       "wrongCount": 3,
-      "streakAfterError": 1
+      "streakAfterError": 2
     },
     "trr_2024_q31": {
       "repetitions": 0,
@@ -6949,9 +6949,9 @@
         "correct": 0
       },
       "2026-12-20": {
-        "seconds": 190,
-        "answered": 3,
-        "correct": 2
+        "seconds": 595,
+        "answered": 15,
+        "correct": 13
       }
     },
     "settings": {
